@@ -1,5 +1,5 @@
 "use client";
-// The table on a phone (doc 06 "Works at 360 px wide", doc 12 §5 mobile layout, doc 13 R13).
+// The table on a phone.
 // Its own layout, not the desktop stage scaled down: opponents as compact pods and the chart
 // at the top, board prices and the pot in the middle, and your cards, hand meter, clock and
 // the three action buttons fixed at the bottom within thumb reach. In landscape the same

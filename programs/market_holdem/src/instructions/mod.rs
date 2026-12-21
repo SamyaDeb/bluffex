@@ -18,7 +18,7 @@ use crate::{constants::CONFIG_SEED, errors::GameError, state::Config};
 use anchor_lang::prelude::*;
 use ephemeral_rollups_sdk::{anchor::delegate, cpi::DelegateConfig};
 
-/// Every delegation. The validator comes from `Config` and nowhere else (G11).
+/// Every delegation. The validator comes from `Config` and nowhere else.
 #[delegate]
 #[derive(Accounts)]
 pub struct Delegate<'info> {

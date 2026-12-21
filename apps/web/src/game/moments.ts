@@ -1,4 +1,4 @@
-// Moment cards (Play the Market, Phase C). Pure rules: public settled-hand data in, moments
+// Moment cards. Pure rules: public settled-hand data in, moments
 // out. Shared by services/moments, which mints them, and the web app, which shows them (the
 // way services/progress shares game/progression.ts).
 //

@@ -1,4 +1,4 @@
-// The player's keys live in this browser only (doc 06): the burner wallet, the session key
+// The player's keys live in this browser only: the burner wallet, the session key
 // and the sealing key. They are kept in IndexedDB so a reload restores the seat; without
 // the sealing key the player could not open the hand they are in. Nothing here is logged
 // or sent anywhere. A wallet is never deleted: a replaced one may still hold test USDC.
@@ -51,7 +51,7 @@ export class Keystore {
     await this.kv.set("wallet", k.secretKey);
     return k;
   }
-  /** A new burner (G25, a blocked ledger). The old one is kept, in case it holds tokens. */
+  /** A new burner (a blocked ledger). The old one is kept, in case it holds tokens. */
   async replaceWallet(): Promise<Keypair> {
     const old = await this.kv.get<Uint8Array>("wallet");
     if (old) await this.kv.set("retired", [...((await this.kv.get<Uint8Array[]>("retired")) ?? []), old]);

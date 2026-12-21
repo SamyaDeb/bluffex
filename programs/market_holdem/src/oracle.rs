@@ -1,4 +1,4 @@
-//! The SOL/USD feed on the PER (doc 05). Its exponent is -8 by definition; the one stored
+//! The SOL/USD feed on the PER. Its exponent is -8 by definition; the one stored
 //! in the account is wrong and ignored.
 use crate::constants::{ORACLE_PROGRAM_ID, SOL_USD_FEED};
 use anchor_lang::prelude::*;

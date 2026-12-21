@@ -3,7 +3,7 @@
 use super::betting::Prices;
 use super::{Result, RulesError, SeatMask, MAX_SEATS};
 
-/// Where a seat cashed out (doc 02, "Cash Out"). Only a revealed seat's lock is ever known.
+/// Where a seat cashed out. Only a revealed seat's lock is ever known.
 pub const LOCK_NONE: u8 = 0;
 /// Locked at the flop price P1.
 pub const LOCK_FLOP: u8 = 1;

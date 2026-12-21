@@ -1,4 +1,4 @@
-// Golden deck vectors, written from doc 03 "Shuffle and deal, exactly" and not from
+// Golden deck vectors, written from the specification and not from
 // the Rust code. Run: node programs/market_holdem/tests/deck-vectors.mjs > fixtures/deck-vectors.json
 import { createHash } from "node:crypto";
 
@@ -49,4 +49,4 @@ const vectors = Object.entries(seeds).map(([name, seed]) => {
   const deal = Object.fromEntries(order.map((seat, k) => [seat, [deck[k], deck[k + order.length]]]));
   return { name, seed: seed.toString("hex"), deck, commitment, bytes_used: used, bytes_rejected: rejected, deal: { button: 2, cards: deal } };
 });
-console.log(JSON.stringify({ description: "Golden vectors for the doc 03 shuffle, from programs/market_holdem/tests/deck-vectors.mjs", vectors }, null, 2));
+console.log(JSON.stringify({ description: "Golden vectors for the shuffle, from programs/market_holdem/tests/deck-vectors.mjs", vectors }, null, 2));

@@ -19,7 +19,7 @@ custom-heap = []
 custom-panic = []
 anchor-debug = []
 
-# Exact pins (doc 05). The anchor macro crates must also stay at 1.0.2 in Cargo.lock:
+# Exact pins. The anchor macro crates must also stay at 1.0.2 in Cargo.lock:
 # they float to 1.2.x on their own, and session-keys then fails to compile.
 [dependencies]
 anchor-lang = "=1.0.2"

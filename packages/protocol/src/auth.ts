@@ -4,7 +4,7 @@ import { RpcError } from "./errors.ts";
 import type { TxSigner } from "./rpc.ts";
 import { ascii, equalBytes, fromBase64, randomBytes, sleep, toBase64 } from "./util.ts";
 
-export const PER_CORE_VERSION = "2.1.3"; // devnet-tee has reported 2.1.3 since PtM A (2.1.2 through Phase 10)
+export const PER_CORE_VERSION = "2.1.3"; // what devnet-tee reports
 const PCCS_URL = "https://pccs.phala.network/tdx/certification/v4";
 
 export interface AuthToken { token: string; expiresAt: number }

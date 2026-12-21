@@ -1,4 +1,4 @@
-// F1 (doc 03): a session key stays a reader of the player's ledger until it is replaced or
+// A session key stays a reader of the player's ledger until it is replaced or
 // cleared on the chain, even after its token has ended. Log out clears it. This closes the
 // other common case: the app opens, finds its stored session expired and the player not
 // seated, and clears the reader with the wallet before any new session is made.
@@ -25,7 +25,7 @@ const isZero = (k: PublicKey) => k.toBytes().every((b) => b === 0);
 
 /** "cleared": the expired key was the ledger's reader and is now zeros, then forgotten here.
  *  "dropped": the stored keys had all expired but none is the reader, so only this browser
- *  forgets them. "seated": left alone; the table's renew prompt handles it (doc 06).
+ *  forgets them. "seated": left alone; the table's renew prompt handles it.
  *  A key counts as expired only if both its token and the time saved with it have passed,
  *  so a "next" key whose token is not made yet is never touched. */
 export async function retireExpiredSession(d: ExpiryDeps): Promise<ExpiryResult> {

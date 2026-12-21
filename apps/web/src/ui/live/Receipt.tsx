@@ -1,5 +1,5 @@
 "use client";
-// Ownership you can see (Play the Market, Phase A). A withdrawal ends in a receipt that the
+// Ownership you can see. A withdrawal ends in a receipt that the
 // player can check without trusting this page: the payment's signature on the explorer, and
 // the wallet's test-USDC balance read back from the chain. Nothing here is shown as done
 // before this browser saw the payment confirmed (chain/withdraw.ts).

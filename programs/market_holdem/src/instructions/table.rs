@@ -260,7 +260,7 @@ fn seat_mut(table: &mut Table, seat: u8) -> Result<&mut Seat> {
         .ok_or(GameError::WrongAccount)?)
 }
 
-/// `seal_key` is the Ristretto key the player's cards get sealed to (G9). The seat joins
+/// `seal_key` is the Ristretto key the player's cards get sealed to. The seat joins
 /// the next hand.
 pub fn sit(ctx: Context<SeatChange>, seat: u8, seal_key: [u8; 32]) -> Result<()> {
     ctx.accounts.sit(seat, seal_key, false, ctx.bumps.cards)
@@ -270,7 +270,7 @@ pub fn sit(ctx: Context<SeatChange>, seat: u8, seal_key: [u8; 32]) -> Result<()>
 #[derive(Accounts)]
 pub struct SitBot<'info> {
     pub sit: SeatChange<'info>,
-    /// Must sign as well as the bot itself (G20).
+    /// Must sign as well as the bot itself.
     pub bot_operator: Signer<'info>,
     #[account(seeds = [CONFIG_SEED], bump = config.bump, has_one = bot_operator @ GameError::Unauthorized)]
     pub config: Box<Account<'info, Config>>,
@@ -317,7 +317,7 @@ pub struct SitIn<'info> {
 }
 
 /// Brings a sat-out seat back for the next hand. Nothing else does. A short stack has to
-/// top up first (G24).
+/// top up first.
 pub fn sit_in(ctx: Context<SitIn>, seat: u8) -> Result<()> {
     let a = ctx.accounts;
     let minimum = a.table.limits.min_to_deal;
@@ -388,7 +388,7 @@ pub struct CloseTable<'info> {
 }
 
 /// Host or admin. The private accounts stay on the PER for good: undelegating them would
-/// publish them (G21).
+/// publish them.
 pub fn close_table(ctx: Context<CloseTable>) -> Result<()> {
     let a = ctx.accounts;
     crank::require_host(&a.signer, &a.table, &a.config)?;

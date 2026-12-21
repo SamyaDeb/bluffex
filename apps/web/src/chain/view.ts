@@ -88,7 +88,7 @@ function resultOf(h: Hand): ResultView | null {
 }
 
 /** The viewer's own Cash Out: what the chain holds for their seat, opened with their salt. A
- *  lock shows only once its commitment is on chain (doc 02: shown as done only when seen). */
+ *  lock shows only once its commitment is on chain (shown as done only when seen). */
 function heroCashOut(t: Table, h: Hand, seat: number, salt: Uint8Array | null | undefined, armed: boolean): HeroCashOut | null {
   if (seat < 0 || !salt || !inPlay(h) || !has(h.dealtIn, seat) || has(h.folded, seat)) return null;
   const street = h.state === STATE.BETTING && (h.street === 1 || h.street === 2) ? (h.street === 1 ? "flop" : "turn") : null;

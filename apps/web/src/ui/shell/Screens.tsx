@@ -1,5 +1,5 @@
 "use client";
-// Missions, profile, locker and leaderboard screens (doc 13 §3, §6).
+// Missions, profile, locker and leaderboard screens.
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { fetchBoard, myWallet, progressConfigured, type BoardRow } from "@/chain/progress";

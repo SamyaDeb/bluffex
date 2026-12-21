@@ -1,4 +1,4 @@
-//! The rules table in doc 08: blinds, betting, timeouts, captures, scoring, pay.
+//! The rules: blinds, betting, timeouts, captures, scoring, pay.
 mod common;
 
 use common::*;
@@ -520,7 +520,7 @@ fn rake_is_five_percent_floored_capped_and_zero_before_the_flop() {
     assert_eq!(rake(&c, 96 * USDC, false), Ok(0));
 }
 
-// ---------- Cash Out (doc 02) ----------
+// ---------- Cash Out ----------
 
 #[test]
 fn the_earliest_locked_street_counts() {

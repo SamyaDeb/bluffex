@@ -85,7 +85,7 @@ export function decodeSessionToken(data: Uint8Array): SessionToken {
 /** A Hydra crank: calls it has left (2^64-1 for "until cancelled") and calls made. */
 export const decodeCrank = (data: Uint8Array) => ({ remaining: readU64(data, 80), executed: readU64(data, 96) });
 
-/** MagicBlock's SOL/USD feed. The stored exponent is wrong; it is -8 (doc 05). */
+/** MagicBlock's SOL/USD feed. The stored exponent is wrong; it is -8. */
 export function decodeFeed(data: Uint8Array): { price: bigint; publishTime: number } {
   return { price: readI64(data, 73), publishTime: Number(readI64(data, 93)) };
 }

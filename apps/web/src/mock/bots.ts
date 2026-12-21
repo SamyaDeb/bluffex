@@ -1,4 +1,4 @@
-// Rule-based bots (doc 04). A bot sees only its own cards, the public hand state
+// Rule-based bots. A bot sees only its own cards, the public hand state
 // and the live price, never another seat's cards.
 import { handValue } from "@/game/table";
 import type { ActionKind, Card, LegalActions } from "@/game/types";
@@ -10,7 +10,7 @@ export interface BotInput {
   livePrice: number | null;
   bluffedThisHand: boolean;
   rand?: () => number;
-  /** Cash Out (doc 02): the price this bot locked at, if it did. Its score is fixed there. */
+  /** Cash Out: the price this bot locked at, if it did. Its score is fixed there. */
   lockedPrice?: number | null;
   /** 0 pre-flop .. 3 river. */
   street?: number;

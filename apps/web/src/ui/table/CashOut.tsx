@@ -1,4 +1,4 @@
-// The Cash Out switch (doc 02, "Cash Out"), on the hero's own panel and phone dock only. It sends
+// The Cash Out switch, on the hero's own panel and phone dock only. It sends
 // nothing by itself: the choice rides inside the commitment that every flop and turn action
 // carries, so turning it on or off makes no request and no one else can see it.
 import { useId } from "react";

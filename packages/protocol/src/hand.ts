@@ -18,7 +18,7 @@ export const active = (h: Hand) => h.dealtIn & ~h.folded;
 export const betweenHands = (h: Hand) => h.state === STATE.WAITING || h.state === STATE.SETTLED;
 
 export interface LegalActions { fold: boolean; check: boolean; call: bigint | null; bet: bigint | null; raise: bigint | null }
-/** Doc 02, "Betting". `call` is what it costs; `bet` and `raise` are the round's new total. */
+/** `call` is what it costs; `bet` and `raise` are the round's new total. */
 export function legalActions(t: Table, h: Hand, seat: number): LegalActions {
   if (h.state !== STATE.BETTING || h.actor !== seat) return { fold: false, check: false, call: null, bet: null, raise: null };
   const toCall = h.currentBet - h.committedRound[seat];
@@ -45,7 +45,7 @@ export function seatState(ledger: PlayerLedger, key: PublicKey, t: Table, h: Han
     missingChips: info.stack < t.limits.stack ? t.limits.stack - info.stack : 0n,
   };
 }
-/** `Hand::holds`: the seat cannot leave or top up now (G15). */
+/** `Hand::holds`: the seat cannot leave or top up now. */
 export function holds(h: Hand, seat: number): boolean {
   if (h.state === STATE.SEEDING || h.state === STATE.DEALING) return has(h.submitted, seat);
   return !betweenHands(h) && has(h.dealtIn, seat);

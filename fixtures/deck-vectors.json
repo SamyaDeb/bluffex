@@ -1,5 +1,5 @@
 {
-  "description": "Golden vectors for the doc 03 shuffle, from programs/market_holdem/tests/deck-vectors.mjs",
+  "description": "Golden vectors for the shuffle, from programs/market_holdem/tests/deck-vectors.mjs",
   "vectors": [
     {
       "name": "zeros",

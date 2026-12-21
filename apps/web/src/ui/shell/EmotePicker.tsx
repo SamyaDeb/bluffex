@@ -1,5 +1,5 @@
 "use client";
-// Quick emotes (doc 13 §6). Fixed set only: no free text, so nothing to moderate.
+// Quick emotes. Fixed set only: no free text, so nothing to moderate.
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../primitives";

@@ -251,7 +251,7 @@ proptest! {
 
     /// A seat acts a second time on a street only when it owes chips after somebody else's bet
     /// or raise, so the clock can only fold it. A Cash Out choice already sent on that street
-    /// is therefore never replaced by a clock check (doc 02, "Cash Out").
+    /// is therefore never replaced by a clock check.
     #[test]
     fn a_second_turn_on_a_street_always_owes_chips((dealt, button, stacks) in deal(), picks in prop::collection::vec(0usize..100, MAX_STEPS)) {
         let mut h = Hand::start(Config::default(), dealt, button, stacks, [0; 4]).unwrap();

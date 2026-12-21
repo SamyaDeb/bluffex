@@ -1,5 +1,5 @@
 "use client";
-// Synthesized sound design (doc 13 §5, §7): no audio files, so nothing to license.
+// Synthesized sound design: no audio files, so nothing to license.
 // Mixer: master / effects / music, plus mute; remembered between visits.
 
 export type Sfx =
@@ -10,7 +10,7 @@ interface Mix {
   muted: boolean;
   sfx: number;
   music: number;
-  /** A soft tick when the live price crosses OPEN (Play the Market, Phase B). Off by default. */
+  /** A soft tick when the live price crosses OPEN. Off by default. */
   crossTick: boolean;
 }
 
@@ -19,7 +19,7 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let sfxBus: GainNode | null = null;
 let musicBus: GainNode | null = null;
-// Sound is off until the player turns it on (doc 13 §6, Phase 10); their choice is remembered.
+// Sound is off until the player turns it on; their choice is remembered.
 let mix: Mix = { muted: true, sfx: 0.7, music: 0, crossTick: false };
 let musicTimer: ReturnType<typeof setInterval> | null = null;
 /** Spectators start with sound off. Not remembered: it does not change the player's mix. */

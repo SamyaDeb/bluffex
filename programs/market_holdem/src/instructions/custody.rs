@@ -1,4 +1,4 @@
-//! Deposits, the private ledger, withdrawals and the rake sweep (doc 03, "Custody").
+//! Deposits, the private ledger, withdrawals and the rake sweep.
 //!
 //! Money crosses between the layers in three public one-way accounts: a ticket in, a
 //! withdrawal request out, a sweep out. The ledger itself is never committed.
@@ -357,7 +357,7 @@ fn pay<'info>(
     )
 }
 
-// ---------- Rake sweep (G17) ----------
+// ---------- Rake sweep ----------
 
 #[derive(Accounts)]
 #[instruction(nonce: u64)]

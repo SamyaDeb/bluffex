@@ -1,5 +1,5 @@
 "use client";
-// Phones (doc 06, "Works at 360 px wide"): below about 900 px wide, or in landscape on a
+// Phones: below about 900 px wide, or in landscape on a
 // phone (short screens), the table uses its own layout (MobileTable) instead of scaling
 // down the 1600×1000 desktop stage.
 import { useSyncExternalStore } from "react";

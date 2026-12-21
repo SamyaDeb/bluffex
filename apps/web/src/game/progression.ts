@@ -1,4 +1,4 @@
-// Progression rules (doc 13 §6). Pure functions, shared by the client and the
+// Progression rules. Pure functions, shared by the client and the
 // future services/progress. XP rewards playing well and finishing hands — never
 // bet size. "Private" checks (bluff win, correct fold, bad beat) use the owner's
 // own cards, run only on the owner's client, and are never published.

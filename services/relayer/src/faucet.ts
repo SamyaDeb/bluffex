@@ -1,4 +1,4 @@
-// POST /faucet {wallet} → 100 test USDC, once per hour per wallet, five times per hour per IP (doc 04).
+// POST /faucet {wallet} → 100 test USDC, once per hour per wallet, five times per hour per IP.
 // The mint authority signs only the mint instruction; another key pays. One instance only.
 import { createAssociatedTokenAccountIdempotentInstruction, createMintToInstruction, unpackMint } from "@solana/spl-token";
 import { ataKey, Base, keypairSigner, NotSeenError } from "@bluffex/protocol";

@@ -1,5 +1,5 @@
 "use client";
-// The tutorial hand (doc 12 §5, Priority 2) on the practice table: six bubbles, skippable at
+// The tutorial hand on the practice table: six bubbles, skippable at
 // every step, by touch, mouse or keyboard (F / C / R, Tab and Enter), at 360 px and with
 // reduced motion. Offline: the mock engine and a scripted price, nothing from the chain.
 import Link from "next/link";

@@ -1,4 +1,4 @@
-// Cash Out on the practice table (doc 02, "Cash Out"): the switch goes with the next action on
+// Cash Out on the practice table: the switch goes with the next action on
 // the street, the clock's action holds, the score runs to the lock price, and only a revealed
 // seat shows its lock. One scripted heads-up hand per test, fake timers, a price we set.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -1,4 +1,4 @@
-//! The Hydra crank that calls `advance` (doc 05, spike S7).
+//! The Hydra crank that calls `advance`.
 use super::advance::*;
 use crate::{constants::*, errors::GameError, state::*};
 use anchor_lang::prelude::*;
@@ -91,7 +91,7 @@ pub struct Schedule<'info> {
 }
 
 /// Host or admin. Replaces the table's crank, between hands or when the hand is stuck:
-/// either of them may be playing, and a hand without a crank is void (G22).
+/// either of them may be playing, and a hand without a crank is void.
 pub fn schedule(ctx: Context<Schedule>, seed: [u8; 32]) -> Result<()> {
     let a = ctx.accounts;
     require_host(&a.signer, &a.advance.table, &a.advance.config)?;
@@ -202,7 +202,7 @@ pub struct CancelCrank<'info> {
     pub programs: CrankPrograms<'info>,
 }
 
-/// Host or admin, between hands only (G22).
+/// Host or admin, between hands only.
 pub fn cancel_crank(ctx: Context<CancelCrank>) -> Result<()> {
     let a = ctx.accounts;
     require_host(&a.signer, &a.table, &a.config)?;

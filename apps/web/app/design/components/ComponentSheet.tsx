@@ -46,7 +46,7 @@ export function ComponentSheet() {
   return (
     <main className="sheet">
       <h1>Components</h1>
-      <p className="lede">Doc 13 "Neon Pit": every component in all of its states. Tokens live in src/ui/styles/tokens.css.</p>
+      <p className="lede">Every component in all of its states. Tokens live in src/ui/styles/tokens.css.</p>
 
       <h2>Colour</h2>
       <div className="sheet-row">

@@ -7,6 +7,6 @@ export interface GameSource {
   getView(): TableView;
   /** Resolves once the table state shows the action; rejects if it was refused. */
   act(kind: ActionKind): Promise<void>;
-  /** Cash Out (doc 02): lock with the next action this street (true) or hold (false). */
+  /** Cash Out: lock with the next action this street (true) or hold (false). */
   setCashOut?(on: boolean): void;
 }

@@ -25,7 +25,7 @@ const base = (o: Partial<HandOutcome>): HandOutcome => ({
 const total = (o: HandOutcome) => xpForHand(o, privateFlags(o)).reduce((a, l) => a + l.xp, 0);
 const stats: Stats = { hands: 0, wins: 0, showdownWins: 0, bluffWins: 0, correctFolds: 0, bestPot: 0, winStreak: 0, bestStreak: 0, noTimeoutRun: 0 };
 
-describe("XP rules (doc 13 §6)", () => {
+describe("XP rules", () => {
   it("hand played gives 5; a timeout gives none", () => {
     expect(total(base({}))).toBe(XP.handPlayed);
     expect(total(base({ timedOut: true }))).toBe(0);

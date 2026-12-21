@@ -1,4 +1,4 @@
-// Holds the bot-operator key, which labels a seat as a bot (G20), and does nothing else.
+// Holds the bot-operator key, which labels a seat as a bot, and does nothing else.
 // Bots ask over a local socket. It builds the `sit_bot` transaction itself, for listed
 // wallets only, and signs as operator; the bot adds its own signature.
 import { PublicKey, Transaction } from "@solana/web3.js";

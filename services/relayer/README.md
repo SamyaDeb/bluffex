@@ -6,7 +6,7 @@ Five small services, the bots and a host that runs them all. Each is its own pro
 |---|---|---|---|
 | Crank backup | `pnpm crank` | no key (makes a throw-away one) | Sends `advance` when a step is overdue or a price is due; restores a missing crank; evicts seats sat out past the table's eviction time |
 | Faucet | `pnpm faucet` | `FAUCET_SIGNER_REF` (mint authority, holds no SOL), `FAUCET_PAYER_REF` (SOL) | 100 test USDC, once per hour per wallet, five times per hour per IP |
-| Sponsor | `pnpm sponsor` | `SPONSOR_SIGNER_REF` (SOL) | Pays the rent of players' base accounts and of tables players create (G28), delegates those tables, pays out withdrawals, closes expired session tokens |
+| Sponsor | `pnpm sponsor` | `SPONSOR_SIGNER_REF` (SOL) | Pays the rent of players' base accounts and of tables players create, delegates those tables, pays out withdrawals, closes expired session tokens |
 | Health | `pnpm health` | nothing | `GET /health`, public facts only |
 | Bot signer | `pnpm bot-signer` | `BOT_OPERATOR_REF`, `BOT_WALLETS`, `BOT_SIGNER_SOCKET` | Co-signs `sit_bot` for listed wallets |
 | Bot (one per seat) | `pnpm bot` | `BOT_DIR`, `BOT_TABLE`, `BOT_SIGNER_SOCKET` | Plays one seat |
@@ -27,7 +27,7 @@ Keys are never values, only references: `NAME=file:/absolute/path.json`, mode 60
 | `TRUSTED_PROXY_HOPS` | 0 | How many of your own proxies stand in front. At 0, `X-Forwarded-For` is ignored |
 | `LIMIT_PER_WALLET` (sponsor), `LIMIT_PER_IP` | 1, 5 | Requests per hour; the sponsor counts each kind apart. Five per IP so players on one network can all join |
 | `FAUCET_HOURLY_CAP`, `SPONSOR_HOURLY_CAP` | 60, 120 | Everybody together, per hour |
-| `TABLE_LIMIT_PER_WALLET`, `TABLE_LIMIT_PER_IP`, `TABLE_HOURLY_CAP` | 1, 2, 6 | Sponsored tables (G28), per hour. A table costs the sponsor about 0.0405 SOL, as much as 3.5 new players |
+| `TABLE_LIMIT_PER_WALLET`, `TABLE_LIMIT_PER_IP`, `TABLE_HOURLY_CAP` | 1, 2, 6 | Sponsored tables, per hour. A table costs the sponsor about 0.0405 SOL, as much as 3.5 new players |
 | `TABLE_RESERVE_SOL` | 0.05 | A table is paid only if this much SOL above `SOL_FLOOR` stays, so tables never use up what new players need |
 | `SOL_FLOOR` | 0.01 | Below this many SOL the payer stops |
 | `INSTANCE` | `crank` | Name of this crank backup; give each its own |

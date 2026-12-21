@@ -1,4 +1,4 @@
-// Dev-only TypeScript model of the doc 02 rules, used by the mock engine and the
+// Dev-only TypeScript model of the rules, used by the mock engine and the
 // design prototype. The real rules live in the on-chain program; the production
 // client never decides legality, scores or payouts.
 
@@ -83,7 +83,7 @@ export interface Settlement {
   oddUnitTo: number | null;
 }
 
-// ---------- Cash Out (doc 02) ----------
+// ---------- Cash Out ----------
 
 /** 0 none, 1 locked at the flop price P1, 2 locked at the turn price P2. */
 export type LockStreet = 0 | 1 | 2;

@@ -1,5 +1,5 @@
 // View model the table UI renders. It mirrors the public `Table` / `Hand` accounts
-// (doc 07) plus the viewer's own `HoleCards`. Other seats' cards appear only when
+// plus the viewer's own `HoleCards`. Other seats' cards appear only when
 // revealed at showdown; folded hands never appear.
 
 export type Street = "preflop" | "flop" | "turn" | "river";
@@ -46,12 +46,12 @@ export interface SeatView {
   net: number | null;
   disconnected?: boolean;
   meta?: SeatMeta;
-  /** Cash Out street, public only for a seat that revealed at showdown (doc 02). Never set for
+  /** Cash Out street, public only for a seat that revealed at showdown. Never set for
    *  a folded or mucked seat, or before the reveal. */
   cashedOut?: "flop" | "turn" | null;
 }
 
-/** The viewer's own Cash Out state (doc 02, "Cash Out"). Only the hero's client has it: it is
+/** The viewer's own Cash Out state. Only the hero's client has it: it is
  *  read back from the public commitments with the hero's private salt. */
 export interface HeroCashOut {
   /** The street a lock can be sent on now (flop or turn betting, hero still in); else null. */

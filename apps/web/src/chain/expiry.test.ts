@@ -20,7 +20,7 @@ function world(opts: { stored: { key: PublicKey; validUntil: number }[]; tokens?
   return { d, calls };
 }
 
-describe("F1: an expired session is cleared when the app opens", () => {
+describe("an expired session is cleared when the app opens", () => {
   it("clears the expired reader on the chain first, then forgets it here", async () => {
     const k = Keypair.generate().publicKey;
     const { d, calls } = world({ stored: [{ key: k, validUntil: NOW - 10 }], tokens: new Map([[k.toBase58(), NOW - 10]]), reader: k });

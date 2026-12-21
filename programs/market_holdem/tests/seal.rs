@@ -1,4 +1,4 @@
-//! Sealed cards against vectors made by an independent Node script (doc 03, G9).
+//! Sealed cards against vectors made by an independent Node script.
 mod common;
 
 use common::read_fixture;

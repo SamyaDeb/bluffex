@@ -1,4 +1,4 @@
-//! Every account of the game (doc 07).
+//! Every account of the game.
 use crate::{
     constants::HISTORY_LEN,
     rules::{self, MAX_SEATS},
@@ -51,7 +51,7 @@ impl From<Limits> for rules::Config {
     }
 }
 
-/// Doc 03, "Timing", in seconds.
+/// In seconds.
 #[derive(AnchorSerialize, AnchorDeserialize, InitSpace, Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Timers {
     pub entropy: u16,
@@ -82,12 +82,12 @@ impl Default for Timers {
 #[derive(InitSpace)]
 pub struct Config {
     pub admin: Pubkey,
-    /// Must co-sign every `sit_bot` (G20).
+    /// Must co-sign every `sit_bot`.
     pub bot_operator: Pubkey,
     pub mint: Pubkey,
-    /// The only validator any account is delegated to (G11).
+    /// The only validator any account is delegated to.
     pub validator: Pubkey,
-    /// The only VRF queue the game uses (G12).
+    /// The only VRF queue the game uses.
     pub oracle_queue: Pubkey,
     pub limits: Limits,
     pub timers: Timers,
@@ -163,7 +163,7 @@ pub struct Seat {
     /// All zeros if the seat is empty.
     pub wallet: Pubkey,
     pub session: Pubkey,
-    /// Ristretto public key the player's cards are sealed to (G9).
+    /// Ristretto public key the player's cards are sealed to.
     pub seal_key: [u8; 32],
     /// Chips behind. Live during a hand.
     pub stack: u64,
@@ -172,7 +172,7 @@ pub struct Seat {
     pub sat_out_since: i64,
     /// Timeouts in a row, across hands.
     pub timeouts: u8,
-    /// Entropy windows missed in a row (G23).
+    /// Entropy windows missed in a row.
     pub missed: u8,
 }
 
@@ -234,7 +234,7 @@ pub struct LastResult {
     pub winners: u8,
     pub payouts: [u64; MAX_SEATS],
     pub refunds: [u64; MAX_SEATS],
-    /// Cash Out street of each revealed seat: 0 none, 1 flop, 2 turn (doc 02). Written only
+    /// Cash Out street of each revealed seat: 0 none, 1 flop, 2 turn. Written only
     /// for revealed seats; a folded or mucked seat's choice is never shown and stays 0.
     pub locks: [u8; MAX_SEATS],
 }
@@ -252,7 +252,7 @@ pub struct Hand {
     /// VRF request number. Never reused.
     pub request_no: u64,
     pub failed_deals: u8,
-    /// Seats that may join this hand, fixed when `Seeding` starts (G15).
+    /// Seats that may join this hand, fixed when `Seeding` starts.
     pub eligible: u8,
     pub submitted: u8,
     pub dealt_in: u8,
@@ -281,12 +281,12 @@ pub struct Hand {
     pub prices: [i64; 4],
     pub publish_times: [i64; 4],
     pub commitment: [u8; 32],
-    /// Commitment to each dealt-in seat's cards and salt (G9).
+    /// Commitment to each dealt-in seat's cards and salt.
     pub open: [[u8; 32]; MAX_SEATS],
     /// Seats that have revealed, and their cards.
     pub revealed: u8,
     pub cards: [[i8; 2]; MAX_SEATS],
-    /// Cash Out commitments (doc 03, "Cash Out"): per street (0 flop, 1 turn) and seat, the
+    /// Cash Out commitments: per street (0 flop, 1 turn) and seat, the
     /// latest `lock_commit` sent with an action. All zeros: none, or the clock acted (hold).
     /// Hashes only; the choice inside opens at `reveal`.
     pub lock_commits: [[[u8; 32]; MAX_SEATS]; 2],
@@ -345,13 +345,13 @@ impl Hand {
         };
     }
 
-    /// No hand is being played, so nobody gains by stopping the crank now (G22).
+    /// No hand is being played, so nobody gains by stopping the crank now.
     pub fn between_hands(&self) -> bool {
         matches!(self.state, STATE_WAITING | STATE_SETTLED)
     }
 
     /// The seat submitted entropy for the current hand, or is dealt into it. Its stack
-    /// and owner must not change until the hand is over (G15).
+    /// and owner must not change until the hand is over.
     pub fn holds(&self, seat: u8) -> bool {
         let seats = match self.state {
             STATE_SEEDING | STATE_DEALING => self.submitted,
@@ -395,7 +395,7 @@ pub const END_VOID: u8 = 3;
 
 pub const NOBODY: u8 = u8::MAX;
 
-/// One seat's cards, sealed to its player (G9). Private as well, as a second layer.
+/// One seat's cards, sealed to its player. Private as well, as a second layer.
 #[account]
 #[derive(InitSpace)]
 pub struct HoleCards {

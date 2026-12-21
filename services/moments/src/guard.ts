@@ -11,7 +11,7 @@ export interface GuardRules {
   claim: Rules;
   /** New mints per hour, for everybody together. */
   mintsPerHour: number;
-  /** SOL one card costs the operator (0.00244 measured on devnet, Phase C). */
+  /** SOL one card costs the operator (0.00244 measured on devnet). */
   cardCostSol: number;
 }
 

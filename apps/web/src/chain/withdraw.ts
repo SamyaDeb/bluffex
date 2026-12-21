@@ -1,4 +1,4 @@
-// The one withdraw flow (G26), shared by the wallet page, the table's top bar and the phone
+// The one withdraw flow, shared by the wallet page, the table's top bar and the phone
 // dock. It sends through `WalletFlows.withdraw` (the request is created only now and filled
 // at once, then paid by the sponsor), then this browser checks the payment itself: the
 // signature must be confirmed on base by its own connection, and the wallet's token balance

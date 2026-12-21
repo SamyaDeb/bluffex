@@ -1,5 +1,5 @@
 "use client";
-// Dev-only stand-in for services/progress (doc 13 §7). Lives in the browser's
+// Dev-only stand-in for services/progress. Lives in the browser's
 // localStorage so private flags never leave this device. The real service will
 // receive only public settled-hand data and reuse src/game/progression.ts.
 import { useSyncExternalStore } from "react";

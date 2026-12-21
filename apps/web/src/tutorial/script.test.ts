@@ -64,7 +64,7 @@ describe("tutorial hand", () => {
     expect(v.result?.winners).toEqual([HERO]);
     expect(v.seats[HERO]!.last?.kind).not.toBe("timeout-fold");
   });
-  it("uses doc 12's six steps plus Cash Out in plain words, with no chain words", () => {
+  it("uses six steps plus Cash Out in plain words, with no chain words", () => {
     expect(Object.keys(STEP_TEXT)).toHaveLength(7);
     for (const t of Object.values(STEP_TEXT)) expect(t).not.toMatch(/\b(PER|VRF|commit|rollup|wallet)\b/i);
   });

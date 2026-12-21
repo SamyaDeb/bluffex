@@ -908,7 +908,7 @@
   }
 }
 
-/* Play the Market, Phase B: points first and large, the % small beside it. */
+/* Points first and large, the % small beside it. */
 .mt-meter b.mt-pts {
   display: inline-flex;
   align-items: baseline;

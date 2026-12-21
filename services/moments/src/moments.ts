@@ -1,4 +1,4 @@
-// Moments service (Play the Market, Phase C). Reads only public data, the way services/progress
+// Moments service. Reads only public data, the way services/progress
 // does: each table's Table and Hand accounts on the PER, with no login. Finds moments in every
 // settled hand once (`Hand.lastResult`), and mints a cosmetic Metaplex Core card on base-layer
 // devnet when the player claims one with a signature from the seat's wallet.

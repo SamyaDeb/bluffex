@@ -8,7 +8,7 @@ import { TableScene } from "@/ui/table/Table";
 import { WinBurst } from "@/ui/table/WinBurst";
 import { TableHud, TopBar } from "@/ui/table/TopBar";
 
-/** Every client state from doc 06, for checking that each banner fits (Phase 10, at 360 px). */
+/** Every client state, for checking that each banner fits (at 360 px). */
 const BANNERS: Record<string, Partial<LiveStatus> & { seated?: boolean; canJoin?: boolean; joining?: boolean }> = {
   none: {},
   sending: { pending: "call" },
@@ -116,7 +116,7 @@ export function FramesGallery({ stage, banner, fx }: { stage: number | null; ban
   );
 }
 
-/** The three win moments on a frame, with Replay (Phase 10): ?stage=n&fx=win|bigwin|monster. */
+/** The three win moments on a frame, with Replay: ?stage=n&fx=win|bigwin|monster. */
 const FX_NET = { win: 3_000_000, bigwin: 9_000_000, monster: 24_000_000 } as const;
 function FxDemo({ frame, tier }: { frame: ReturnType<typeof buildFrames>[number]; tier: keyof typeof FX_NET }) {
   const [n, setN] = useState(0);

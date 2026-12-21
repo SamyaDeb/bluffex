@@ -1,4 +1,4 @@
-// Motion tokens (plan A6). Every duration in the app comes from here.
+// Motion tokens. Every duration in the app comes from here.
 export const ease = [0.2, 0.8, 0.2, 1] as const;
 export const spring = { type: "spring", stiffness: 500, damping: 30 } as const;
 

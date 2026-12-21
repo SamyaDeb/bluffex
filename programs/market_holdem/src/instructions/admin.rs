@@ -8,7 +8,7 @@ use anchor_spl::token::{Mint, Token, TokenAccount};
 
 #[derive(Accounts)]
 pub struct InitConfig<'info> {
-    /// The program's upgrade authority, which becomes the admin (G19).
+    /// The program's upgrade authority, which becomes the admin.
     pub authority: Signer<'info>,
     #[account(mut)]
     pub payer: Signer<'info>,

@@ -1,4 +1,4 @@
-// Moment cards (Play the Market, Phase C): cosmetic Metaplex Core assets on base-layer devnet.
+// Moment cards: cosmetic Metaplex Core assets on base-layer devnet.
 // The moments service (services/moments) finds moments in public settled hands and mints a
 // card when the seat's wallet signs a claim. This browser signs with the wallet it holds
 // (the seat's wallet, which the program records in `Hand.lastResult`; a session key cannot

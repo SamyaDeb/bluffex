@@ -1,4 +1,4 @@
-//! Sealed cards (doc 03, "Sealed cards, exactly", G9).
+//! Sealed cards.
 //!
 //! The callback encrypts each hand to the Ristretto key its player registered, so no
 //! account ever holds a plaintext card, salt, seed or deck.
@@ -63,7 +63,7 @@ pub fn open_commitment(
     hashv(&[TAG_OPEN, table, &number, &[seat], &card_bytes(cards), salt]).to_bytes()
 }
 
-/// Cash Out commitment sent with every flop and turn action (doc 03, "Cash Out").
+/// Cash Out commitment sent with every flop and turn action.
 /// `street` is 1 for the flop and 2 for the turn; `seq` is the seat's action counter on that
 /// street, so two actions never share a hash even with the same choice. The 30-byte salt is
 /// what hides the one-bit choice; it is never published unless the player reveals.

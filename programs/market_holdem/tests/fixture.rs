@@ -51,7 +51,7 @@ struct Step {
     seat: u8,
     action: String,
     add: u64,
-    /// Cash Out: this flop or turn action carried a lock choice (doc 02).
+    /// Cash Out: this flop or turn action carried a lock choice.
     #[serde(default)]
     lock: bool,
 }
@@ -107,7 +107,7 @@ fn every_fixture_hand_settles_exactly() {
         rake_bps: c.rake_bps,
         rake_cap: c.rake_cap,
     };
-    assert_eq!(config, Config::default(), "doc 02 defaults");
+    assert_eq!(config, Config::default(), "default stakes");
     assert_eq!(file.hands.len(), 12);
     for fixture in &file.hands {
         replay(config, fixture);

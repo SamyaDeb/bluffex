@@ -1,5 +1,5 @@
 "use client";
-// Offered once to a new player (doc 12 §5): shown on the first visit to the hub, then never
+// Offered once to a new player: shown on the first visit to the hub, then never
 // again, whatever they choose. Replayable any time from Rules.
 import Link from "next/link";
 import { useEffect, useState } from "react";

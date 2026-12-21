@@ -123,11 +123,11 @@ describe("ends of a hand", () => {
 });
 
 describe("seats", () => {
-  it("sat out (G23) after two timeouts", () => {
+  it("sat out after two timeouts", () => {
     const s = snap("sat-out");
     expect(view(s).seats[heroSeat(s)]!.status).toBe("sittingOut");
   });
-  it("short stack (derived, G24): the stack the program holds, sat out", () => {
+  it("short stack (derived): the stack the program holds, sat out", () => {
     const s = snap("settled-showdown"), seat = heroSeat(s), seats = s.table.seats.map((x, i) => (i === seat ? { ...x, stack: s.table.limits.minToDeal - 1n, satOut: true } : x));
     const v = view({ ...s, table: { ...s.table, seats } });
     expect(v.seats[seat]).toMatchObject({ status: "sittingOut", stack: Number(s.table.limits.minToDeal) - 1 });

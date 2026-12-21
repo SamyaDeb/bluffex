@@ -131,7 +131,7 @@ describe("seat and ledger", () => {
 });
 
 describe("what comes next", () => {
-  it("legal actions follow doc 02", () => {
+  it("legal actions follow the rules", () => {
     const t = table(), h = hand();
     expect(P.legalActions(t, h, 1)).toEqual({ fold: true, check: false, call: 2_000_000n, bet: null, raise: 4_000_000n });
     expect(P.legalActions(t, { ...h, betsThisRound: 4 }, 1).raise).toBeNull();

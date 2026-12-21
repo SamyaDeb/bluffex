@@ -1,5 +1,5 @@
 "use client";
-// Neon Pit primitives (doc 13 §2, §4). Every one renders all of its states from props.
+// Neon Pit primitives. Every one renders all of its states from props.
 import { animate, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { arrow, changePct, direction, handName, pctStr, priceStr, usdc } from "@/game/format";

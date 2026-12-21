@@ -1,4 +1,4 @@
-// Golden sealed hands, written from doc 03 "Sealed cards, exactly" and not from the Rust
+// Golden sealed hands, written from the specification and not from the Rust
 // code. Run: node programs/market_holdem/tests/seal-vectors.mjs > fixtures/seal-vectors.json
 // Every key and seed here is made up for the test.
 import { createHash } from "node:crypto";
@@ -62,5 +62,5 @@ const vectors = cases.map(({ seat, cards, handNumber }, n) => {
     secret: hex(secret), key: hex(K), ephemeral_key: hex(R), sealed: hex(sealed), salt: hex(salt), open: hex(open),
   };
 });
-const description = "Golden vectors for the doc 03 sealed cards, from programs/market_holdem/tests/seal-vectors.mjs. All keys are made up.";
+const description = "Golden vectors for the sealed cards, from programs/market_holdem/tests/seal-vectors.mjs. All keys are made up.";
 console.log(JSON.stringify({ description, vectors }, null, 2));

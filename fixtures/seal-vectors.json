@@ -1,5 +1,5 @@
 {
-  "description": "Golden vectors for the doc 03 sealed cards, from programs/market_holdem/tests/seal-vectors.mjs. All keys are made up.",
+  "description": "Golden vectors for the sealed cards, from programs/market_holdem/tests/seal-vectors.mjs. All keys are made up.",
   "vectors": [
     {
       "seed": "0000000000000000000000000000000000000000000000000000000000000000",

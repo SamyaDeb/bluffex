@@ -17,7 +17,7 @@ pub const PROGRAM_IDENTITY: Pubkey = Pubkey::new_from_array(IDENTITY_PDA.0);
 /// Number of accounts below. Sizes the crank.
 pub const ADVANCE_ACCOUNTS: usize = 19;
 
-/// The fixed account list of the crank (G1). Private accounts are bound by the table and
+/// The fixed account list of the crank. Private accounts are bound by the table and
 /// seat written into them at creation, which is cheaper than deriving nine PDAs per call.
 /// There is only one `Config`, one `HouseLedger` and one `Season`, so their type is enough.
 #[derive(Accounts)]
@@ -54,7 +54,7 @@ pub struct Advance<'info> {
     /// CHECK: this program's identity PDA, which signs VRF requests
     #[account(address = PROGRAM_IDENTITY)]
     pub program_identity: UncheckedAccount<'info>,
-    /// CHECK: the one queue named in `Config` (G12)
+    /// CHECK: the one queue named in `Config`
     #[account(mut, address = config.oracle_queue)]
     pub oracle_queue: UncheckedAccount<'info>,
     /// CHECK: pinned address
@@ -108,7 +108,7 @@ impl Advance<'_> {
         match hand.state {
             STATE_WAITING | STATE_SETTLED if late => {
                 // Without a crank the host could start a hand and abandon it when
-                // losing (G22). `ensure_crank` is open to anyone.
+                // losing. `ensure_crank` is open to anyone.
                 let ready = !self.config.paused
                     && !self.table.closed
                     && self.table.crank != Pubkey::default()

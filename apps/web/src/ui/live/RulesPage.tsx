@@ -1,4 +1,4 @@
-// Rules and fairness in plain words: what is proven and what is not (doc 03).
+// Rules and fairness in plain words: what is proven and what is not.
 import Link from "next/link";
 import { PROGRAM_ID } from "@bluffex/protocol";
 import { ShellPage } from "../shell/ShellNav";

@@ -68,7 +68,7 @@ export function PlayNow() {
           await account.prepare(step);
           break;
         } catch (e) {
-          // G25: someone blocked this wallet's private account. Its funds are safe; use a new wallet.
+          // Someone blocked this wallet's private account. Its funds are safe; use a new wallet.
           if (!/blocked/.test(String((e as Error).message)) || attempt > 0) throw e;
           setNote("Someone blocked this new wallet's private account, so we are making you another wallet. Nothing was lost.");
           await keystore().replaceWallet();

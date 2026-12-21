@@ -1,4 +1,4 @@
-//! PER permissions. A permission stops ordinary reads, not guessing (doc 05).
+//! PER permissions. A permission stops ordinary reads, not guessing.
 use anchor_lang::{
     prelude::*,
     system_program::{transfer, Transfer},

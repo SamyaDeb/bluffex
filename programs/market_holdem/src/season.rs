@@ -1,4 +1,4 @@
-//! The season table: people ranked by what they win per hand (doc 07, "Season").
+//! The season table: people ranked by what they win per hand.
 //!
 //! Written by `settle` from public results only. Nothing here can fail, because an error
 //! would stop the hand: numbers saturate, and a full list is a normal case.

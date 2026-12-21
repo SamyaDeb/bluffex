@@ -1,5 +1,5 @@
 "use client";
-// Create table (G28): the sponsor pays and delegates, this browser makes the seats private,
+// Create table: the sponsor pays and delegates, this browser makes the seats private,
 // and the link holds only the table id.
 import Link from "next/link";
 import { useState } from "react";
@@ -38,7 +38,7 @@ export function CreateTable() {
           setMade(id.toString());
           break;
         } catch (e) {
-          // G25: a stranger blocked one of its permission addresses. Use a new id.
+          // A stranger blocked one of its permission addresses. Use a new id.
           if ((e as Error).name !== "TableBlockedError" || attempt >= 2) throw e;
         }
       }

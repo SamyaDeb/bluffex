@@ -1,5 +1,5 @@
 // The ranking of the on-chain season. The program only adds up hands and net chips, for
-// people, never bots (doc 07, "Season"); the order is worked out here from that public data.
+// people, never bots; the order is worked out here from that public data.
 import idl from "../idl/market_holdem.json" with { type: "json" };
 import type { Season, SeasonPlayer } from "./accounts.ts";
 import { isNobody } from "./util.ts";

@@ -1,8 +1,8 @@
-// What a bot does (doc 04). Ported from apps/web/src/mock/bots.ts. It knows its own two
+// What a bot does. Ported from apps/web/src/mock/bots.ts. It knows its own two
 // cards, the public hand and the live price, and nothing else.
 import type { ActionKind, LegalActions } from "@bluffex/protocol";
 
-/** `locked`: the price the bot cashed out at (doc 02, "Cash Out"), if it did; its score is
+/** `locked`: the price the bot cashed out at, if it did; its score is
  *  fixed there. `street`: 0 pre-flop .. 3 river. */
 export interface View { cards: readonly number[]; legal: LegalActions; p0: bigint; live: bigint | null; bluffed: boolean; random?: () => number; locked?: bigint | null; street?: number }
 export interface Choice { action: ActionKind; bluff: boolean }

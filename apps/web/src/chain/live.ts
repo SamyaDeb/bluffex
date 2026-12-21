@@ -25,7 +25,7 @@ export function getAccount(onStep?: OnStep): Promise<Account> {
 export async function existingAccount(): Promise<Account | null> {
   return opening || (await keystore().hasWallet()) ? getAccount() : null;
 }
-/** After a new burner (G25). */
+/** After a new burner. */
 export function forgetAccount() {
   opening = null;
 }

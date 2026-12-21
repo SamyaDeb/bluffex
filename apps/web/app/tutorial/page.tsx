@@ -1,6 +1,6 @@
 import { TutorialTable } from "@/tutorial/TutorialTable";
 
-// The tutorial hand: offline, on the practice engine (doc 12 §5, Priority 2).
+// The tutorial hand: offline, on the practice engine.
 export default function Page() {
   return <TutorialTable />;
 }

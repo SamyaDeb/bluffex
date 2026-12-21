@@ -1,4 +1,4 @@
-// The player's side of sealed cards (doc 03, G9). Cards and salts exist only in memory.
+// The player's side of sealed cards. Cards and salts exist only in memory.
 import { ristretto255 } from "@noble/curves/ed25519.js";
 import type { PublicKey } from "@solana/web3.js";
 import type { Hand, HoleCards } from "./accounts.ts";
@@ -9,7 +9,7 @@ const TAG_PAD = ascii("bluffex/v1/pad__");
 const TAG_OPEN = ascii("bluffex/v1/open_");
 const TAG_LOCK = ascii("bluffex/v1/lock_");
 
-/** Cash Out choices inside a lock commitment (doc 03, "Cash Out"). */
+/** Cash Out choices inside a lock commitment. */
 export const CHOICE_HOLD = 0;
 export const CHOICE_LOCK = 1;
 

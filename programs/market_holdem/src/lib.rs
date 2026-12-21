@@ -1,4 +1,4 @@
-//! Bluffex: poker where the board is the live SOL chart (docs 02, 03 and 07).
+//! Bluffex: poker where the board is the live SOL chart.
 //! `market_holdem` is its code name.
 //!
 //! Never log, return or put in an error anything that comes from a private account.

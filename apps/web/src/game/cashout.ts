@@ -1,4 +1,4 @@
-// Cash Out words and numbers for the screen (doc 02, "Cash Out"). Pure. Only the hero's own
+// Cash Out words and numbers for the screen. Pure. Only the hero's own
 // state goes in (`view.heroCashOut`, the hero's cards), so nothing here can show an opponent's
 // choice; a seat's `cashedOut` is public only after that seat revealed at showdown.
 import { positionPoints, priceStr } from "./format";

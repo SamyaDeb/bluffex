@@ -1,5 +1,5 @@
 "use client";
-// Moment cards (Play the Market, Phase C): the claim toast at a live table, the practice toast,
+// Moment cards: the claim toast at a live table, the practice toast,
 // and the Collection on the profile. A card is cosmetic only: it never changes play or odds and
 // is never sold. A card shows as minted only once it is read back from the chain.
 import { useCallback, useEffect, useRef, useState } from "react";

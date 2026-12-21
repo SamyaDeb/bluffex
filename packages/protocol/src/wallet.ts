@@ -1,5 +1,5 @@
 // What the wallet itself does: open an account, deposit, change the session key, withdraw.
-// On base somebody else pays, because players hold no SOL (G16, G27).
+// On base somebody else pays, because players hold no SOL.
 import { PublicKey, Transaction, type TransactionInstruction } from "@solana/web3.js";
 import { decode } from "./accounts.ts";
 import { ataKey, ledgerKey, PERMISSION_PROGRAM, permissionKey, PROGRAM_ID, sessionTokenKey, TableKeys, ticketKey, withdrawalKey } from "./addresses.ts";
@@ -9,7 +9,7 @@ import { act } from "./player.ts";
 import type { Base, Per, TxSigner } from "./rpc.ts";
 import { equalBytes, fromBase64, isNobody, waitFor } from "./util.ts";
 
-/** G25: the wallet's private account cannot be made private. Its funds are safe; use a new wallet. */
+/** The wallet's private account cannot be made private. Its funds are safe; use a new wallet. */
 export class BlockedError extends Error {
   constructor() {
     super("this wallet's private account is blocked; use a new wallet");
@@ -17,13 +17,13 @@ export class BlockedError extends Error {
   }
 }
 
-/** The base transactions a sponsor pays for (doc 07, "Relayer service"). */
+/** The base transactions a sponsor pays for. */
 export type SponsorRequest =
   | { kind: "ledger"; wallet: PublicKey; session: PublicKey }
   | { kind: "session"; wallet: PublicKey; session: PublicKey; validUntil: number }
   | { kind: "deposit"; wallet: PublicKey; amount: bigint; nonce: bigint }
   | { kind: "withdrawal"; wallet: PublicKey; nonce: bigint }
-  /** A table hosted by `wallet` (G28). The sponsor delegates its ten accounts afterwards. */
+  /** A table hosted by `wallet`. The sponsor delegates its ten accounts afterwards. */
   | { kind: "table"; wallet: PublicKey; id: bigint; botsAllowed: boolean };
 
 /** Both sides build from this: the sponsor to create, the player to check. */
@@ -74,7 +74,7 @@ export class RelayerClient {
   async payWithdrawal(wallet: PublicKey, nonce: bigint): Promise<string> {
     return (await this.post(`${this.sponsorUrl}/pay-withdrawal`, { wallet: wallet.toBase58(), nonce: nonce.toString() })).signature;
   }
-  /** The sponsor sends the ten delegations of a table it paid for itself (G28). */
+  /** The sponsor sends the ten delegations of a table it paid for itself. */
   async delegateTable(wallet: PublicKey, id: bigint): Promise<string[]> {
     return (await this.post(`${this.sponsorUrl}/delegate-table`, { wallet: wallet.toBase58(), id: id.toString() })).signatures;
   }
@@ -97,7 +97,7 @@ export class WalletFlows {
     return this.base.submit(tx);
   }
 
-  /** The ledger, and then its permission. Must come before any deposit (G25). Safe to repeat. */
+  /** The ledger, and then its permission. Must come before any deposit. Safe to repeat. */
   async openLedger(sessionKey: PublicKey): Promise<void> {
     const ledger = ledgerKey(this.wallet);
     if (!(await this.base.owner(ledger))) {
@@ -117,7 +117,7 @@ export class WalletFlows {
       throw isGameError(e) ? new BlockedError() : e;
     });
   }
-  /** G25: somebody sent lamports to the ledger's permission address on base before the
+  /** Somebody sent lamports to the ledger's permission address on base before the
    *  permission existed. Such an address can never hold the permission. */
   async permissionBlocked(): Promise<boolean> {
     const a = await this.base.account(permissionKey(ledgerKey(this.wallet)));
@@ -145,7 +145,7 @@ export class WalletFlows {
       (await this.per.read("PlayerLedger", ledgerKey(this.wallet)))!.session.equals(key));
   }
 
-  /** Logout (F1): the ledger, and the seat's cards if seated, stop naming any session key.
+  /** Logout: the ledger, and the seat's cards if seated, stop naming any session key.
    *  Closing or expiring the token on base does not do this; only the wallet can. Afterwards
    *  the old key reads nothing, with its old login or a new one. Safe to repeat. */
   async clearSession(tableId: bigint | null): Promise<void> {
@@ -172,7 +172,7 @@ export class WalletFlows {
     if (!(await consumed())) await act(this.per, [custody.creditDeposit(this.wallet, nonce)], [this.signer], consumed);
   }
 
-  /** The request is created only now and filled at once (G26): while an empty one is open,
+  /** The request is created only now and filled at once: while an empty one is open,
    *  anyone can search the balance. */
   async withdraw(amount: bigint, nonce: bigint): Promise<string> {
     const request = withdrawalKey(this.wallet, nonce);
@@ -190,9 +190,9 @@ export class WalletFlows {
     if (!back) throw new Error("the request did not come back to base");
     return this.relayer.payWithdrawal(this.wallet, nonce);
   }
-  /** A new table hosted by this wallet (G28): created and delegated on base, paid by the
+  /** A new table hosted by this wallet: created and delegated on base, paid by the
    *  sponsor, then made private on the PER. Safe to repeat. Throws `TableBlockedError` if a
-   *  stranger blocked one of its permission addresses (G25): use a new id. */
+   *  stranger blocked one of its permission addresses: use a new id. */
   async createTable(id: bigint, botsAllowed = true, step: (name: string) => void = () => {}): Promise<void> {
     const keys = new TableKeys(id), ix = new TableInstructions(keys, PublicKey.default);
     if (!(await this.base.account(keys.table))) {
@@ -220,7 +220,7 @@ export class WalletFlows {
   };
 }
 
-/** A permission address of this table was taken before it existed (G25). */
+/** A permission address of this table was taken before it existed. */
 export class TableBlockedError extends Error {
   override name = "TableBlockedError";
   constructor(readonly id: bigint) {

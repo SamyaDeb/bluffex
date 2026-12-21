@@ -22,7 +22,7 @@ function replay(fh: FixtureHand) {
   expect(h.bbSeat).toBe(fh.big_blind_seat);
   const prices = fh.prices as Record<string, number | null>;
   const streets = fh.streets as Record<string, { seat: number; action: string; add: number; lock?: boolean }[]>;
-  // Latest Cash Out choice per seat on the flop and the turn (doc 02).
+  // Latest Cash Out choice per seat on the flop and the turn.
   const choices: Record<number, [boolean, boolean]> = Object.fromEntries(fh.seats.map((s) => [s, [false, false]]));
   const missed = new Set(((fh as { events?: { street: string }[] }).events ?? []).map((e) => e.street));
 
@@ -60,7 +60,7 @@ function replay(fh: FixtureHand) {
 }
 
 describe("fixtures/demo-hands.json replay", () => {
-  it("holds the 12 hands of doc 02, five of them Cash Out hands", () => {
+  it("holds the 12 demo hands, five of them Cash Out hands", () => {
     expect(fixture.hands.length).toBe(12);
     expect(fixture.hands.filter((h) => JSON.stringify(h.streets).includes('"lock":true')).length).toBe(5);
   });

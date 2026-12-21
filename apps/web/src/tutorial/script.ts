@@ -1,4 +1,4 @@
-// The tutorial hand (doc 12 §5, Priority 2): one scripted hand against one labelled bot, on
+// The tutorial hand: one scripted hand against one labelled bot, on
 // the mock engine, with a scripted price path. Fully offline: no chain, no wallet, no faucet.
 // The deal, the bot's actions and the price always give the same lessons, whatever pace the
 // player reads at:
@@ -51,7 +51,7 @@ export interface TutorialStep {
   next: boolean;
 }
 
-/** Doc 12 §5 wording, with button names as they read on screen (doc 12 §2: amounts on buttons). */
+/** The wording, with button names as they read on screen (amounts on buttons). */
 export const STEP_TEXT: Record<number, string> = {
   1: "Your hole cards: LONG 3× + LONG 1× = LONG 4×. You win if SOL rises. Only you can see them.",
   2: "Blinds are in. Pre-flop: bet on your hand before the chart moves.",

@@ -16,7 +16,7 @@ const DIR = env("BOT_DIR"), NAME = env("BOT_NAME", path.basename(DIR)), TABLE = 
 const SESSION_SECONDS = envNumber("SESSION_SECONDS", 6 * 3600), AUTH_SECONDS = envNumber("AUTH_SECONDS", 12 * 3600);
 // House tables: at most this many bots at one table, so the other seats stay free for
 // people; and by default bots sit only while a person is seated, and leave after the hand
-// once nobody is (doc 04). The soak sets 4 and 0.
+// once nobody is. The soak sets 4 and 0.
 const MAX_BOTS = envNumber("BOT_MAX_PER_TABLE", 2), ONLY_WITH_HUMANS = env("BOT_ONLY_WITH_HUMANS", "1") !== "0";
 const THINK_MS = [1_000, 3_000] as const, log = logger(NAME);
 fs.mkdirSync(DIR, { recursive: true, mode: 0o700 });
@@ -169,7 +169,7 @@ async function turn(h: Hand, snapshot: TableSnapshot, seat: number) {
     if (choice.bluff) bluffed = now.handNumber;
     action = choice.action;
   }
-  // The commitment goes with every action, lock or hold alike (doc 03, "Cash Out").
+  // The commitment goes with every action, lock or hold alike.
   const landed = await session.player.act(now, action, cards?.hand === now.handNumber ? cards.opened : null, lock);
   log("acted", { hand: now.handNumber.toString(), street: now.street, action, confirm_ms: landed.ms, since_turn_ms: Date.now() - seenAt });
 }
@@ -279,7 +279,7 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => {
   leaving = true; // plays the hand to its end first
   wake();
 });
-// For the soak test, which adds up the whole books (G18): the parent process, and only it,
+// For the soak test, which adds up the whole books: the parent process, and only it,
 // may ask what this bot reads in its own ledger. The number is never logged.
 process.on("message", async (m: { audit?: number }) => {
   if (m?.audit === undefined) return;

@@ -1,5 +1,5 @@
 "use client";
-// The "juice" director (doc 13 §5): turns table-state changes into sounds, camera
+// The "juice" director: turns table-state changes into sounds, camera
 // moves, particle bursts and neon signs. Private moments (bluff, bad beat) are
 // computed here from the viewer's own cards and never leave this client.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -20,7 +20,7 @@ export interface Sign {
 }
 
 /**
- * Win tiers in big blinds (doc 13 §5): under 5 BB a win, 5 to 15 a big win, over 15 a monster
+ * Win tiers in big blinds: under 5 BB a win, 5 to 15 a big win, over 15 a monster
  * pot. The tier is the only thing the size of a win changes: no reward grows with the bet.
  */
 export function winTier(netBase: number, bigBlind = 1_000_000): WinTier | null {

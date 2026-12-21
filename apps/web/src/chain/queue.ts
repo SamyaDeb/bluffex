@@ -34,7 +34,7 @@ export class Presenter {
   private until = 0;
   private timer: unknown = null;
   private readonly listeners = new Set<() => void>();
-  /** States dropped to catch up with the chain; for tests and evidence. */
+  /** States dropped to catch up with the chain; for tests. */
   skipped = 0;
   constructor(private readonly clock: Clock = realClock) {}
 

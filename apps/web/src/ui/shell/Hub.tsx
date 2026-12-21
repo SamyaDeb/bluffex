@@ -1,5 +1,5 @@
 "use client";
-// Boot splash + hub (doc 13 §3): one big Quick Play, today's missions, streak, rank.
+// Boot splash + hub: one big Quick Play, today's missions, streak, rank.
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -21,7 +21,7 @@ export function Hub() {
   const [going, setGoing] = useState(false);
   const daily = dailyMissions();
 
-  // Play now is one click away: log in to the PER and check the TEE already (A2).
+  // Play now is one click away: log in to the PER and check the TEE already.
   useEffect(() => warmUp(), []);
   useEffect(() => {
     if (sessionStorage.getItem("mh.booted")) return;

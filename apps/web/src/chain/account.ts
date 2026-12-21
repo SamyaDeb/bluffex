@@ -32,7 +32,7 @@ export async function readConfig(base: Base): Promise<Config> {
 
 export class Account {
   session: SessionConn | null = null;
-  /** F1 on open: an expired stored session is cleared on the chain before a new one is made. */
+  /** On open: an expired stored session is cleared on the chain before a new one is made. */
   expiry: Promise<ExpiryResult | "error"> = Promise.resolve("none");
   private constructor(
     readonly keys: Keystore,
@@ -55,7 +55,7 @@ export class Account {
     return a;
   }
 
-  /** Doc 03, F1. Seated players are left to the table's renew prompt. */
+  /** Seated players are left to the table's renew prompt. */
   private retireExpired(): Promise<ExpiryResult> {
     const w = this.address;
     return retireExpiredSession({
@@ -116,8 +116,8 @@ export class Account {
     return this.session;
   }
 
-  /** Play now, up to a funded ledger and a session (doc 06). The independent base steps run
-   *  side by side; the deposit waits for the private ledger (G25) and the tokens. */
+  /** Play now, up to a funded ledger and a session. The independent base steps run
+   *  side by side; the deposit waits for the private ledger and the tokens. */
   async prepare(onStep: OnStep): Promise<void> {
     const timed = async (name: string, f: () => Promise<unknown>) => {
       const t = performance.now();
@@ -138,7 +138,7 @@ export class Account {
     const needTokens = (existing?.available ?? 0n) < 30n * USDC && tokens < 30n * USDC;
     // Independent: test USDC, the private ledger, the session token, and the PER login of
     // the session key (a login needs no token on chain). The deposit waits for the ledger
-    // to be private (G25) and for the tokens.
+    // to be private and for the tokens.
     const faucet = needTokens ? timed("faucet", () => this.relayer.faucet(w)) : Promise.resolve(onStep("faucet", "skipped"));
     const ledgerReady = timed("ledger", () => this.flows.openLedger(key.publicKey));
     const login = timed("session login", () => this.connectSession(key, validUntil));
@@ -157,7 +157,7 @@ export class Account {
     await Promise.all([faucet, ledgerReady, login, session, deposit, useSession]);
   }
 
-  /** A new session key after the old one ran out (one prompt, doc 06). */
+  /** A new session key after the old one ran out (one prompt). */
   /** The host closes an empty table it made, which also cancels its crank (free on the PER). */
   async closeTable(id: bigint): Promise<void> {
     const keys = new TableKeys(id), { table } = await readTable(this.walletPer, keys);
@@ -166,7 +166,7 @@ export class Account {
     await this.walletPer.send([new TableInstructions(keys, PublicKey.default).close(this.address, isNobody(table.crank) ? null : table.crank)], [keypairSigner(this.wallet)]);
   }
 
-  /** Logout (F1): the session key stops being a reader on the chain first, and only then is
+  /** Logout: the session key stops being a reader on the chain first, and only then is
    *  it deleted here, so a failure leaves it usable for a retry. Not while seated: leave first
    *  (a seat with no session cannot act and would time out). The wallet and balance stay. */
   async endSession(): Promise<void> {
@@ -212,7 +212,7 @@ export async function hasRoom(id: bigint): Promise<boolean> {
   return !table.closed && table.seats.some((s) => isNobody(s.wallet));
 }
 
-/** The house table with a free seat to sit at (doc 06, Play now). */
+/** The house table with a free seat to sit at. */
 export async function houseTableWithRoom(): Promise<bigint | null> {
   const per = await publicPer(), found: { id: bigint; table: Table }[] = [];
   for (const id of settings.houseTables) {

@@ -19,12 +19,12 @@ import type { Account } from "./account";
 export type Connection = "connecting" | "ok" | "reconnecting" | "unreachable";
 export interface LiveStatus {
   connection: Connection;
-  /** The session key's token has run out: one prompt to renew (doc 06). */
+  /** The session key's token has run out: one prompt to renew. */
   session: "ok" | "expired" | "renewing" | "none";
   pending: ActionKind | null;
   seat: number | null;
   satOut: boolean;
-  /** Below the minimum to be dealt in (G24): top up, then sit in. */
+  /** Below the minimum to be dealt in: top up, then sit in. */
   short: boolean;
   /** A seat change or chore under way, by name. */
   busy: string | null;
@@ -58,7 +58,7 @@ export class OnchainSource implements GameSource {
   private listeners = new Set<() => void>();
   private chore = false;
   private pendingFrom: Hand | null = null;
-  /** Cash Out: the street the player asked to lock on with their next action (doc 02). */
+  /** Cash Out: the street the player asked to lock on with their next action. */
   private armed: { hand: bigint; street: number } | null = null;
   private lastHeard = Date.now();
   private failures = 0;
@@ -180,7 +180,7 @@ export class OnchainSource implements GameSource {
         const opened = await player.openCards(seat, h);
         if (opened) this.keepCards(h, opened);
       }
-      if (chore === "reveal" && this.cards) await player.reveal(seat, h, this.cards.opened); // doc 02: the client reveals by itself
+      if (chore === "reveal" && this.cards) await player.reveal(seat, h, this.cards.opened); // the client reveals by itself
       if (chore === "record") {
         this.recorded = h.lastResult.handNumber; // try once; a missing line in the history costs nothing
         await player.recordResult(h);
@@ -300,7 +300,7 @@ export class OnchainSource implements GameSource {
     }
   }
   sit = (seat: number) => this.seatChange("sitting", (p) => p.sit(seat));
-  /** G23 and G24: a sat-out seat comes back; a short one tops up first. */
+  /** A sat-out seat comes back; a short one tops up first. */
   sitIn = () =>
     this.seatChange("sitting in", async (p, seat) => {
       const t = this.table!;

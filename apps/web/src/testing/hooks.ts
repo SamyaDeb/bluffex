@@ -37,7 +37,7 @@ export function testSessionSeconds(): number | null {
   return s >= 90 ? s : null;
 }
 
-/** Practice table (Play the Market, Phase B check): OPEN and the latest simulated price, so a
+/** Practice table (chart test): OPEN and the latest simulated price, so a
  *  test can count crossings of OPEN on its own. Practice only: no chain, nothing private. */
 export function usePracticeHooks(p0: () => number | null, price: () => number | null) {
   useEffect(() => {

@@ -33,7 +33,7 @@
 .live-tables .down, .live-tee .down { color: var(--down, #f87171); }
 .hub-live { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
 .hub-practice-label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; }
-/* Play the Market, Phase A: the withdrawal receipt, the withdraw dialog and the settlement chip. */
+/* The withdrawal receipt, the withdraw dialog and the settlement chip. */
 .receipt { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(233, 196, 106, 0.45); background: rgba(233, 196, 106, 0.07); }
 .receipt-head { margin: 0; font-size: 18px; }
 .receipt-head b { color: var(--c-gold-hi, #ffe08a); font-size: 22px; }
@@ -74,7 +74,7 @@
 /* While the dock shows its between-hands row (Withdraw, Pot paid), the chart may shrink further
    so a banner (an error, "Leaving…") still fits above the dock. */
 .mt:has(.mt-dock-extra) .mt-chart { min-height: 72px; }
-/* ---------- moment cards (Play the Market, Phase C) ---------- */
+/* ---------- moment cards ---------- */
 .moment-toast { position: fixed; z-index: 55; right: 16px; bottom: 16px; width: min(360px, calc(100vw - 24px)); display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(233, 196, 106, 0.5); }
 .moment-toast.is-practice { border-color: rgba(160, 160, 190, 0.45); }
 .moment-kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }

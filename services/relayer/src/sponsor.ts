@@ -1,4 +1,4 @@
-// Pays the rent that players, who hold no SOL, need on base (G16, G27, G28).
+// Pays the rent that players, who hold no SOL, need on base.
 //   POST /sponsor {kind, wallet, …} → a transaction built here and signed as payer only.
 //   POST /delegate-table {wallet, id} → delegates the ten accounts of a table it paid for.
 //   POST /pay-withdrawal {wallet, nonce} → pays a withdrawal the PER has committed.
@@ -17,7 +17,7 @@ import { Limits } from "./limits.ts";
 
 const log = logger("sponsor"), base = new Base(urls().base), payer = keyFromRef("SPONSOR_SIGNER_REF"), me = payer.publicKey;
 const floor = envNumber("SOL_FLOOR", 0.01) * 1e9, cap = envNumber("SPONSOR_HOURLY_CAP", 120), perWallet = envNumber("LIMIT_PER_WALLET", 1), perIp = envNumber("LIMIT_PER_IP", 5);
-// Tables cost several players' worth of rent (G28), so they have tighter limits of their own.
+// Tables cost several players' worth of rent, so they have tighter limits of their own.
 const table = { perWallet: envNumber("TABLE_LIMIT_PER_WALLET", 1), perIp: envNumber("TABLE_LIMIT_PER_IP", 2), cap: envNumber("TABLE_HOURLY_CAP", 6), reserve: envNumber("TABLE_RESERVE_SOL", 0.05) * 1e9 }; // a table cost 0.0405 SOL on devnet
 lock("sponsor"); // the counts live in this process
 const { mint } = await startUp(base, [payer]);
@@ -68,7 +68,7 @@ serve(envNumber("SPONSOR_PORT", 8788), {
   "POST /sponsor": async (body, ip) => {
     const r = parse(body);
     await enoughSol(r.kind === "table" ? table.reserve : 0);
-    // A deposit is useless, and not private, before the ledger has its permission (G25).
+    // A deposit is useless, and not private, before the ledger has its permission.
     if (r.kind === "deposit" && !(await hasPrivateLedger(r.wallet))) throw new Refused(409, "open the ledger first");
     const undo = count(r.kind, r.wallet, ip);
     const latest = await base.retry(() => base.connection.getLatestBlockhash()).catch((e) => {

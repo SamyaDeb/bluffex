@@ -2498,7 +2498,7 @@
         {
           "name": "authority",
           "docs": [
-            "The program's upgrade authority, which becomes the admin (G19)."
+            "The program's upgrade authority, which becomes the admin."
           ],
           "signer": true
         },
@@ -4641,7 +4641,7 @@
         {
           "name": "bot_operator",
           "docs": [
-            "Must sign as well as the bot itself (G20)."
+            "Must sign as well as the bot itself."
           ],
           "signer": true,
           "relations": [
@@ -5369,7 +5369,7 @@
           {
             "name": "bot_operator",
             "docs": [
-              "Must co-sign every `sit_bot` (G20)."
+              "Must co-sign every `sit_bot`."
             ],
             "type": "pubkey"
           },
@@ -5380,14 +5380,14 @@
           {
             "name": "validator",
             "docs": [
-              "The only validator any account is delegated to (G11)."
+              "The only validator any account is delegated to."
             ],
             "type": "pubkey"
           },
           {
             "name": "oracle_queue",
             "docs": [
-              "The only VRF queue the game uses (G12)."
+              "The only VRF queue the game uses."
             ],
             "type": "pubkey"
           },
@@ -5518,7 +5518,7 @@
           {
             "name": "eligible",
             "docs": [
-              "Seats that may join this hand, fixed when `Seeding` starts (G15)."
+              "Seats that may join this hand, fixed when `Seeding` starts."
             ],
             "type": "u8"
           },
@@ -5657,7 +5657,7 @@
           {
             "name": "open",
             "docs": [
-              "Commitment to each dealt-in seat's cards and salt (G9)."
+              "Commitment to each dealt-in seat's cards and salt."
             ],
             "type": {
               "array": [
@@ -5695,7 +5695,7 @@
           {
             "name": "lock_commits",
             "docs": [
-              "Cash Out commitments (doc 03, \"Cash Out\"): per street (0 flop, 1 turn) and seat, the",
+              "Cash Out commitments: per street (0 flop, 1 turn) and seat, the",
               "latest `lock_commit` sent with an action. All zeros: none, or the clock acted (hold).",
               "Hashes only; the choice inside opens at `reveal`."
             ],
@@ -5779,7 +5779,7 @@
     {
       "name": "HoleCards",
       "docs": [
-        "One seat's cards, sealed to its player (G9). Private as well, as a second layer."
+        "One seat's cards, sealed to its player. Private as well, as a second layer."
       ],
       "type": {
         "kind": "struct",
@@ -5967,7 +5967,7 @@
           {
             "name": "locks",
             "docs": [
-              "Cash Out street of each revealed seat: 0 none, 1 flop, 2 turn (doc 02). Written only",
+              "Cash Out street of each revealed seat: 0 none, 1 flop, 2 turn. Written only",
               "for revealed seats; a folded or mucked seat's choice is never shown and stays 0."
             ],
             "type": {
@@ -6232,7 +6232,7 @@
           {
             "name": "seal_key",
             "docs": [
-              "Ristretto public key the player's cards are sealed to (G9)."
+              "Ristretto public key the player's cards are sealed to."
             ],
             "type": {
               "array": [
@@ -6270,7 +6270,7 @@
           {
             "name": "missed",
             "docs": [
-              "Entropy windows missed in a row (G23)."
+              "Entropy windows missed in a row."
             ],
             "type": "u8"
           }
@@ -6409,7 +6409,7 @@
     {
       "name": "Timers",
       "docs": [
-        "Doc 03, \"Timing\", in seconds."
+        "Timing, in seconds."
       ],
       "type": {
         "kind": "struct",

@@ -153,7 +153,7 @@ export class TableInstructions {
   submitEntropy(seat: number, by: Authority, bytes: Uint8Array) {
     return ix("submit_entropy", { bytes: [...bytes] }, { signer: by.key, table: this.keys.table, hand: this.keys.hand, entropy: this.keys.entropy[seat], session_token: by.token });
   }
-  /** `lockCommit` goes with every action (doc 03, "Cash Out"): `lockCommitFor` makes it. */
+  /** `lockCommit` goes with every action: `lockCommitFor` makes it. */
   act(by: Authority, action: ActionKind, lockCommit: Uint8Array) {
     if (lockCommit.length !== 32) throw new Error("a lock commitment is 32 bytes");
     return ix("act", { action: { [VARIANT[action]]: {} }, lock_commit: [...lockCommit] }, { signer: by.key, table: this.keys.table, hand: this.keys.hand, session_token: by.token });

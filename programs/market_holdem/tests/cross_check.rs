@@ -145,7 +145,7 @@ fn rust_matches_typescript_after_every_step() {
         }
     }
     println!("{seen:#?}");
-    // The file must keep covering what doc 14 asks for.
+    // The file must keep covering every rule.
     for (tag, least) in [
         ("2 players", 100),
         ("3 players", 100),
@@ -200,7 +200,7 @@ fn replay(i: usize, ts: &TsHand) -> Vec<String> {
     );
     assert_eq!(snapshot(&h), ts.start, "hand {i} start");
     let (mut capped, mut timed_out, mut changed_mind) = (false, false, false);
-    // The latest Cash Out choice of each seat on the flop and the turn (doc 02).
+    // The latest Cash Out choice of each seat on the flop and the turn.
     let mut choices = [[false; 2]; 4];
     for (n, step) in ts.steps.iter().enumerate() {
         let at = format!("hand {i} step {n} ({})", step.r#do);

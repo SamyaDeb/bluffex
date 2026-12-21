@@ -44,7 +44,7 @@ pub const CRANKS_FUNDED: u64 = 3;
 /// All eight table permissions exist.
 pub const ALL_PERMISSIONS: u8 = 0xFF;
 
-/// How often the crank calls `advance`, and its compute limit (spike S7).
+/// How often the crank calls `advance`, and its compute limit.
 pub const CRANK_INTERVAL_SLOTS: u64 = 26;
 pub const CRANK_CU_LIMIT: u32 = 250_000;
 
@@ -53,7 +53,7 @@ pub const CRANK_CU_LIMIT: u32 = 250_000;
 pub const CAPTURE_TOLERANCE_SECS: i64 = 1;
 /// P0 is captured this long after pre-flop betting ends; it only opens the chart.
 pub const OPEN_AFTER_SECS: i64 = 1;
-/// P1 comes this long after P0's own publish time (G13).
+/// P1 comes this long after P0's own publish time.
 pub const FLOP_AFTER_SECS: i64 = 5;
 /// P2 and P3 come this long after betting ends.
 pub const STREET_AFTER_SECS: i64 = 6;
@@ -64,12 +64,12 @@ pub const MAX_FAILED_DEALS: u8 = 3;
 /// closed, the hand is given up, so seats are never held for long.
 pub const REQUEST_PATIENCE_SECS: i64 = 15;
 
-/// A seat that misses this many entropy windows in a row is sat out (G23).
+/// A seat that misses this many entropy windows in a row is sat out.
 pub const MAX_MISSED: u8 = 2;
-/// A hand this long past its deadline has lost its crank, and the host may replace it (G22).
+/// A hand this long past its deadline has lost its crank, and the host may replace it.
 pub const STUCK_AFTER_SECS: i64 = 30;
 
-/// MagicBlock's SOL/USD feed on the PER (doc 05).
+/// MagicBlock's SOL/USD feed on the PER.
 pub const SOL_USD_FEED: Pubkey = pubkey!("ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu");
 pub const ORACLE_PROGRAM_ID: Pubkey = pubkey!("PriCems5tHihc6UDXDjzjeawomAwBduWMGAi8ZUjppd");
 pub const SLOT_HASHES_ID: Pubkey = pubkey!("SysvarS1otHashes111111111111111111111111111");

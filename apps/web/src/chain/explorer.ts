@@ -6,10 +6,10 @@
 // explorer then reads them with no login, exactly as any stranger can.
 //
 // Why the settlement chip links the Hand account and not the settle transaction: on
-// devnet-tee, `getSignaturesForAddress` returns only the caller's own transactions (doc 08),
+// devnet-tee, `getSignaturesForAddress` returns only the caller's own transactions,
 // and settle is sent by the table's crank. A non-member, and a seated player too, finds 0
 // signatures for the Table and Hand accounts on the PER, and only their creation and
-// delegation on base (probe in docs/14, Play the Market upgrade, Phase A). The Hand account's
+// delegation on base (measured on devnet). The Hand account's
 // `last_result` holds the pot, rake, payouts and prices of the hand just settled.
 
 const EXPLORER = "https://explorer.solana.com";

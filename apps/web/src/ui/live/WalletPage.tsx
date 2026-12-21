@@ -1,5 +1,5 @@
 "use client";
-// Wallet (B5): private balance, test USDC in the wallet, faucet, deposit, withdraw (G26) and
+// Wallet: private balance, test USDC in the wallet, faucet, deposit, withdraw and
 // the player's own hand history, read with their own login only.
 import { useCallback, useEffect, useState } from "react";
 import { isNobody, type PlayerLedger } from "@bluffex/protocol";
@@ -50,7 +50,7 @@ export function WalletPage() {
     }
   };
   const seated = !!ledger && !isNobody(ledger.table);
-  // F1: the old key stops being a reader on the chain before this browser forgets it.
+  // The old key stops being a reader on the chain before this browser forgets it.
   const logout = async () => {
     if (!account) return;
     setBusy("logging out");
@@ -99,12 +99,12 @@ export function WalletPage() {
             <button className="pill" disabled={!!busy} onClick={run("faucet", async (a) => (await a.relayer.faucet(a.address), "100 test USDC arrived in your wallet."))}>Get test USDC</button>
             <input aria-label="Amount" placeholder="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
             <button className="pill" disabled={!!busy || !units || !tokens || units > tokens} onClick={run("deposit", async (a) => {
-              await a.flows.openLedger((await a.ledger())?.session ?? a.address); // ledger first, then deposit (G25)
+              await a.flows.openLedger((await a.ledger())?.session ?? a.address); // ledger first, then deposit
               await a.flows.deposit(units!, nonce());
               return "Deposited to your private balance.";
             })}>Deposit</button>
             <button className="pill" data-testid="withdraw" disabled={!!busy || !!out.phase || !units || !ledger || units > ledger.available} onClick={async () => {
-              // G26 through the shared flow: shown as done only once this browser saw the payment confirmed.
+              // Through the shared flow: shown as done only once this browser saw the payment confirmed.
               if (!account || !units) return;
               setMsg(null);
               setBusy("withdraw");

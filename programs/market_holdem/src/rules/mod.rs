@@ -1,4 +1,4 @@
-//! Bluffex rules (doc 02) as pure Rust.
+//! Bluffex rules as pure Rust.
 //!
 //! This code runs inside the program, so it uses no floats, heap, `unsafe`, or
 //! anything that can panic; the lints below enforce that. It knows nothing about
@@ -52,7 +52,7 @@ pub enum RulesError {
 
 pub type Result<T> = core::result::Result<T, RulesError>;
 
-/// Limits and sizes in base units (1 USDC = 1,000,000). The default is doc 02.
+/// Limits and sizes in base units (1 USDC = 1,000,000). The default is what house tables use.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Config {
     /// What a player brings when sitting down or topping up.

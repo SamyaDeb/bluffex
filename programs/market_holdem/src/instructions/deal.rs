@@ -1,4 +1,4 @@
-//! Entropy, the VRF request and the sealed deal (doc 03, "Fair dealing").
+//! Entropy, the VRF request and the sealed deal.
 use super::advance::{Advance, IDENTITY_PDA, PROGRAM_IDENTITY};
 use crate::{
     auth::require_player,
@@ -171,7 +171,7 @@ pub fn deal_callback(
     let table = a.table.key().to_bytes();
     let hand_number = a.hand.hand_number;
 
-    // Doc 03, "Seed, exactly".
+    // "Seed, exactly".
     let number = hand_number.to_le_bytes();
     let dealt_in = convert::mask(a.hand.submitted)?;
     let mut parts: [&[u8]; MAX_SEATS + 3] = [&[]; MAX_SEATS + 3];

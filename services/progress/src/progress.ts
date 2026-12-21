@@ -1,4 +1,4 @@
-// Progress service (Phase 10, Part F). Reads only public data: each table's Table and Hand
+// Progress service. Reads only public data: each table's Table and Hand
 // accounts on the PER, without logging in. Counts every settled hand once from
 // `Hand.lastResult`, and serves XP, levels and a leaderboard of people.
 //   GET  /leaderboard          → { players: [...] }   people only, never a bot

@@ -46,7 +46,7 @@ pub fn rake(config: &Config, pot: u64, flop_captured: bool) -> Result<u64> {
 }
 
 /// Pays a finished hand. `cards` holds what each seat revealed and `locks` where each
-/// cashed out (doc 02, "Cash Out"); both are read only at a showdown, and only for seats
+/// cashed out; both are read only at a showdown, and only for seats
 /// that revealed, so a fold win, a void or a mucked seat cannot reveal anything. A seat
 /// still in with no cards is mucked: no score, and it cannot win. If every seat is mucked,
 /// the hand is void. A revealed seat scores `net × (P_lock − P0)`, with P3 for no lock.

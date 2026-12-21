@@ -1,4 +1,4 @@
-// Dev-only timed table that follows doc 02 / doc 03 timing: 6 s actions, P0 one
+// Dev-only timed table that follows the program's timing: 6 s actions, P0 one
 // second after pre-flop closes, P1–P3 six seconds after each betting round closes.
 // It drives the design prototype through the same view model the on-chain source
 // will produce later.
@@ -160,7 +160,7 @@ export class MockEngine implements GameSource {
     }
   }
 
-  /** Cash Out (doc 02): lock with the hero's next action on this street, or hold. Applied
+  /** Cash Out: lock with the hero's next action on this street, or hold. Applied
    *  only with an action, like the on-chain commitment. */
   setCashOut(on: boolean) {
     const h = this.state.hand;

@@ -1,4 +1,4 @@
-// The on-chain season (doc 07, "Season"), read from the PER with no login. The program keeps
+// The on-chain season, read from the PER with no login. The program keeps
 // hands and net chips; the order is worked out from them in packages/protocol.
 import { decode, HAS_SEASON, rankSeason, seasonKey, type SeasonRow } from "@bluffex/protocol";
 import { publicPer } from "./account";

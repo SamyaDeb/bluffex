@@ -1,5 +1,5 @@
 "use client";
-// Win moments (doc 13 §5, restored in Phase 10 in the casino style):
+// Win moments in the casino style:
 //   Win, under 5 BB: a gold glow and a ribbon of chips.
 //   Big win, 5 to 15 BB: confetti in felt, gold, cream and red.
 //   Monster pot, over 15 BB: a gold flash and a coin rain.

@@ -19,15 +19,15 @@ export const settings = {
   faucetUrl: process.env.NEXT_PUBLIC_FAUCET_URL || "http://127.0.0.1:8787",
   sponsorUrl: process.env.NEXT_PUBLIC_SPONSOR_URL || "http://127.0.0.1:8788",
   healthUrl: process.env.NEXT_PUBLIC_HEALTH_URL || "http://127.0.0.1:8789/health",
-  /** services/progress (Phase 10). Empty: the leaderboard shows sample data, labelled so. */
+  /** services/progress. Empty: the leaderboard shows sample data, labelled so. */
   progressUrl: process.env.NEXT_PUBLIC_PROGRESS_URL || "",
-  /** services/moments (Play the Market, Phase C). Empty: no claims; the Collection still reads the chain. */
+  /** services/moments. Empty: no claims; the Collection still reads the chain. */
   momentsUrl: process.env.NEXT_PUBLIC_MOMENTS_URL || "",
   /** The moments operator's public address: only cards it minted are shown as Bluffex cards. */
   momentsAuthority: process.env.NEXT_PUBLIC_MOMENTS_AUTHORITY || "",
   /** Tables the operator's bots serve. Play now seats you at the first with room. */
   houseTables: list(process.env.NEXT_PUBLIC_HOUSE_TABLES, "30").map((x) => BigInt(x)),
-  /** Session length. The sponsor allows one session per wallet per hour, so a day is far from it (A3). */
+  /** Session length. The sponsor allows one session per wallet per hour, so a day is far from it. */
   sessionSeconds: Number(process.env.NEXT_PUBLIC_SESSION_SECONDS || 86_400),
 };
 

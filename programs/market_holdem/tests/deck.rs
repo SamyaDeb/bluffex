@@ -1,4 +1,4 @@
-//! Shuffle, deal and commitment (doc 03), and the 190 card pairs (doc 02).
+//! Shuffle, deal and commitment, and the 190 card pairs.
 mod common;
 
 use common::{mask, read_fixture};

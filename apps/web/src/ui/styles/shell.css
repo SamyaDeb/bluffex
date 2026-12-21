@@ -1,4 +1,4 @@
-/* Shell screens (doc 13 §3): boot, hub, missions, profile, locker, leaderboard, settings. */
+/* Shell screens: boot, hub, missions, profile, locker, leaderboard, settings. */
 
 .small {
   font-size: 12px;
@@ -751,7 +751,7 @@
   transform: scale(1.12);
 }
 
-/* ---------- mobile (R13) ---------- */
+/* ---------- mobile ---------- */
 /* The whole bar needs 1762px. Below that the extras go first, so that "Play now" is always
    on the screen. */
 @media (max-width: 1780px) {

@@ -85,7 +85,7 @@ export class Player {
     });
   }
   /** `hand` is the state the player decided on. Every action carries a Cash Out commitment
-   *  (doc 03): to `choice` (hold unless the player asked to lock) with the seat's own salt.
+   * : to `choice` (hold unless the player asked to lock) with the seat's own salt.
    *  Hold and lock take the same path, the same work and the same bytes on the wire.
    *  On the flop and turn anything but a fold needs the opened cards: see `needsCards`. */
   act(hand: Hand, action: ActionKind, opened: OpenedHand | null, choice: number = CHOICE_HOLD) {

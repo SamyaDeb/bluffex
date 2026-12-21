@@ -62,7 +62,7 @@ export function cardName(c: Card): string {
 }
 
 /**
- * Live P&L meter in points (Play the Market, Phase B): net × (live − P0) / P0 × 10,000, so a
+ * Live P&L meter in points: net × (live − P0) / P0 × 10,000, so a
  * Long 3× on a +4 bp move reads +12. Display only, for the viewer's own hand: the program
  * scores `net × (P3 − P0)` in integers and decides the pot. Null when there is no OPEN yet
  * (or no live price), so the meter shows a dash, never a made-up number.

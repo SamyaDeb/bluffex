@@ -391,7 +391,7 @@ a.pill:hover {
   min-width: 0;
   font: 600 13px var(--font-ui);
   letter-spacing: 0.1em;
-  color: rgba(245, 238, 215, 0.58); /* AA on the chart frame (Phase 10 contrast check) */
+  color: rgba(245, 238, 215, 0.58); /* AA on the chart frame */
   white-space: nowrap;
 }
 .mstep i {
@@ -1680,7 +1680,7 @@ a.pill:hover {
   border-color: #300a0c;
 }
 
-/* Play the Market, Phase B: a short glow when the live price crosses OPEN. Off under reduced
+/* A short glow when the live price crosses OPEN. Off under reduced
    motion (the component also skips it there). */
 .mchart-plot.is-cross-up,
 .mchart-plot.is-cross-down {
@@ -1698,7 +1698,7 @@ a.pill:hover {
   .mchart-plot.is-cross-down { animation: none; }
 }
 
-/* Play the Market, Phase B: the live P&L meter in points, large, with the % beside it. */
+/* The live P&L meter in points, large, with the % beside it. */
 .hero-caption.hero-pts {
   text-transform: none;
   height: 28px;
@@ -1715,7 +1715,7 @@ a.pill:hover {
   color: rgba(245, 238, 215, 0.78);
 }
 
-/* ---------- Cash Out (doc 02): the hero's own switch, lock caption and showdown tag ---------- */
+/* ---------- Cash Out: the hero's own switch, lock caption and showdown tag ---------- */
 .cashout {
   --lock: #78e6ff;
   display: flex;

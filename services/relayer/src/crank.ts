@@ -1,7 +1,7 @@
 // Crank backup. The Hydra crank does the work; this only steps in when a step is overdue,
 // when a price is due, or when a table has lost its crank. Everything it sends is
 // permissionless and does nothing if somebody else was first, so any number of these may
-// run at once. It also evicts a seat that has sat out longer than the table allows (doc 02),
+// run at once. It also evicts a seat that has sat out longer than the table allows,
 // between hands, so an abandoned player never holds a house seat for good.
 import { ComputeBudgetProgram, Keypair, type PublicKey } from "@solana/web3.js";
 import {

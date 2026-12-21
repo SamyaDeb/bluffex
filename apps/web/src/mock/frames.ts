@@ -1,4 +1,4 @@
-// The 13 hand-stage design frames (doc 12 §5), built by replaying the fixture
+// The 13 hand-stage design frames, built by replaying the fixture
 // hands through the rules so every number on screen is a real rules outcome.
 import fixture from "../../../../fixtures/demo-hands.json";
 import { scriptedTape, type PriceTape } from "@/game/priceTape";

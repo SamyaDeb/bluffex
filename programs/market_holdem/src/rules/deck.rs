@@ -1,4 +1,4 @@
-//! Deck order, shuffle, deal and commitment, exactly as written in doc 03.
+//! Deck order, shuffle, deal and commitment.
 //!
 //! The hash is a parameter so the program can pass the SHA-256 syscall. It takes
 //! the pieces to hash in order, like Solana's `hashv`, and must be SHA-256.

@@ -1,5 +1,5 @@
 // Plays random hands through the TypeScript rules and records the state after every
-// step. The Rust rules replay the same file and must match (doc 14, Phase 1).
+// step. The Rust rules replay the same file and must match.
 // Regenerate the file with: pnpm --filter web export:rules
 import type { ActionKind, Card, PriceKey } from "@/game/types";
 import {

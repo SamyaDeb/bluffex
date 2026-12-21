@@ -31,7 +31,7 @@ export interface TableState {
   uncalled: { seat: number; amount: number } | null;
   nextHandAt: number | null;
   boardSource: TableView["boardSource"];
-  /** Cash Out: each seat's latest choice on the flop and the turn, as applied (doc 02). */
+  /** Cash Out: each seat's latest choice on the flop and the turn, as applied. */
   choices: Record<number, [boolean, boolean]>;
   /** The street the hero asked to lock on with their next action, if any. */
   armed: Street | null;

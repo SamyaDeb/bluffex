@@ -79,7 +79,7 @@ impl Act<'_> {
 }
 
 /// `lock_commit` rides on every action, whatever the player chose, so a lock cannot be told
-/// from a hold (doc 03, "Cash Out"). It is kept on the flop and the turn and ignored on the
+/// from a hold. It is kept on the flop and the turn and ignored on the
 /// other streets.
 pub fn act(ctx: Context<Act>, action: PlayerAction, lock_commit: [u8; 32]) -> Result<()> {
     let a = ctx.accounts;
@@ -113,7 +113,7 @@ fn record_lock(hand: &mut Hand, street: u8, seat: u8, commit: [u8; 32]) {
 }
 
 /// Shows a hand at showdown. `cards` and `salt` are what the player's client opened from
-/// the sealed `HoleCards` (G9, G10); `choices` opens the seat's flop and turn Cash Out
+/// the sealed `HoleCards`; `choices` opens the seat's flop and turn Cash Out
 /// commitments (0 hold, 1 lock). A choice that does not open its commitment is treated
 /// exactly like wrong cards.
 pub fn reveal(
@@ -306,7 +306,7 @@ impl Advance<'_> {
                 );
             }
             seat.stack = s.stacks_after[n];
-            // A short stack cannot be dealt in, so it must be evictable too (G24).
+            // A short stack cannot be dealt in, so it must be evictable too.
             if hand.sit_out.contains(n as u8) || seat.stack < minimum {
                 seat.sit_out(now);
             }
