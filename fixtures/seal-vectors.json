@@ -1,0 +1,69 @@
+{
+  "description": "Golden vectors for the doc 03 sealed cards, from programs/market_holdem/tests/seal-vectors.mjs. All keys are made up.",
+  "vectors": [
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "table": "81c1426851bf6dd0e3d2dd4fe5cdd1150344d753f53ef4a719649ceb8f939b10",
+      "hand_number": "1",
+      "seat": 0,
+      "cards": [
+        5,
+        -5
+      ],
+      "secret": "4363ec9edcf0915cfee9049cd636d4af46066c8cba87313e1d2cd89cd0f96106",
+      "key": "9ae7762250b41e0627a686f60144fc709b96b3b97c3f3c5e0303784bf354fc12",
+      "ephemeral_key": "f036b531352c51955c3fb612d4e17d5f0f9eade821f7f76edbab249943c53a63",
+      "sealed": "e5e5ff6a1cdcc204f317d876bd3119b120b2ed862108f22b4a05bda1682081ae",
+      "salt": "ca80e55f06a4e91cbfc785ec10ec99a9c0b22931cd2c1c6c97a97020f3c3",
+      "open": "54396c88cc29df16a0003a359e578c1b112e242454089a9910f1d3c6376bdf8b"
+    },
+    {
+      "seed": "0e1e2b6ae4c54a9afb0b6ad6eaf8b3a75e70a94cb998af1ba26726004e830344",
+      "table": "f1b4645cff2779c4a0ddbb51a6d6938ca1d196945293c340bfc46bb7ee3ac515",
+      "hand_number": "2",
+      "seat": 1,
+      "cards": [
+        -1,
+        1
+      ],
+      "secret": "55211e1e267b24d1598473ec49b5ec12e045d16c909d2042d5391d286d30520f",
+      "key": "a0973a3b44988a2aaff192b09138d7887f81dec92ba8d9b85d84f0b06a585d42",
+      "ephemeral_key": "ec9b38ce1c92e78f44e58cef17a7237c1f9728ca17dfc98a475e657675054363",
+      "sealed": "2d9284607377784935997b99bbee46457e7560d581f18172a6e0d22d5ec3bbe7",
+      "salt": "28696ca654469e5f05ecfb25772239a1098b9d1dc15cf772bbc1b8515f54",
+      "open": "246e24866cb46cc565f1da01f3b2f4dc090c22ca68bfb18ad27a4a864b04ebe1"
+    },
+    {
+      "seed": "333a9ed5794255a03f775bd5af6fcd19ea1979042344ac8f96373804c2d802c9",
+      "table": "611506d1cdc93ead05bf789e24373afa483d526a46b0777745221d465698eabd",
+      "hand_number": "258",
+      "seat": 2,
+      "cards": [
+        3,
+        3
+      ],
+      "secret": "6d479fd53104af52dce61e0bc1953f768aee8f26574dd7ae2e72623197d99b03",
+      "key": "68d231084aa1aa87d2f5c1094ddc56df7f9e81455e29cbf19e5af6fed72d5369",
+      "ephemeral_key": "aaa6b7bf10e8c480422a399f4506a78db3f81e9af7590366fb58a21b01466117",
+      "sealed": "d84350eb2787670c6b321be23661a6daebb2e24027cf2c2633bda9e0f9872805",
+      "salt": "f56e45ccc742506e45bf175214cca317a56288fd1e9e00da1de708da5a82",
+      "open": "3510f88084409a544f8dd3f6ddba802214a2afdcdf4d94cc5d125a8eec001234"
+    },
+    {
+      "seed": "7320b88f6381fe65b6d28ce765f25b86566e8c0759f59e0728be96ae01f06b38",
+      "table": "2dd8cd5af0bb880afbe86ac82ffc58cfffe9a2ac4f3a1df79bb7baa98b3278b2",
+      "hand_number": "18446744073709551615",
+      "seat": 3,
+      "cards": [
+        -4,
+        -2
+      ],
+      "secret": "e3366d27e87aaf897cd010f011ff3f1982eca8ab3c326d48ca8223adf43a3e01",
+      "key": "32e825aeae43bacee42a9bfd91a9ad67c2a76d7a142d8b392d9fcb25a26b5b2d",
+      "ephemeral_key": "7e729301aaee5e74fa11d1abb7544e5b5be145451e9932ab106f400c38433a12",
+      "sealed": "4eddb80ac4f6428fa537bdd0d9b3ef1e46df9eed3ad1489558e77814176759f1",
+      "salt": "354dff56de12a8e43b65cb4dcd0dfd181104b3adef454d51c8f9b02d3fbe",
+      "open": "93d348c8743712ed56cef7f41004be15a66023ae77c7eea911fd4e737b0f9757"
+    }
+  ]
+}

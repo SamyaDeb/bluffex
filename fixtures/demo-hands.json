@@ -1,0 +1,1427 @@
+{
+  "description": "Deterministic Bluffex hands for the rules module. Amounts are test USDC base units (1 USDC = 1000000). Prices are SOL/USD integers with exponent -8. Cards are signed leverage: positive = Long, negative = Short. Seat stacks start at 30000000 unless stated. Blinds are posted before the listed actions. 'add' is the amount the action moves from stack to pot. 'mucked' lists seats that reach showdown but do not reveal. 'lock': true on a flop or turn action is a Cash Out choice sent with that action (doc 02, 'Cash Out'); a seat's latest action on a street decides its choice there, and the earliest locked street counts. expected.locks lists the lock street (1 flop, 2 turn) of revealed seats only.",
+  "config": {
+    "stack": 30000000,
+    "min_to_deal": 24000000,
+    "small_blind": 500000,
+    "big_blind": 1000000,
+    "small_bet": 1000000,
+    "big_bet": 2000000,
+    "max_bets_per_round": 4,
+    "rake_bps": 500,
+    "rake_cap": 1000000,
+    "price_exponent": -8
+  },
+  "hands": [
+    {
+      "id": "H1-showdown-short-wins",
+      "seats": [
+        0,
+        1,
+        2
+      ],
+      "button": 0,
+      "small_blind_seat": 1,
+      "big_blind_seat": 2,
+      "cards": {
+        "0": [
+          -3,
+          -1
+        ],
+        "1": [
+          1,
+          1
+        ],
+        "2": [
+          4,
+          -2
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15040000000,
+        "P2": 15010000000,
+        "P3": 14980000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 1,
+            "action": "raise",
+            "add": 1500000
+          },
+          {
+            "seat": 2,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "bet",
+            "add": 1000000
+          },
+          {
+            "seat": 2,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 0,
+            "action": "raise",
+            "add": 2000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 2,
+            "action": "fold",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 6000000,
+          "1": 6000000,
+          "2": 3000000
+        },
+        "pot": 15000000,
+        "rake": 750000,
+        "scores": {
+          "0": 80000000,
+          "1": -40000000
+        },
+        "revealed_seats": [
+          0,
+          1
+        ],
+        "winners": [
+          0
+        ],
+        "payouts": {
+          "0": 14250000
+        },
+        "net": {
+          "0": 8250000,
+          "1": -6000000,
+          "2": -3000000
+        },
+        "stacks_after": {
+          "0": 38250000,
+          "1": 24000000,
+          "2": 27000000
+        }
+      }
+    },
+    {
+      "id": "H2-bluff-fold-win-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 0,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          -5,
+          -1
+        ],
+        "1": [
+          2,
+          -1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15030000000,
+        "P2": 15045000000,
+        "P3": null
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "raise",
+            "add": 1500000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 1000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 1,
+            "action": "fold",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "fold_win",
+        "uncalled_returned": {
+          "0": 2000000
+        },
+        "contributions": {
+          "0": 3000000,
+          "1": 3000000
+        },
+        "pot": 6000000,
+        "rake": 300000,
+        "revealed_seats": [],
+        "winners": [
+          0
+        ],
+        "payouts": {
+          "0": 5700000
+        },
+        "net": {
+          "0": 2700000,
+          "1": -3000000
+        },
+        "stacks_after": {
+          "0": 32700000,
+          "1": 27000000
+        }
+      }
+    },
+    {
+      "id": "H3-flat-price-split-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 1,
+      "small_blind_seat": 1,
+      "big_blind_seat": 0,
+      "cards": {
+        "0": [
+          3,
+          -1
+        ],
+        "1": [
+          -2,
+          4
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15005000000,
+        "P2": 15010000000,
+        "P3": 15000000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "river": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 1000000,
+          "1": 1000000
+        },
+        "pot": 2000000,
+        "rake": 100000,
+        "scores": {
+          "0": 0,
+          "1": 0
+        },
+        "revealed_seats": [
+          0,
+          1
+        ],
+        "winners": [
+          0,
+          1
+        ],
+        "payouts": {
+          "0": 950000,
+          "1": 950000
+        },
+        "net": {
+          "0": -50000,
+          "1": -50000
+        },
+        "stacks_after": {
+          "0": 29950000,
+          "1": 29950000
+        }
+      }
+    },
+    {
+      "id": "H4-missed-capture-void",
+      "seats": [
+        0,
+        1,
+        2
+      ],
+      "button": 0,
+      "small_blind_seat": 1,
+      "big_blind_seat": 2,
+      "cards": {
+        "0": [
+          5,
+          5
+        ],
+        "1": [
+          -4,
+          -4
+        ],
+        "2": [
+          1,
+          -1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": null,
+        "P2": null,
+        "P3": null
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 2,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "capture_missed",
+          "street": "flop"
+        }
+      ],
+      "expected": {
+        "end": "void",
+        "contributions": {
+          "0": 1000000,
+          "1": 1000000,
+          "2": 1000000
+        },
+        "pot": 3000000,
+        "rake": 0,
+        "revealed_seats": [],
+        "refunds": {
+          "0": 1000000,
+          "1": 1000000,
+          "2": 1000000
+        },
+        "net": {
+          "0": 0,
+          "1": 0,
+          "2": 0
+        },
+        "stacks_after": {
+          "0": 30000000,
+          "1": 30000000,
+          "2": 30000000
+        }
+      }
+    },
+    {
+      "id": "H5-three-way-split-odd-unit",
+      "seats": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "button": 0,
+      "small_blind_seat": 1,
+      "big_blind_seat": 2,
+      "cards": {
+        "0": [
+          2,
+          3
+        ],
+        "1": [
+          -5,
+          -3
+        ],
+        "2": [
+          -1,
+          4
+        ],
+        "3": [
+          3,
+          -3
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15002000000,
+        "P2": 14999000000,
+        "P3": 15000000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 3,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 1,
+            "action": "fold",
+            "add": 0
+          },
+          {
+            "seat": 2,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 2,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 3,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 2,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 3,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "river": [
+          {
+            "seat": 2,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 3,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 1000000,
+          "1": 500000,
+          "2": 1000000,
+          "3": 1000000
+        },
+        "pot": 3500000,
+        "rake": 175000,
+        "scores": {
+          "0": 0,
+          "2": 0,
+          "3": 0
+        },
+        "revealed_seats": [
+          0,
+          2,
+          3
+        ],
+        "winners": [
+          2,
+          3,
+          0
+        ],
+        "odd_unit_to": 2,
+        "payouts": {
+          "0": 1108333,
+          "2": 1108334,
+          "3": 1108333
+        },
+        "net": {
+          "0": 108333,
+          "1": -500000,
+          "2": 108334,
+          "3": 108333
+        },
+        "stacks_after": {
+          "0": 30108333,
+          "1": 29500000,
+          "2": 30108334,
+          "3": 30108333
+        }
+      }
+    },
+    {
+      "id": "H6-best-hand-mucked",
+      "seats": [
+        0,
+        1,
+        3
+      ],
+      "button": 3,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          -2,
+          1
+        ],
+        "1": [
+          1,
+          1
+        ],
+        "3": [
+          5,
+          4
+        ]
+      },
+      "mucked": [
+        3
+      ],
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15010000000,
+        "P2": 15005000000,
+        "P3": 15025000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 3,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "bet",
+            "add": 1000000
+          },
+          {
+            "seat": 3,
+            "action": "call",
+            "add": 1000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "turn": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 3,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 0,
+            "action": "fold",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 3,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 2000000,
+          "1": 4000000,
+          "3": 4000000
+        },
+        "pot": 10000000,
+        "rake": 500000,
+        "scores": {
+          "1": 50000000
+        },
+        "revealed_seats": [
+          1
+        ],
+        "winners": [
+          1
+        ],
+        "payouts": {
+          "1": 9500000
+        },
+        "net": {
+          "0": -2000000,
+          "1": 5500000,
+          "3": -4000000
+        },
+        "stacks_after": {
+          "0": 28000000,
+          "1": 35500000,
+          "3": 26000000
+        }
+      }
+    },
+    {
+      "id": "H7-nobody-revealed-void",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 0,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          3,
+          2
+        ],
+        "1": [
+          -4,
+          -1
+        ]
+      },
+      "mucked": [
+        0,
+        1
+      ],
+      "prices": {
+        "P0": 15000000000,
+        "P1": 14990000000,
+        "P2": 14995000000,
+        "P3": 15012000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "raise",
+            "add": 1500000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 1000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 2000000
+          }
+        ]
+      },
+      "expected": {
+        "end": "void",
+        "contributions": {
+          "0": 5000000,
+          "1": 5000000
+        },
+        "pot": 10000000,
+        "rake": 0,
+        "revealed_seats": [],
+        "refunds": {
+          "0": 5000000,
+          "1": 5000000
+        },
+        "net": {
+          "0": 0,
+          "1": 0
+        },
+        "stacks_after": {
+          "0": 30000000,
+          "1": 30000000
+        }
+      }
+    },
+    {
+      "id": "H8-lock-at-flop-wins-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 0,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          2,
+          1
+        ],
+        "1": [
+          -1,
+          -1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15040000000,
+        "P2": 14990000000,
+        "P3": 14970000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 1000000,
+            "lock": true
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 0,
+            "action": "raise",
+            "add": 4000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 6000000,
+          "1": 6000000
+        },
+        "pot": 12000000,
+        "rake": 600000,
+        "scores": {
+          "0": 120000000,
+          "1": 60000000
+        },
+        "revealed_seats": [
+          0,
+          1
+        ],
+        "winners": [
+          0
+        ],
+        "payouts": {
+          "0": 11400000
+        },
+        "net": {
+          "0": 5400000,
+          "1": -6000000
+        },
+        "stacks_after": {
+          "0": 35400000,
+          "1": 24000000
+        },
+        "locks": {
+          "0": 1
+        }
+      }
+    },
+    {
+      "id": "H9-lock-at-turn-loses-to-holder-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 1,
+      "small_blind_seat": 1,
+      "big_blind_seat": 0,
+      "cards": {
+        "0": [
+          1,
+          1
+        ],
+        "1": [
+          3,
+          1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15020000000,
+        "P2": 15010000000,
+        "P3": 15030000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000,
+            "lock": true
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ],
+        "river": [
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 3000000,
+          "1": 3000000
+        },
+        "pot": 6000000,
+        "rake": 300000,
+        "scores": {
+          "0": 20000000,
+          "1": 120000000
+        },
+        "revealed_seats": [
+          0,
+          1
+        ],
+        "winners": [
+          1
+        ],
+        "payouts": {
+          "1": 5700000
+        },
+        "net": {
+          "0": -3000000,
+          "1": 2700000
+        },
+        "stacks_after": {
+          "0": 27000000,
+          "1": 32700000
+        },
+        "locks": {
+          "0": 2
+        }
+      }
+    },
+    {
+      "id": "H10-locked-ties-holder-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 0,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          1,
+          1
+        ],
+        "1": [
+          -2,
+          -1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 14990000000,
+        "P2": 15030000000,
+        "P3": 14980000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0,
+            "lock": true
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 1000000,
+          "1": 1000000
+        },
+        "pot": 2000000,
+        "rake": 100000,
+        "scores": {
+          "0": 60000000,
+          "1": 60000000
+        },
+        "revealed_seats": [
+          0,
+          1
+        ],
+        "winners": [
+          1,
+          0
+        ],
+        "payouts": {
+          "0": 950000,
+          "1": 950000
+        },
+        "net": {
+          "0": -50000,
+          "1": -50000
+        },
+        "stacks_after": {
+          "0": 29950000,
+          "1": 29950000
+        },
+        "locks": {
+          "0": 2
+        }
+      }
+    },
+    {
+      "id": "H11-locked-player-mucks-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 0,
+      "small_blind_seat": 0,
+      "big_blind_seat": 1,
+      "cards": {
+        "0": [
+          5,
+          2
+        ],
+        "1": [
+          -3,
+          1
+        ]
+      },
+      "mucked": [
+        0
+      ],
+      "prices": {
+        "P0": 15000000000,
+        "P1": 15010000000,
+        "P2": 15020000000,
+        "P3": 14960000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "turn": [
+          {
+            "seat": 1,
+            "action": "check",
+            "add": 0
+          },
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000,
+            "lock": true
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ],
+        "river": [
+          {
+            "seat": 1,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 0,
+            "action": "call",
+            "add": 2000000
+          }
+        ]
+      },
+      "expected": {
+        "end": "showdown",
+        "contributions": {
+          "0": 5000000,
+          "1": 5000000
+        },
+        "pot": 10000000,
+        "rake": 500000,
+        "scores": {
+          "1": 80000000
+        },
+        "revealed_seats": [
+          1
+        ],
+        "winners": [
+          1
+        ],
+        "payouts": {
+          "1": 9500000
+        },
+        "net": {
+          "0": -5000000,
+          "1": 4500000
+        },
+        "stacks_after": {
+          "0": 25000000,
+          "1": 34500000
+        },
+        "locks": {}
+      }
+    },
+    {
+      "id": "H12-fold-win-while-locked-heads-up",
+      "seats": [
+        0,
+        1
+      ],
+      "button": 1,
+      "small_blind_seat": 1,
+      "big_blind_seat": 0,
+      "cards": {
+        "0": [
+          -4,
+          -2
+        ],
+        "1": [
+          2,
+          -1
+        ]
+      },
+      "prices": {
+        "P0": 15000000000,
+        "P1": 14980000000,
+        "P2": 14950000000,
+        "P3": 14940000000
+      },
+      "streets": {
+        "preflop": [
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 500000
+          },
+          {
+            "seat": 0,
+            "action": "check",
+            "add": 0
+          }
+        ],
+        "flop": [
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 1000000,
+            "lock": true
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 1000000
+          }
+        ],
+        "turn": [
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 1,
+            "action": "call",
+            "add": 2000000
+          }
+        ],
+        "river": [
+          {
+            "seat": 0,
+            "action": "bet",
+            "add": 2000000
+          },
+          {
+            "seat": 1,
+            "action": "fold",
+            "add": 0
+          }
+        ]
+      },
+      "expected": {
+        "end": "fold_win",
+        "uncalled_returned": {
+          "0": 2000000
+        },
+        "contributions": {
+          "0": 4000000,
+          "1": 4000000
+        },
+        "pot": 8000000,
+        "rake": 400000,
+        "revealed_seats": [],
+        "winners": [
+          0
+        ],
+        "payouts": {
+          "0": 7600000
+        },
+        "net": {
+          "0": 3600000,
+          "1": -4000000
+        },
+        "stacks_after": {
+          "0": 33600000,
+          "1": 26000000
+        },
+        "locks": {}
+      }
+    }
+  ]
+}
