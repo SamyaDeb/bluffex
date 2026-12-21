@@ -1,0 +1,111 @@
+/* Win moments (WinBurst.tsx). Pieces are CSS-animated and never take input. Under reduced
+   motion (.is-still, and the media query as a second guard) only the glow fades. */
+.winfx {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.winfx-glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(90vw, 900px);
+  height: min(70vh, 560px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(246, 213, 139, 0.42), rgba(227, 181, 90, 0.16) 55%, transparent);
+  opacity: 0;
+  animation: winfx-fade var(--ms) ease-out forwards;
+}
+.winfx-bigwin .winfx-glow {
+  background: radial-gradient(closest-side, rgba(246, 213, 139, 0.55), rgba(227, 181, 90, 0.2) 55%, transparent);
+}
+.winfx-monster .winfx-glow {
+  width: 140vw;
+  height: 140vh;
+  background: radial-gradient(closest-side, rgba(255, 228, 160, 0.6), rgba(227, 181, 90, 0.24) 50%, transparent);
+}
+.winfx-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 243, 201, 0.55), transparent 60%);
+  opacity: 0;
+  animation: winfx-flash 700ms ease-out forwards;
+}
+@keyframes winfx-fade {
+  12% { opacity: 1; }
+  70% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+@keyframes winfx-flash {
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* win: a ribbon of chips that rises from the pot and settles */
+.winfx-chip {
+  position: absolute;
+  left: calc(50% + (var(--i) - 4) * 30px);
+  top: 52%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f8dc95 0 38%, transparent 40%),
+    repeating-conic-gradient(#b8222f 0 22.5deg, #f5eed7 22.5deg 45deg);
+  box-shadow: 0 0 0 2px #7a1620, 0 4px 10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: winfx-ribbon var(--ms) cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) forwards;
+}
+@keyframes winfx-ribbon {
+  0% { opacity: 0; transform: translateY(30px) scale(0.6); }
+  25% { opacity: 1; transform: translateY(calc(-40px - var(--i) % 3 * 8px)) scale(1); }
+  75% { opacity: 1; transform: translateY(calc(-46px - var(--i) % 3 * 8px)) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.9); }
+}
+
+/* big win: confetti from the top, in the table's colours */
+.winfx-conf {
+  position: absolute;
+  left: var(--x);
+  top: -4vh;
+  width: calc(8px * var(--s));
+  height: calc(14px * var(--s));
+  border-radius: 2px;
+  opacity: 0;
+  animation: winfx-fall var(--ms) cubic-bezier(0.25, 0.6, 0.4, 1) var(--d) forwards;
+}
+.winfx-conf.c0 { background: #f6d58b; }
+.winfx-conf.c1 { background: #f5eed7; }
+.winfx-conf.c2 { background: #2b8a57; }
+.winfx-conf.c3 { background: #c8323e; }
+
+/* monster pot: gold coins rain down */
+.winfx-coin {
+  position: absolute;
+  left: var(--x);
+  top: -6vh;
+  width: calc(26px * var(--s));
+  height: calc(26px * var(--s));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c9, #f6d58b 35%, #c9952f 70%, #8a6216);
+  box-shadow: inset 0 0 0 2px rgba(122, 86, 20, 0.7), 0 3px 8px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  animation: winfx-fall var(--ms) cubic-bezier(0.45, 0.05, 0.75, 0.6) var(--d) forwards;
+}
+@keyframes winfx-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), 112vh) rotate(var(--rot)); }
+}
+
+.winfx.is-still :is(.winfx-chip, .winfx-conf, .winfx-coin, .winfx-flash) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .winfx :is(.winfx-chip, .winfx-conf, .winfx-coin, .winfx-flash) {
+    display: none;
+  }
+}
