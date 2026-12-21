@@ -1,11 +1,7 @@
 "use client";
-// Position card in the casino style: cream face with LONG/SHORT and the multiplier,
-// one of three backs with a gold frame. Flips with a 3D turn.
-import { motion } from "motion/react";
 import type { CardBack } from "@/game/cosmetics";
-import { useReduced } from "../useReduced";
 
-export type CasinoCardSize = "lg" | "md" | "sm";
+export type CasinoCardSize = "lg" | "md" | "sm" | "fill";
 
 export function CasinoCard({
   value,
@@ -14,6 +10,7 @@ export function CasinoCard({
   dim = false,
   win = false,
   tilt = 0,
+  interactive = false,
   back = "classic",
 }: {
   value: number | null;
@@ -22,28 +19,39 @@ export function CasinoCard({
   dim?: boolean;
   win?: boolean;
   tilt?: number;
+  interactive?: boolean;
   back?: CardBack;
 }) {
-  const reduce = useReduced();
   const up = !faceDown && value !== null;
-  const dir = value === null ? "" : value > 0 ? "long" : "short";
+  const dir = up && value > 0 ? "long" : "short";
+  // positions.webp has one back, then Long 1–5 and Short 1–5. A hidden card
+  // has no face, rank, or sprite offset in the DOM, even during a peek.
+  const slot = up ? Math.abs(value) + (dir === "long" ? 0 : 5) : 0;
+
   return (
-    <span className={`ccard ccard-${size} ${dim ? "is-dim" : ""} ${win ? "is-win" : ""}`} style={{ rotate: `${tilt}deg` }}>
-      <motion.span className="ccard-inner" initial={false} animate={reduce ? {} : { rotateY: up ? 0 : 180 }} transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}>
-        <span className={`ccard-face ccard-${dir}`} style={reduce && !up ? { display: "none" } : undefined}>
-          {value !== null && (
-            <>
-              <span className="ccard-dir">
-                {value > 0 ? "▲" : "▼"} {value > 0 ? "LONG" : "SHORT"}
-              </span>
-              <span className="ccard-mult">{Math.abs(value)}×</span>
-            </>
+    <span
+      className={`ccard ccard-${size} ${dim ? "is-dim" : ""} ${win ? "is-win" : ""}`}
+      style={{ rotate: `${tilt}deg` }}
+      role="img"
+      aria-label={up ? `${dir.toUpperCase()} ${Math.abs(value)}×` : "Hidden card"}
+    >
+      <span className="ccard-inner" style={{ transform: up ? "rotateY(0deg)" : "rotateY(180deg)" }} aria-hidden>
+        {up && (
+          <span className={`ccard-face ccard-${dir}`}>
+            <span className="ccard-dir">{value > 0 ? "▲ LONG" : "▼ SHORT"}</span>
+            <span className="ccard-mult">{Math.abs(value)}×</span>
+            <span className="ccard-art" style={{ backgroundPositionX: `${slot * 10}%` }} />
+            {interactive && <span className="pcard-sheen" />}
+          </span>
+        )}
+        <span className={`ccard-back ccard-back-${back}`}>
+          {back === "classic" ? (
+            <span className="ccard-art" />
+          ) : (
+            <span className="ccard-back-mark">{back === "solana" ? <SolBars /> : "◆"}</span>
           )}
         </span>
-        <span className={`ccard-back ccard-back-${back}`} style={reduce && up ? { display: "none" } : undefined}>
-          <span className="ccard-back-mark">{back === "solana" ? <SolBars /> : "◆"}</span>
-        </span>
-      </motion.span>
+      </span>
     </span>
   );
 }

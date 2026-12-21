@@ -3,6 +3,8 @@
 import { animate, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { arrow, changePct, direction, handName, pctStr, priceStr, usdc } from "@/game/format";
+import { CasinoCard } from "./table/CasinoCard";
+import type { CardBack } from "@/game/cosmetics";
 import type { Card, LastAction } from "@/game/types";
 import { T, ease, spring } from "./motion";
 import { useReduced } from "./useReduced";
@@ -69,15 +71,9 @@ export function PositionCard({
   highlight?: boolean;
   /** Pointer-follow foil sheen (hero cards). */
   interactive?: boolean;
-  back?: string;
+  back?: CardBack;
 }) {
-  const reduce = useReduced();
   const ref = useRef<HTMLDivElement>(null);
-  const showBack = faceDown || value === null;
-  const dir = value === null ? "flat" : direction(value);
-  const label = value === null ? "" : value > 0 ? "LONG" : "SHORT";
-  const mult = value === null ? "" : `${Math.abs(value)}×`;
-
   const onMove = (e: React.PointerEvent) => {
     if (!interactive || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
@@ -89,54 +85,9 @@ export function PositionCard({
     <div
       ref={ref}
       onPointerMove={onMove}
-      className={`pcard pcard-${size} ${dim ? "is-dim" : ""} ${highlight ? "is-hl" : ""} ${interactive ? "is-interactive" : ""}`}
-      aria-label={showBack ? "Hidden card" : `${label} ${mult}`}
+      className={`pcard pcard-${size} ${interactive ? "is-interactive" : ""}`}
     >
-      <motion.div
-        className="pcard-inner"
-        initial={false}
-        animate={reduce ? { opacity: 1 } : { rotateY: showBack ? 180 : 0 }}
-        transition={{ duration: T.flip, ease }}
-      >
-        {reduce ? (
-          showBack ? <CardBack design={back} /> : <CardFace dir={dir} label={label} mult={mult} />
-        ) : (
-          <>
-            <CardFace dir={dir} label={label} mult={mult} />
-            <CardBack flipped design={back} />
-          </>
-        )}
-      </motion.div>
-    </div>
-  );
-}
-
-function CardFace({ dir, label, mult }: { dir: string; label: string; mult: string }) {
-  const glyph = dir === "long" ? "▲" : dir === "short" ? "▼" : "●";
-  return (
-    <div className={`pcard-face face-${dir}`}>
-      <span className="pcard-corner">
-        <i>{glyph}</i>
-        <b>{mult}</b>
-      </span>
-      <span className="pcard-glyph" aria-hidden>
-        {glyph}
-      </span>
-      <span className="pcard-mult">{mult}</span>
-      <span className="pcard-label">{label}</span>
-      <span className="pcard-sheen" aria-hidden />
-    </div>
-  );
-}
-
-function CardBack({ flipped, design = "classic" }: { flipped?: boolean; design?: string }) {
-  return (
-    <div className={`pcard-back back-${design} ${flipped ? "is-flipped" : ""}`}>
-      <span className="pcard-emblem">
-        <svg viewBox="0 0 40 40" aria-hidden>
-          <path d="M6 28 L14 18 L20 23 L27 12 L34 17" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <CasinoCard value={value} faceDown={faceDown} dim={dim} win={highlight} back={back} size="fill" interactive={interactive} />
     </div>
   );
 }

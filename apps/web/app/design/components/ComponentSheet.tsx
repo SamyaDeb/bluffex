@@ -77,13 +77,13 @@ export function ComponentSheet() {
 
       <h2>Position cards</h2>
       <div className="felt-panel sheet-row">
-        {[3, 1, -4, -2, 5].map((v, i) => (
-          <div className="sheet-item" key={i}>
+        {[1, 2, 3, 4, 5, -1, -2, -3, -4, -5].map((v) => (
+          <div className="sheet-item" key={v}>
             <PositionCard value={v} size="lg" interactive />
             <span className="cap">{v > 0 ? `LONG ${v}×` : `SHORT ${-v}×`}</span>
           </div>
         ))}
-        {["classic", "solana", "gold"].map((b) => (
+        {(["classic", "solana", "gold"] as const).map((b) => (
           <div className="sheet-item" key={b}>
             <PositionCard value={null} size="lg" faceDown back={b} />
             <span className="cap">back · {b}</span>

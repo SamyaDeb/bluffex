@@ -210,7 +210,7 @@ export interface Cosmetic {
 }
 
 export const COSMETICS: Cosmetic[] = [
-  { id: "back-classic", slot: "back", name: "House Black", how: "Starter", level: 1 },
+  { id: "back-classic", slot: "back", name: "Bluffex Classic", how: "Starter", level: 1 },
   { id: "back-solana", slot: "back", name: "Solana Silk", how: "Story: Your first hand" },
   { id: "back-gold", slot: "back", name: "Gold Foil", how: "Story: Fold like a pro" },
   { id: "theme-indigo", slot: "theme", name: "Emerald Felt", how: "Starter", level: 1 },

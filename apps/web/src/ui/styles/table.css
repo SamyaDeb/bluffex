@@ -775,7 +775,9 @@ a.pill:hover {
   transform-origin: 50% 50%;
 }
 .pod.is-top-row .pod-cards.is-revealed {
-  bottom: calc(100% - 34px);
+  /* Keep the name and BOT badge clear without crossing the chart above. */
+  bottom: calc(100% - 12px);
+  z-index: -2;
 }
 .pod-cards.is-revealed .ccard-sm .ccard-dir {
   font-size: 10px;
@@ -882,21 +884,37 @@ a.pill:hover {
   width: 84px;
   height: 112px;
 }
+.ccard-fill {
+  width: 100%;
+  height: 100%;
+  vertical-align: top;
+}
 .ccard-inner {
   position: relative;
   display: block;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccard-inner { transition: none; }
 }
 .ccard-face,
 .ccard-back {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
+  border-radius: 7.53% / 5.5%;
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+/* Keep the index underneath as a fallback while loading or if artwork is blocked. */
+.ccard-art {
+  position: absolute;
+  inset: 0;
+  background: url("/table/positions.webp") no-repeat 0 0 / 1100% 100%;
 }
 .ccard-face {
   display: flex;
@@ -905,8 +923,7 @@ a.pill:hover {
   justify-content: center;
   gap: 2px;
   color: #1d1a12;
-  background: linear-gradient(170deg, #fdf7e6, #eadcb6);
-  border: 1px solid #fff9e8;
+  background: #fdf7e6;
 }
 .ccard-long .ccard-dir {
   color: #0d7a43;
@@ -938,13 +955,15 @@ a.pill:hover {
   display: grid;
   place-items: center;
   transform: rotateY(180deg);
-  background:
-    repeating-linear-gradient(45deg, rgba(227, 181, 90, 0.12) 0 2px, transparent 2px 7px),
-    linear-gradient(160deg, #1b2a21, #0a120d);
-  border: 1.5px solid var(--c-gold);
+  background: #0b0724;
 }
-/* equippable backs; classic is the dark default above */
+/* Hide the value immediately when a peek ends, including during the flip. */
+.ccard-back:only-child {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
 .ccard-back-solana {
+  border: 1.5px solid var(--c-gold, var(--gold));
   background:
     repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0 1.5px, transparent 1.5px 8px),
     linear-gradient(150deg, #5b2a9c, #2b3f86 52%, #0e6e58);
@@ -954,8 +973,8 @@ a.pill:hover {
     repeating-linear-gradient(45deg, rgba(74, 48, 8, 0.28) 0 1.5px, transparent 1.5px 7px),
     repeating-linear-gradient(-45deg, rgba(74, 48, 8, 0.28) 0 1.5px, transparent 1.5px 7px),
     linear-gradient(135deg, #a8792a, #f6d58b 45%, #c08a34 70%, #8a5f1d);
-  border-color: #4a3008;
-  box-shadow: inset 0 0 0 1.5px var(--c-gold-hi), 0 8px 16px rgba(0, 0, 0, 0.5);
+  border: 1.5px solid #4a3008;
+  box-shadow: inset 0 0 0 1.5px var(--c-gold-hi, #f6d58b), 0 8px 16px rgba(0, 0, 0, 0.5);
 }
 .ccard-back-mark {
   display: grid;
@@ -964,7 +983,7 @@ a.pill:hover {
   opacity: 0.8;
 }
 .ccard-back-solana .ccard-back-mark {
-  color: var(--c-cream);
+  color: var(--c-cream, #f3ead2);
 }
 .ccard-back-gold .ccard-back-mark {
   color: #4a3008;
@@ -980,7 +999,7 @@ a.pill:hover {
   filter: saturate(0.3);
 }
 .ccard.is-win .ccard-face {
-  box-shadow: 0 0 0 2px var(--c-gold), 0 0 18px rgba(227, 181, 90, 0.7);
+  box-shadow: 0 0 0 2px var(--c-gold, var(--gold)), 0 0 18px rgba(227, 181, 90, 0.7);
 }
 
 /* ---------- hero panel ---------- */

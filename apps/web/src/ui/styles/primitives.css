@@ -16,90 +16,7 @@
 .pcard-md { --w: 76px; --h: 106px; }
 .pcard-sm { --w: 56px; --h: 78px; }
 .pcard-mini { --w: 32px; --h: 45px; }
-.pcard.is-dim { opacity: 0.35; filter: saturate(0.3) blur(0.3px); }
 
-.pcard-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-.pcard-face,
-.pcard-back {
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--w) * 0.12);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
-}
-.pcard-back.is-flipped { transform: rotateY(180deg); }
-
-.pcard-face {
-  --tone: var(--flat-ink);
-  --glow: rgba(184, 194, 255, 0.55);
-  background:
-    radial-gradient(120% 70% at 50% 0%, #ffffff, transparent 70%),
-    linear-gradient(160deg, #fbfaff 0%, var(--card-face) 55%, #e4defa 100%);
-  color: var(--tone);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tone) 45%, transparent), 0 0 22px var(--glow), 0 10px 24px rgba(0, 0, 0, 0.55);
-}
-.face-long { --tone: var(--long-ink); --glow: rgba(44, 255, 168, 0.5); }
-.face-short { --tone: var(--short-ink); --glow: rgba(255, 61, 127, 0.5); }
-/* text on the card face: the tone, darkened to pass AA over the tone band and the glow */
-.pcard-face { --tone-ink: color-mix(in srgb, var(--tone) 72%, #000); }
-.pcard.is-hl .pcard-face { box-shadow: var(--glow-gold), 0 10px 24px rgba(0, 0, 0, 0.55); }
-
-/* inner frame + tone band */
-.pcard-face::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--w) * 0.06);
-  border-radius: calc(var(--w) * 0.08);
-  border: 1.5px solid color-mix(in srgb, var(--tone) 30%, transparent);
-  background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--tone) 12%, transparent));
-}
-.pcard-glyph {
-  position: absolute;
-  top: 18%;
-  font-size: calc(var(--w) * 0.2);
-  color: var(--tone);
-  opacity: 0.9;
-}
-.pcard-mult {
-  position: relative;
-  margin-top: calc(var(--h) * 0.08);
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: calc(var(--w) * 0.4);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--card-ink);
-}
-.pcard-label {
-  position: relative;
-  font-family: var(--font-display);
-  font-size: calc(var(--w) * 0.105);
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  margin-top: calc(var(--h) * 0.05);
-  color: var(--tone-ink, var(--tone));
-}
-.pcard-corner {
-  position: absolute;
-  top: calc(var(--w) * 0.1);
-  left: calc(var(--w) * 0.11);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: calc(var(--w) * 0.12);
-  color: var(--tone-ink, var(--tone));
-}
-.pcard-corner i { font-style: normal; font-size: 0.85em; margin-bottom: 2px; }
-.pcard-corner b { font-weight: 900; }
 /* foil sheen: a rainbow band that follows the pointer on hero cards */
 .pcard-sheen {
   position: absolute;
@@ -114,46 +31,6 @@
   opacity: 0.9;
 }
 .pcard.is-interactive .pcard-sheen { transition: background-position 80ms linear; }
-.pcard-mini .pcard-corner, .pcard-mini .pcard-label, .pcard-mini .pcard-glyph,
-.pcard-sm .pcard-glyph { display: none; }
-.pcard-mini .pcard-mult { font-size: 15px; margin: 0; }
-.pcard-sm .pcard-mult { margin-top: calc(var(--h) * 0.12); }
-.pcard-sm .pcard-label { font-size: 7px; }
-
-.pcard-back {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(122, 92, 255, 0.35), transparent 60%),
-    repeating-linear-gradient(60deg, rgba(34, 211, 238, 0.12) 0 1px, transparent 1px 10px),
-    repeating-linear-gradient(-60deg, rgba(122, 92, 255, 0.14) 0 1px, transparent 1px 10px),
-    linear-gradient(160deg, #221a4a, #0d0a20);
-  border: 1.5px solid rgba(122, 92, 255, 0.8);
-  box-shadow: 0 0 14px rgba(122, 92, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.5);
-  display: grid;
-  place-items: center;
-}
-.pcard-back::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--w) * 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  border-radius: calc(var(--w) * 0.07);
-}
-.back-solana { background: radial-gradient(circle, rgba(20, 241, 149, 0.3), transparent 60%), linear-gradient(160deg, #2a1166, #0a2a24); border-color: #14f195; }
-.back-gold { background: radial-gradient(circle, rgba(255, 200, 74, 0.35), transparent 60%), repeating-linear-gradient(45deg, rgba(255, 200, 74, 0.12) 0 2px, transparent 2px 8px), linear-gradient(160deg, #3a2608, #120a02); border-color: var(--gold); }
-.pcard-emblem {
-  width: calc(var(--w) * 0.46);
-  height: calc(var(--w) * 0.46);
-  border-radius: 50%;
-  background: #0d0a20;
-  border: 1.5px solid var(--rim-b);
-  color: var(--rim-b);
-  display: grid;
-  place-items: center;
-  position: relative;
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6), inset 0 0 8px rgba(34, 211, 238, 0.4);
-}
-.pcard-emblem svg { width: 70%; height: 70%; filter: drop-shadow(0 0 3px currentColor); }
-.pcard-mini .pcard-emblem { display: none; }
 
 /* ---------- hand badge ---------- */
 .hbadge {
