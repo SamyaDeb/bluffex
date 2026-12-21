@@ -1,7 +1,7 @@
-// C4 on its own: browser A (saved storage, already seated) loses the private rollup. The
+// Browser A (saved storage, already seated) loses the private rollup. The
 // banner shows, actions turn off, nothing new appears, and it recovers. The whole browser
 // goes offline, which also closes sockets that were already open (blocking routes does not).
-import { HOUSE, APP, appendEvidence, closeBrowser, context, sleep, watchConsole } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, sleep, watchConsole } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 const ev: any = {}, ctx = await context(`${P.DIR}/web-A.json`), page = await ctx.newPage(), errors = watchConsole(page, "A");
@@ -39,6 +39,6 @@ try {
 ev.console_errors = errors.length;
 ev.pass = !ev.failed && ev.banner_after_ms !== null && ev.actions_off && ev.no_fake_state && ev.recovered_ms !== null && ev.view_rebuilt;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("per_blocked", ev);
+appendResult("per_blocked", ev);
 await ctx.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

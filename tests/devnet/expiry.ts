@@ -1,4 +1,4 @@
-// Phase 10, A2 (F1 in doc 03): when the app opens with a stored session that has expired and
+// When the app opens with a stored session that has expired and
 // the player is not seated, it clears the ledger's reader with the wallet before making a new
 // session. This runs the app's own decision (apps/web/src/chain/expiry.ts) against devnet:
 //   1. player-a's ledger names a fresh session key K whose token ends in about 40 s;
@@ -13,7 +13,7 @@ import { retireExpiredSession } from "../../apps/web/src/chain/expiry.ts";
 import * as P from "./lib.ts";
 
 const payer = P.load("privacy-payer"), wallet = P.load("player-a"), w = wallet.publicKey;
-const ev: any = { kind: "A2: expired session retired on app open", wallet: "player-a" };
+const ev: any = { kind: "expired session retired on app open", wallet: "player-a" };
 const sol0 = await P.base.balance(payer.publicKey);
 const W = await P.observer(wallet);
 const bytes = async (per: P.Per) => (await per.account(P.ledgerKey(w)).catch(() => null))?.data.length ?? 0;
@@ -73,5 +73,5 @@ try {
 }
 ev.payer_lamports_spent = sol0 - (await P.base.balance(payer.publicKey));
 console.log(JSON.stringify(ev, null, 1));
-if (process.env.SAVE_EVIDENCE) P.appendRun("session-expiry.json", "Phase 10, A2: an expired session key is cleared from the ledger when the app opens and the player is not seated (doc 03, F1). Sizes and verdicts only.", ev);
+if (process.env.SAVE_RESULTS) P.appendRun("session-expiry.json", "An expired session key is cleared from the ledger when the app opens and the player is not seated. Sizes and verdicts only.", ev);
 process.exit(ev.pass ? 0 : 1);

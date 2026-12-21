@@ -1,4 +1,4 @@
-// The independent payout calculation against the owner-approved demo hands. `npm test`.
+// The independent payout calculation against the demo hands. `npm test`.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";

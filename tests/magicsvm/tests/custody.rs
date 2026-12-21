@@ -1,4 +1,4 @@
-//! Phase 3: config, custody and sessions. Doc 08 integration items 5 and 6.
+//! Config, custody and sessions.
 mod common;
 
 use common::*;
@@ -95,7 +95,7 @@ fn deposits_credit_once_and_only_a_private_ledger() {
     }
     assert_eq!(w.available(&p), 0);
     // MagicSVM cannot create an ephemeral account at an address that holds lamports on
-    // base. Whether the PER can is a Phase 6 check (doc 14).
+    // base. Whether the PER can is checked on devnet.
     w.svm.base_mut().set_account(ad(&permission), Default::default()).unwrap();
     w.svm.ephemeral_mut().set_account(ad(&permission), Default::default()).unwrap();
 
@@ -298,7 +298,7 @@ fn rake_sweeps_move_everything_once() {
     let i = w.sweep_ix(&pk(&stranger), nonce);
     w.refuse(ER, &[&stranger], i, "BadAmount");
 
-    // Rake needs a played hand (Phase 5), so here 3 USDC are moved by hand from a
+    // Rake needs a played hand, so here 3 USDC are moved by hand from a
     // player's balance to the house.
     let p = w.player(10 * USDC);
     accrue(&mut w, &p, 3 * USDC);
@@ -341,7 +341,7 @@ fn accrue(w: &mut World, p: &Player, amount: u64) {
     w.conserve();
 }
 
-/// Wallets and session keys never hold a lamport (G16).
+/// Wallets and session keys never hold a lamport.
 #[test]
 fn wallets_need_no_sol() {
     let mut w = world();

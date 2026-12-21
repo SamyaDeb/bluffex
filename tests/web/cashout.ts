@@ -1,4 +1,4 @@
-// Play the Market Phase D: Cash Out in two browsers on devnet. A (web-A) turns on the switch
+// Cash Out in two browsers on devnet. A (web-A) turns on the switch
 // on the turn and acts; B (web-B) holds. Checked:
 //   - A sees "LOCKED ... pts" and its lock line only after the chain shows the lock;
 //   - B cannot tell: B's page never shows a lock, and A's pod on B's screen shows nothing
@@ -9,7 +9,7 @@
 // going for a fold or muck while hands remain. Never takes screenshots: cards are on screen.
 // HOUSE_TABLE: the house table id (default 30).
 import type { BrowserContext, Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, context, sleep, sol, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, context, sleep, sol, watchConsole } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 const HOUSE = process.env.HOUSE_TABLE ?? "30", HANDS = Number(process.env.CASHOUT_HANDS ?? 10);
@@ -108,7 +108,7 @@ try {
     h.b_lag_ms = Date.now() - tB;
     h.a_revealed_on_b = await shownOnB();
     if (h.chain?.a_revealed && !h.a_revealed_on_b && process.env.CASHOUT_DEBUG) {
-      // scratchpad only, never evidence: B's DOM for A's seat (cards shown at showdown are public)
+      // scratchpad only, never the results: B's DOM for A's seat (cards shown at showdown are public)
       const html = await b.locator(`[data-seat-pod="${seatA}"]`).evaluateAll((els) => els.map((e) => e.outerHTML)).catch((e) => [String(e)]);
       const head = await b.getByTestId("live-table").evaluate((e) => Array.from(e.attributes).map((a) => `${a.name}=${a.value}`).join(" ")).catch(() => "");
       (await import("node:fs")).appendFileSync(process.env.CASHOUT_DEBUG, `hand ${hand}\n${head}\n${html.join("\n")}\n\n`);
@@ -139,6 +139,6 @@ ev.lamports = { sponsor: before.sponsor - after.sponsor, faucet: before.faucet -
 const locked = ev.hands.filter((h: any) => h.a_locked_sent);
 ev.pass = !ev.failed && ev.revealed_lock_seen && locked.every((h: any) => h.a_saw_locked && h.b_cannot_tell && (h.lock_shown_ok ?? h.lock_hidden_ok));
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("ptm_d_cashout_two_browsers", ev);
+appendResult("ptm_d_cashout_two_browsers", ev);
 await A.close(); await B.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

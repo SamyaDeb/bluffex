@@ -4,7 +4,7 @@
 // the seat was mucked. Checked for each such hand: the action lands, and at showdown the chain
 // shows A's cards revealed. A calls or checks everything, so most hands get there.
 // Never takes screenshots: cards are on screen.
-import { APP, appendEvidence, closeBrowser, context, HOUSE, saveBrowser, sleep, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, context, HOUSE, saveBrowser, sleep, watchConsole } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 const WANT = Number(process.env.RELOAD_HANDS ?? 2), HOLD_MS = 700, FILE = `${P.DIR}/web-A.json`;
@@ -78,6 +78,6 @@ ev.console_errors = errors.slice(0, 10);
 const shown = ev.hands.filter((h: any) => h.landed && h.end === "showdown");
 ev.pass = !ev.failed && shown.length >= 1 && shown.some((h: any) => h.clicked_before_cards) && shown.every((h: any) => h.a_revealed);
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("reload_flop_then_reveal", ev);
+appendResult("reload_flop_then_reveal", ev);
 await ctx.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

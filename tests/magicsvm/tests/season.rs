@@ -1,4 +1,4 @@
-//! The on-chain season (docs 07 and 08). `World::check_season` already compares the season
+//! The on-chain season. `World::check_season` already compares the season
 //! with the public results after every transaction of every test, here and in the other files
 //! (fixture hands with splits and voids, random play); these tests cover what that cannot.
 mod common;
@@ -144,7 +144,7 @@ fn a_full_list_and_extreme_numbers_never_stop_a_hand() {
     }
 }
 
-/// Doc 07, "Season": new wallets cannot push out somebody who has qualified.
+/// New wallets cannot push out somebody who has qualified.
 #[test]
 fn a_burner_flood_cannot_push_out_a_qualified_player() {
     let mut g = seated(&[0, 1]);

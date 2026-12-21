@@ -3,7 +3,7 @@ name = "market-holdem-magicsvm-tests"
 version = "0.1.0"
 edition = "2021"
 publish = false
-description = "Runs the built program in MagicSVM. Build it first (doc 08). Proves program logic only, not the PER."
+description = "Runs the built program in MagicSVM. Build it first. Proves program logic only, not the PER."
 
 [workspace]
 

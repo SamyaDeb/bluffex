@@ -1,7 +1,7 @@
 // Records public Table and Hand bytes from real hands for the web adapter's unit tests
 // (apps/web/src/chain/fixtures/hands.json). player-a sits at the house table, the house
 // bots join, and it plays: it lets its clock run out in its first hand until it is sat
-// out (G23), sits in again, then calls or checks, raises now and then, and reveals. It
+// out, sits in again, then calls or checks, raises now and then, and reveals. It
 // signs with its wallet on the PER, so nothing here costs SOL. Only public accounts are
 // saved; its cards stay in memory. Usage: tsx record-hands.ts [hands]
 import fs from "node:fs";

@@ -1,9 +1,9 @@
-// C5: a player whose session lasts 90 s (a test-hook build only). When it runs out the
+// A player whose session lasts 90 s (a test-hook build only). When it runs out the
 // table asks once, the player renews, and play goes on. Reuses browser B (funded private
 // balance, not seated): its stored session is dropped from this test browser, so Play now
 // makes a 90 s one. Needs the test relayer's LIMIT_PER_WALLET of 3 or more (sessions within the hour; 6 when other runs share the browser).
 import type { Page } from "playwright";
-import { HOUSE, APP, appendEvidence, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 // SESSION_BROWSER picks the saved browser (default web-B): the sponsor allows three sessions per wallet per hour.
@@ -65,8 +65,8 @@ watching = false; calling = false;
 await saveBrowser(ctx, `${P.DIR}/${BROWSER}.json`);
 const end = await sol();
 ev.lamports = { sponsor: before.sponsor - end.sponsor, faucet: before.faucet - end.faucet };
-ev.test_settings = `browser ${BROWSER} reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET of 3 or more (6 in the Phase 10 runs)`;
+ev.test_settings = `browser ${BROWSER} reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET of 3 or more`;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("session_expiry", ev);
+appendResult("session_expiry", ev);
 await ctx.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

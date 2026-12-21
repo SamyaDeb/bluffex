@@ -1,9 +1,9 @@
-// Phase 10, the tutorial hand (doc 12 §5): start to finish at 360×640 by touch, then by
+// The tutorial hand: start to finish at 360×640 by touch, then by
 // keyboard only at desktop size with reduced motion, then skipped at step 3. Every request
 // that is not to the local app is blocked and counted: the tutorial must run offline (no
 // chain, wallet or faucet). Also: the hub offers it once, and Rules links to it.
 import type { BrowserContext, Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, launch, sleep, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, launch, sleep, watchConsole } from "./lib.ts";
 import { checkPhoneLayout, NAME_SHIM } from "./layout.ts";
 
 const ev: any = {};
@@ -166,4 +166,4 @@ ev.tutorial_page_offline = ev.keyboard_reduced_motion?.requests_outside_app?.len
 ev.pass = !ev.failed && ev.offered_first_visit && !ev.offered_again_after && ev.rules_link === "/tutorial" && ev.phone_touch?.pass && ev.keyboard_reduced_motion?.pass && ev.skipped?.pass && ev.tutorial_page_offline;
 await closeBrowser();
 console.log(JSON.stringify(ev, null, 1));
-if (process.env.SAVE_EVIDENCE) appendEvidence("phase10_tutorial", ev);
+if (process.env.SAVE_EVIDENCE) appendResult("phase10_tutorial", ev);

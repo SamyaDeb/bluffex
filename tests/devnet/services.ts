@@ -3,7 +3,7 @@
 // USDC, opens a ledger, deposits, gets a session and withdraws, and never holds SOL. Then
 // what must be refused. The sponsor counts a request when it signs, so its same-network
 // refusals are reached with transactions that are signed but never sent, which cost
-// nothing; the faucet's are real mints. Evidence: evidence/devnet/relayer-services.json
+// nothing; the faucet's are real mints. Results: test-results/relayer-services.json
 import { Keypair } from "@solana/web3.js";
 import { appendRun, ataKey, base, DIR, errMsg, keypairSigner, ledgerKey, load, log, mintKey, observer, RelayerClient, sleep, USDC, verifyTee, TEE_URL, WalletFlows } from "./lib.ts";
 import { FAUCET, HEALTH, SPONSOR, Stack } from "./stack.ts";
@@ -64,7 +64,7 @@ try {
   refused.client_built_transaction = await post(`${SPONSOR}/sponsor`, { transaction: "AQ==", wallet: other.toBase58() });
   refused.session_longer_than_7_days = await post(`${SPONSOR}/sponsor`, { kind: "session", wallet: other.toBase58(), session: key.publicKey.toBase58(), validUntil: String(validUntil + 8 * 86_400) });
   refused.pay_twice = await fails(client.payWithdrawal(w, 1n));
-  // Session renewal (A3): one session per wallet per hour, and the web app's sessions last 24 h.
+  // Session renewal: one session per wallet per hour, and the web app's sessions last 24 h.
   refused.second_session_same_wallet = await fails(client.sponsored({ kind: "session", wallet: w, session: Keypair.generate().publicKey, validUntil: Math.floor(Date.now() / 1000) + 86_400 }));
   const signedOnly = async (n: number, make: () => Parameters<RelayerClient["sponsored"]>[0]) => (await Promise.all(Array.from({ length: n }, () => client.sponsored(make()).then(() => 1, () => 0)))).reduce((a, b) => a + b, 0);
   ev.ledgers_signed_for_one_ip = 1 + (await signedOnly(4, () => ({ kind: "ledger", wallet: Keypair.generate().publicKey, session: Keypair.generate().publicKey })));
@@ -83,7 +83,7 @@ try {
 } finally {
   await stack.stopAll();
   ev.left_lamports = await sol();
-  appendRun("relayer-services.json", "Phase 7 faucet, sponsor and health, run locally against devnet and devnet-tee. Every run is appended.", ev);
+  appendRun("relayer-services.json", "Faucet, sponsor and health, run locally against devnet and devnet-tee. Every run is appended.", ev);
   console.log(JSON.stringify(ev, null, 1));
   process.exit(ev.pass ? 0 : 1);
 }

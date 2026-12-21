@@ -1,4 +1,4 @@
-// Phase 9, parts C and D, on the house table (devnet and devnet-tee, the local relayer and a
+// Parts C and D, on the house table (devnet and devnet-tee, the local relayer and a
 // Playwright build with NEXT_PUBLIC_TEST_HOOKS=1):
 //   C: browser B (a person) and a spectator browser never receive another player's secrets,
 //      keep no login token in the page URL, referrer, storage, DOM or console, and talk only
@@ -9,13 +9,13 @@
 //      and a void hand, followed whole.
 // A and C are this process's players (the player-a and player-b test keys). Their secrets
 // (entropy, salts, sealed cards, keys) stay in this process's memory and are never printed:
-// evidence records counts and yes/no only. The public Table and Hand bytes recorded here
+// results record counts and yes/no only. The public Table and Hand bytes recorded here
 // become the spectator unit-test fixtures. Usage: npx tsx spectate.ts
 import { Keypair } from "@solana/web3.js";
 import type { BrowserContext, Page } from "playwright";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { HOUSE, APP, appendEvidence, closeBrowser, context, sleep, sol } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, sleep, sol } from "./lib.ts";
 import { Secrets } from "./secrets.ts";
 import * as P from "../devnet/lib.ts";
 
@@ -290,7 +290,7 @@ function watchScreen(p: Page) {
         const open = new Set([s0.hand, s.hand].flatMap((h) => [...P.seatsOf(h.revealed), ...P.seatsOf(h.lastResult.revealed)]));
         if (v.shown && v.shown.split(",").some((x) => !open.has(Number(x)))) out.shown_before_reveal++;
         if (v.result && !out.results.some((r) => r.hand === v.hand)) out.results.push({ hand: v.hand, result: v.result, shown: v.shown });
-        // Play the Market A: the "Pot paid on-chain" chip, public data only, linking the Hand account.
+        // The "Pot paid on-chain" chip, public data only, linking the Hand account.
         const chip = await p.evaluate(() => { const c = document.querySelector("[data-testid=settle-chip]"); return c ? { hand: Number(c.getAttribute("data-hand")), href: c.querySelector("[data-testid=settle-link]")?.getAttribute("href") ?? "" } : null; });
         if (chip) {
           chips.hands.add(chip.hand);
@@ -369,7 +369,7 @@ try {
   ev.spectator_open.from_link = (await s2.getByTestId("live-table").getAttribute("data-spectator")) === "1";
   const screen = watchScreen(s1);
 
-  // ----- B: a person in a browser (the saved Phase 8 browser) -----
+  // ----- B: a person in a browser (the saved browser) -----
   const B = await context(`${P.DIR}/web-B.json`);
   browsers.push(B);
   const seenB = capture(B), b = await B.newPage();
@@ -491,5 +491,5 @@ ev.pass = {
 };
 ev.all_pass = !ev.failed && Object.values(ev.pass).every(Boolean);
 console.log(JSON.stringify({ pass: ev.pass, failed: ev.failed ?? null, hands: ev.hands, lamports: ev.lamports }, null, 1));
-appendEvidence("spectator_and_browser_privacy", ev);
+appendResult("spectator_and_browser_privacy", ev);
 process.exit(0);

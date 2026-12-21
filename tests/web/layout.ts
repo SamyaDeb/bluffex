@@ -1,11 +1,11 @@
-// Phase 10, mobile layout on the practice table (no chain, no wallet): at 360×640, 390×844
+// Mobile layout on the practice table (no chain, no wallet): at 360×640, 390×844
 // and 412×915, portrait and landscape, and at desktop size. Checks: no horizontal scroll,
 // every visible tap target at least 48 px on a phone, the table's regions inside the screen
 // and not overlapping, and the stage shown on desktop. Practice tables only, so screenshots
 // (if LAYOUT_SHOTS names a folder outside the repository) can never show a real card.
 // Usage: APP_URL=http://localhost:3000 node --import tsx layout.ts
 import type { Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, launch, sleep, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, launch, sleep, watchConsole } from "./lib.ts";
 
 /** tsx names inner functions with a helper the page does not have; give it one. */
 export const NAME_SHIM = "window.__name = (f) => f;";
@@ -113,7 +113,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         ev.sizes[`${phone.name} ${orient}`] = { at_turn: atTurn, fairness_open: fair, console_errors: errors.length, pass: atTurn.problems.length === 0 && fair.problems.length === 0 };
         await ctx.close();
       }
-    // every hand stage (13 frames, void and split included) and every client state from doc 06
+    // every hand stage (13 frames, void and split included) and every client state
     const BANNERS = ["sending", "reconnecting", "unreachable", "expired", "renewing", "satout", "short", "busy", "error", "join", "joining"];
     ev.frames = {};
     for (const phone of PHONES)
@@ -164,5 +164,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   ev.pass = !ev.failed && Object.values(ev.sizes).every((s: any) => s.pass) && Object.values(ev.frames ?? {}).every((s: any) => s.pass) && Object.values(ev.pages ?? {}).every((s) => s === "no sideways scroll") && ev.desktop?.stage && !ev.desktop?.phone_layout;
   await closeBrowser();
   console.log(JSON.stringify(ev, null, 1));
-  if (process.env.SAVE_EVIDENCE) appendEvidence("phase10_layout", ev);
+  if (process.env.SAVE_EVIDENCE) appendResult("phase10_layout", ev);
 }

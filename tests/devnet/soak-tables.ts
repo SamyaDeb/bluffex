@@ -1,10 +1,10 @@
-// The Phase 11 soak on the final program: bots on several house tables at once, with the
-// relayer's processes around them (doc 08).
+// The soak on the final program: bots on several house tables at once, with the
+// relayer's processes around them.
 //   tsx soak-tables.ts [hands=500] [tables=30,31,32]     two bots a table, seats 2 and 3
-// After every hand on any table the whole book (G18) must balance, and the payout must match
+// After every hand on any table the whole book must balance, and the payout must match
 // payout.ts. Target: that many hands with no failed or stuck one. A failed hand stays in the
-// evidence and fails the run. Bots must never appear in the season.
-// Evidence: evidence/devnet/bot-soak.json. No cards except those shown, no balance of a bot.
+// results and fails the run. Bots must never appear in the season.
+// Results: test-results/bot-soak.json. No cards except those shown, no balance of a bot.
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import {
@@ -76,7 +76,7 @@ class Watched {
 }
 const watched = IDS.map((id) => new Watched(id));
 
-// ---------- the whole book (G18), over every table of the run ----------
+// ---------- the whole book, over every table of the run ----------
 let outside: bigint | null = null, checking: Promise<unknown> = Promise.resolve();
 const checks = { made: 0, balanced: 0, most_reads: 0 };
 /** One moment: the ledgers must be the same before and after the tables are read, because
@@ -164,7 +164,7 @@ try {
   const after = await sol();
   ev.lamports_spent = { deployer: solBefore.deployer - after.deployer, sponsor: solBefore.sponsor - after.sponsor };
   ev.minutes = Math.round((Date.now() - started) / 6_000) / 10;
-  appendRun("bot-soak.json", "Phase 7: bots on devnet and devnet-tee with the relayer around them. Every run is appended, failed ones too.", ev);
+  appendRun("bot-soak.json", "Bots on devnet and devnet-tee with the relayer around them. Every run is appended, failed ones too.", ev);
   log("pass:", ev.pass, ev.failed ?? "", JSON.stringify(ev.summary), JSON.stringify(ev.lamports_spent));
   process.exit(ev.pass ? 0 : 1);
 }

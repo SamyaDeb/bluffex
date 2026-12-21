@@ -1,4 +1,4 @@
-// Play the Market Phase D, carry-over fix 6: the a11y checks of a seated player, on the
+// Carry-over fix 6: the a11y checks of a seated player, on the
 // controls that only show once you sit (a11y.ts covers the pages a visitor sees).
 //   1. Practice table (offline, no wallet): the Cash Out switch on the flop or turn. axe with
 //      the WCAG 2.1 A and AA rules, scoped to the switch; then by keyboard: Tab reaches it,
@@ -9,7 +9,7 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import type { Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, context, launch, sleep, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, context, launch, sleep, watchConsole } from "./lib.ts";
 import { NAME_SHIM } from "./layout.ts";
 
 const require = createRequire(import.meta.url);
@@ -147,5 +147,5 @@ try {
 await closeBrowser();
 ev.pass = !ev.failed && ev.practice?.desktop?.pass && ev.practice?.phone?.pass && (typeof ev.live === "string" || ev.live.pass);
 console.log(JSON.stringify(ev, null, 1));
-if (process.env.SAVE_EVIDENCE) appendEvidence("ptm_d_a11y_seated", ev);
+if (process.env.SAVE_EVIDENCE) appendResult("ptm_d_a11y_seated", ev);
 process.exit(ev.pass ? 0 : 1);

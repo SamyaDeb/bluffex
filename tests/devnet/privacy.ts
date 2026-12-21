@@ -1,9 +1,9 @@
-// Phase 9 privacy suite (doc 08, doc 14). On the house table (PRIVACY_TABLE): players A and B (test wallets)
+// Privacy suite. On the house table (PRIVACY_TABLE): players A and B (test wallets)
 // and two bots run by the real bot processes. Every observer below tries every read path
 // against every private account at each stage of a hand, three hands, plus the
 // scheduled-instruction attack through Hydra and the Magic task scheduler, and the base
-// layer. Usage: tsx privacy.ts [rounds=3]; PRIVACY_TABLE=<id> for a table other than 30 (the house table since PtM D).
-// Cash Out (Play the Market D): in the measured hand A locks (TURN at showdown, FLOP in the
+// layer. Usage: tsx privacy.ts [rounds=3]; PRIVACY_TABLE=<id> for a table other than 30.
+// Cash Out: in the measured hand A locks (TURN at showdown, FLOP in the
 // round A folds on the flop) and B holds; the public Hand is checked for what it shows of it.
 //
 // Rules of this file:
@@ -130,7 +130,7 @@ const ledgerSession = new Map<string, string>();
 const tablePublic = () => [t.table, t.hand];
 
 function expectFor(o: Obs, a: Acct): Expect {
-  if (a.kind === "ticket" || a.kind === "withdrawal") return "public"; // no permission by design (doc 03, custody)
+  if (a.kind === "ticket" || a.kind === "withdrawal") return "public"; // no permission by design
   if (!o.key) return "outsider";
   const me = b58(o.key.publicKey);
   if (a.kind === "entropy") return "outsider"; // the program only
@@ -515,7 +515,7 @@ async function playRound(plan: Plan): Promise<any> {
       if (running && /^(dealing|capture:P0|reveal)/.test(label)) once(`quick ${label}`, () => readsQuick(label).then(() => r.stages_read.push(`${label} (quick)`)));
       else { want = label; runCore(); }
     }
-    // Keyed by the seeding deadline: a failed seeding (G4) starts again and needs new entropy.
+    // Keyed by the seeding deadline: a failed seeding starts again and needs new entropy.
     if (h.state === STATE.SEEDING && humans.every((x) => has(h.eligible, x.seat))) for (const p of humans) if (!has(h.submitted, p.seat)) once(`entropy${p.name}:${h.deadline}`, async () => {
       p.entropy = randomBytes(32);
       p.sigs.entropy = (await p.player.submitEntropy(p.seat, h, p.entropy)).signature;
@@ -1092,7 +1092,7 @@ try {
       return r === "error" ? "refused" : r.value.err ? gameError(r.value.err).name : "success";
     };
     const exact = await g26(have), more = await g26(have + 1n);
-    ev.g26_request_withdrawal_simulation = { exactly_the_balance: exact, one_unit_more: more, answers_a_balance_question: exact !== more, known: "G26" };
+    ev.request_withdrawal_simulation = { exactly_the_balance: exact, one_unit_more: more, answers_a_balance_question: exact !== more };
     A.sigs.withdraw = (await A.W.send([custody.requestWithdrawal(w, n, 5n * USDC)])).signature;
     await waitFor(async () => (await base.owner(withdrawalKey(w, n)))?.equals(PROGRAM_ID), 60_000, 700);
     ev.withdrawal = { amount: "5000000", request: A.sigs.withdraw, pay: await onPay([custody.payWithdrawal(w, mintKey(), n)]) };
@@ -1124,8 +1124,9 @@ try {
   ev.notes = notes;
   ev.sol = { privacy_payer_spent_lamports: sol0 - (await base.balance(payer.publicKey)) };
   ev.pass = !ev.failed && (!HAS_SEASON || ev.season?.pass === true) && totals.leaked === 0 && totals.control_failed === 0 && ev.rounds.length === ROUNDS && ev.base_unchanged === true && ev.attack_clean_up?.hydra_cranks_left === 0 && !ev.attack_clean_up?.counter_moving;
-  const path = `${ROOT}evidence/devnet/privacy.json`;
-  const all = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : { note: "Phase 9 privacy suite (tests/devnet/privacy.ts). Results only: N nothing, R readable, E error (not tested), O oracle, M metadata (a notification, lamports or a signature list without contents). No payloads.", runs: [] };
+  fs.mkdirSync(`${ROOT}test-results`, { recursive: true });
+  const path = `${ROOT}test-results/privacy.json`;
+  const all = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : { note: "Privacy suite (tests/devnet/privacy.ts). Results only: N nothing, R readable, E error (not tested), O oracle, M metadata (a notification, lamports or a signature list without contents). No payloads.", runs: [] };
   all.runs.push(ev);
   fs.writeFileSync(path, JSON.stringify(all, null, 1) + "\n");
   log("pass:", ev.pass, JSON.stringify(totals));

@@ -1,6 +1,6 @@
 //! A small world around the built program: one config, some wallets, any tables.
 //!
-//! After **every** transaction, sent or refused, `conserve` checks the G18 equation, so
+//! After **every** transaction, sent or refused, `conserve` checks the books, so
 //! each test is also a chip conservation test. Keys live in memory only.
 #![allow(dead_code, deprecated)]
 
@@ -142,7 +142,7 @@ pub fn programs() -> accounts::PermissionPrograms {
 pub struct Player {
     pub wallet: Keypair,
     pub session: Keypair,
-    /// Secret scalar of the sealing key (G9). Only the client ever has it.
+    /// Secret scalar of the sealing key. Only the client ever has it.
     pub secret: [u8; 32],
 }
 
@@ -199,7 +199,7 @@ pub fn boot() -> World {
     let mut svm = MagicSVM::new();
     let so = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../target/deploy/market_holdem.so");
     let admin = Keypair::new();
-    svm.add_program_from_file(ad(&market_holdem::ID), so).expect("build the program first (doc 08)");
+    svm.add_program_from_file(ad(&market_holdem::ID), so).expect("build the program first");
     set_upgrade_authority(&mut svm, Some(pk(&admin)));
     svm.add_program_from_file(ad(&SESSION_KEYS_ID), fixture("session_keys.so")).unwrap();
     svm.add_program_from_file(ad(&game::HYDRA), fixture("hydra_ephemeral.so")).unwrap();
@@ -331,7 +331,7 @@ impl World {
         self.time(now + secs);
     }
 
-    // ---------- conservation (G18) ----------
+    // ---------- conservation ----------
 
     pub fn conserve(&self) {
         if !self.ready {
@@ -360,7 +360,7 @@ impl World {
             let s = self.get::<RakeSweep>(k);
             owed += if s.paid { 0 } else { s.amount };
         }
-        assert_eq!(self.balance(&escrow_key()), owed, "G18: escrow differs from what is owed");
+        assert_eq!(self.balance(&escrow_key()), owed, "escrow differs from what is owed");
     }
 
     // ---------- the season ----------

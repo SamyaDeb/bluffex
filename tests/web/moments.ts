@@ -1,11 +1,11 @@
-// Play the Market, Phase C, end to end on devnet: play live hands at the house table as web-A
+// End to end on devnet: play live hands at the house table as web-A
 // until the moments service finds a moment of web-A's, claim it from the table's toast, read
 // the Metaplex Core card back from the chain (owner, update authority, name, attributes), claim
 // again (same card, nothing new minted), see it in the profile's Collection, then earn a
 // practice moment and check that it is labelled and cannot be claimed. Last, checks the
 // service's log and the pages for secrets.
 // Needs the stack (tests/web/stack.ts) with `moments` running and the web built by it.
-// Usage: npx tsx moments.ts    Writes evidence/devnet/moments.json (failed runs are kept).
+// Usage: npx tsx moments.ts    Writes test-results/moments.json (failed runs are kept).
 import fs from "node:fs";
 import { fetchAsset, mplCore } from "@metaplex-foundation/mpl-core";
 import { publicKey } from "@metaplex-foundation/umi";
@@ -15,7 +15,7 @@ import { base58 } from "@metaplex-foundation/umi/serializers";
 import { HOUSE, APP, closeBrowser, launch, ROOT, saveBrowser, scrub, sleep, sol, walletOf, watchConsole } from "./lib.ts";
 
 const MOMENTS = process.env.MOMENTS_URL ?? "http://127.0.0.1:8791";
-const OUT = `${ROOT}evidence/devnet/moments.json`;
+const OUT = `${ROOT}test-results/moments.json`;
 const LOG = `${P.DIR}/relayer-ptm/moments.log`;
 const RPC = "https://api.devnet.solana.com";
 const ev: any = { checks: {} };
@@ -188,7 +188,7 @@ ev.console_errors = errors.length;
 ev.pass = ["chain", "idempotent", "collection", "practice", "no_secrets"].every((k) => ev.checks[k]?.pass) && !ev.checks.live && ev.service.authority_is_operator;
 
 const all = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : {
-  note: "Play the Market, Phase C: moment cards. Cosmetic Metaplex Core assets on base-layer devnet, minted by the moments operator when a player claims a moment found in public settled-hand data. No cards, keys or tokens are recorded. Failed runs are kept.",
+  note: "Moment cards. Cosmetic Metaplex Core assets on base-layer devnet, minted by the moments operator when a player claims a moment found in public settled-hand data. No cards, keys or tokens are recorded. Failed runs are kept.",
   versions: { "@metaplex-foundation/mpl-core": "1.10.0", "@metaplex-foundation/umi": "1.6.0", "@metaplex-foundation/umi-bundle-defaults": "1.6.0" },
   runs: [],
 };

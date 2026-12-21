@@ -2,7 +2,7 @@
   "name": "bluffex-devnet-tests",
   "private": true,
   "type": "module",
-  "description": "Runs on devnet and devnet-tee (doc 14, Phases 6 and 7). Keys stay in ~/.config/solana/market-holdem/game.",
+  "description": "Runs on devnet and devnet-tee. Keys stay in ~/.config/solana/market-holdem/game.",
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test payout.test.ts"

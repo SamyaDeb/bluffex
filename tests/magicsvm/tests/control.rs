@@ -1,4 +1,4 @@
-//! Who controls the crank, and what happens to seats that do not play (G22-G24).
+//! Who controls the crank, and what happens to seats that do not play.
 mod common;
 
 use common::{game::*, *};
@@ -40,7 +40,7 @@ fn locked(g: &mut Game, state: u8) {
     assert!(g.tab().crank == crank && g.hand().state == state);
 }
 
-/// G22. Cancelling in a losing hand used to void it and hand the chips back.
+/// Cancelling in a losing hand used to void it and hand the chips back.
 #[test]
 fn nobody_stops_the_crank_during_a_hand() {
     let mut g = seated(&[0, 1]);
@@ -178,7 +178,7 @@ fn fold_out(g: &mut Game) {
     assert_eq!(g.hand().state, STATE_SETTLED);
 }
 
-/// G23. A seat that never submits used to slow every hand down for ever.
+/// A seat that never submits used to slow every hand down for ever.
 #[test]
 fn an_idle_seat_is_sat_out_after_two_misses_and_then_evicted() {
     let mut g = seated(&[0, 1, 2]);
@@ -283,7 +283,7 @@ fn short_stack() -> (Game, u8) {
     (g, 1)
 }
 
-/// G24. A seat below the minimum used to be stuck: not dealt in, and never evicted.
+/// A seat below the minimum used to be stuck: not dealt in, and never evicted.
 #[test]
 fn a_short_stack_is_sat_out_and_can_top_up_and_sit_in() {
     let (mut g, short) = short_stack();

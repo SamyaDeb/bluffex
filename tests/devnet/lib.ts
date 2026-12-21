@@ -1,5 +1,5 @@
 // What the devnet runs add to the protocol package: key files, the deployer as payer, and
-// the books (G18). Cards, salts, entropy and secrets stay in memory and are never printed
+// the books. Cards, salts, entropy and secrets stay in memory and are never printed
 // or written.
 import { Keypair, PublicKey, type TransactionInstruction } from "@solana/web3.js";
 import fs from "node:fs";
@@ -55,10 +55,10 @@ export interface Books { escrow: string; ledgers: string; stacks: string; pot: s
 /** Test USDC in ledgers whose throw-away keys are gone. Known only because every move of
  *  those wallets was a public deposit or withdrawal (see services.ts). */
 const abandoned = () => BigInt(state.abandoned ?? "0");
-/** G18. `available` reads every ledger with its owner's key. Chips move between a ledger
+/** `available` reads every ledger with its owner's key. Chips move between a ledger
  *  and a seat while we read, so a round counts only if the ledgers were the same before and
  *  after it; a book that really does not balance stays wrong in every round. */
-/** `outside`: escrow held by ledgers this caller cannot read (web burners since PtM A). With
+/** `outside`: escrow held by ledgers this caller cannot read (web wallets). With
  *  it, the books balance when escrow = what is visible + outside; give the amount measured at
  *  the start of a run to check that the run itself moved nothing unaccounted. */
 export async function books(D: P.Per, keys: P.TableKeys, available: () => Promise<bigint[]>, unpaidSweeps = 0n, outside = 0n): Promise<Books> {
@@ -81,7 +81,8 @@ export async function books(D: P.Per, keys: P.TableKeys, available: () => Promis
 export const potOf = (h: P.Hand) => P.sum(h.committedHand);
 
 export function appendRun(file: string, note: string, run: unknown) {
-  const path = `${ROOT}evidence/devnet/${file}`, all = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : { note, runs: [] };
+  fs.mkdirSync(`${ROOT}test-results`, { recursive: true });
+  const path = `${ROOT}test-results/${file}`, all = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : { note, runs: [] };
   all.runs.push(run);
   fs.writeFileSync(path, JSON.stringify(all, null, 2) + "\n");
 }

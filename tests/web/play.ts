@@ -1,9 +1,9 @@
-// C2 two browsers play a hand to showdown and both show the on-chain result; C8 browser B
-// never receives A's cards or ledger; C3 reload mid-hand; C4 PER blocked; and Play now
+// Two browsers play a hand to showdown and both show the on-chain result; browser B
+// never receives A's cards or ledger; reload mid-hand; PER blocked; and Play now
 // says "full" while A, B and the two house bots fill the house table. Needs a build with
 // NEXT_PUBLIC_TEST_HOOKS=1. Private bytes stay in this process's memory and are never printed.
 import type { BrowserContext, Page } from "playwright";
-import { HOUSE, APP, appendEvidence, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 const ev: any = {}, before = await sol(), errors: string[] = [];
@@ -57,7 +57,7 @@ try {
   const hand = Number(await attr(a.page, "hand"));
   ev.hand = hand;
 
-  // C8: A's private bytes, held here only to search B's traffic for them.
+  // A's private bytes, held here only to search B's traffic for them.
   const mine = await hook<{ cards: string | null; ledger: string | null }>(a.page, "privateBytes");
   const where = await hook<{ cards: string; ledger: string }>(a.page, "privateAddresses");
   const bView = await hook<any>(b.page, "view");
@@ -68,7 +68,7 @@ try {
     b_view_shows_a_cards_before_showdown: bView.seats[ev.seats.A]?.revealed !== null,
   };
 
-  // C3: reload A in the middle of the hand.
+  // Reload A in the middle of the hand.
   await a.page.waitForFunction(() => ["betting", "window"].includes(document.querySelector("[data-testid=live-table]")?.getAttribute("data-stage") ?? ""), null, { timeout: 60_000 });
   const stageBefore = await attr(a.page, "stage"), t0 = Date.now();
   stops[0]();
@@ -81,7 +81,7 @@ try {
   };
   stops[0] = autoCall(a.page);
 
-  // C2: both show the on-chain result of this hand.
+  // Both show the on-chain result of this hand.
   const settled = (p: Page) => p.waitForFunction((h) => { const e = document.querySelector("[data-testid=live-table]"); return Number(e?.getAttribute("data-hand")) === h && !!e?.getAttribute("data-result"); }, hand, { timeout: 150_000 });
   await Promise.all([settled(a.page), settled(b.page)]);
   const per = await P.observer(null), chain = (await P.readTable(per, new P.TableKeys(BigInt(HOUSE)))).hand.lastResult;
@@ -93,7 +93,7 @@ try {
   };
   ev.result.both_match_chain = Number(chain.handNumber) === hand && [ev.result.A, ev.result.B].every((x: any) => x.kind === kind && x.winners === ev.result.chain.winners);
   ev.result.showdown = kind === "showdown" || kind === "split";
-  // Play the Market A: "Pot paid on-chain" in both browsers, linking the public Hand account.
+  // "Pot paid on-chain" in both browsers, linking the public Hand account.
   const handAccount = new P.TableKeys(BigInt(HOUSE)).hand.toBase58();
   const chip = async (p: Page) => {
     const c = p.getByTestId("settle-chip");
@@ -104,16 +104,16 @@ try {
   ev.settle_chip = { A: await chip(a.page).catch((e) => String(e).slice(0, 120)), B: await chip(b.page).catch((e) => String(e).slice(0, 120)) };
   ev.settle_chip.pass = [ev.settle_chip.A, ev.settle_chip.B].every((x: any) => x?.hand === hand && x.says_paid && x.links_hand_account);
 
-  // C8 again, over everything B received during the hand.
+  // The same search, over everything B received during the hand.
   const all = seenByB.join("\n");
   ev.privacy.b_traffic_messages = seenByB.length;
   ev.privacy.b_traffic_holds_a_cards_account = !!mine?.cards && all.includes(mine.cards);
   ev.privacy.b_traffic_holds_a_ledger_account = !!mine?.ledger && all.includes(mine.ledger);
   ev.privacy.pass = ev.privacy.a_private_bytes_read_by_a && ev.privacy.b_reads_a_cards === "nothing" && ev.privacy.b_reads_a_ledger === "nothing" && !ev.privacy.b_view_shows_a_cards_before_showdown && !ev.privacy.b_traffic_holds_a_cards_account && !ev.privacy.b_traffic_holds_a_ledger_account;
 
-  // C4: A's browser loses the PER, then gets it back. As in blocked.ts the whole browser goes
+  // A's browser loses the PER, then gets it back. As in blocked.ts the whole browser goes
   // offline: blocking routes alone leaves sockets that are already open running, so the table
-  // kept updating and this check could never pass (Phase 8 and 9).
+  // kept updating and this check could never pass.
   await A.setOffline(true);
   await A.route(/magicblock\.app/, (r) => r.abort());
   const blockedAt = Date.now();
@@ -152,6 +152,6 @@ const end = await sol();
 ev.lamports = { sponsor: before.sponsor - end.sponsor, faucet: before.faucet - end.faucet };
 ev.pass = !ev.failed && ev.house_full === "shown, nothing spent" && ev.settle_chip?.pass && ev.result?.both_match_chain && ev.result?.showdown && ev.privacy?.pass && ev.reload?.same_hand && ev.reload?.cards_back && ev.per_blocked?.pass;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("two_browsers", ev);
+appendResult("two_browsers", ev);
 await A.close(); await B.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

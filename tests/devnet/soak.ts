@@ -1,9 +1,9 @@
-// Bots play on devnet-tee with the relayer's processes around them (doc 14, Phase 7).
+// Bots play on devnet-tee with the relayer's processes around them.
 //   tsx soak.ts drills        kill tests, a cancelled crank, two crank backups, privacy
 //   tsx soak.ts run [hands=50] [bots=4] [backups=1]   that many hands in a row, unattended
 // Every hand is checked from public state, and its payouts against payout.ts. Any hand that
-// fails, or is given up, sets the count back to zero and stays in the evidence.
-// Evidence: evidence/devnet/bot-soak.json. No cards except those shown, no balance of a bot.
+// fails, or is given up, sets the count back to zero and stays in the results.
+// Results: test-results/bot-soak.json. No cards except those shown, no balance of a bot.
 import { Keypair } from "@solana/web3.js";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -102,7 +102,7 @@ async function follow(n: bigint) {
 let outside: bigint | null = null;
 async function conservation(when: string): Promise<Books> {
   const all = async () => [...(await Promise.all(people.map(async (p) => (await p.per.read("PlayerLedger", p.key))!.available))), ...(await Promise.all(names.map((n) => stack.audit(n))))];
-  // Escrow also backs ledgers this run cannot read (the web burners since PtM A). The first
+  // Escrow also backs ledgers this run cannot read (the web wallets). The first
   // check measures that amount, once the readable ledgers hold still; every later check needs
   // escrow = visible + that same amount, so the run moves nothing unaccounted.
   if (outside === null) {
@@ -309,7 +309,7 @@ try {
   const after = await sol();
   ev.lamports_spent = { deployer: solBefore.deployer - after.deployer, sponsor: solBefore.sponsor - after.sponsor };
   ev.minutes = Math.round((Date.now() - started) / 6_000) / 10;
-  appendRun("bot-soak.json", "Phase 7: bots on devnet and devnet-tee with the relayer around them. Every run is appended, failed ones too.", ev);
+  appendRun("bot-soak.json", "Bots on devnet and devnet-tee with the relayer around them. Every run is appended, failed ones too.", ev);
   log("pass:", ev.pass, JSON.stringify(ev.shut_down), JSON.stringify(ev.lamports_spent));
   process.exit(ev.pass ? 0 : 1);
 }

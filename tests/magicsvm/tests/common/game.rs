@@ -388,7 +388,7 @@ impl Game {
     pub fn act(&mut self, seat: u8, action: PlayerAction) -> Result<u64, String> {
         self.act_choice(seat, action, CHOICE_HOLD)
     }
-    /// An action with a Cash Out choice (doc 02): 0 hold, 1 lock.
+    /// An action with a Cash Out choice: 0 hold, 1 lock.
     pub fn act_choice(&mut self, seat: u8, action: PlayerAction, choice: u8) -> Result<u64, String> {
         let h = self.hand();
         if self.sent_hand != h.hand_number {

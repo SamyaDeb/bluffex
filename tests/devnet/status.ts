@@ -1,4 +1,4 @@
-// Read-only: what is live right now, and whether every chip is accounted for (G18).
+// Read-only: what is live right now, and whether every chip is accounted for.
 // Each player reads their own ledger. Usage: tsx status.ts
 import { base, books, configKey, decode, deployer, gameTable, houseKey, houseVaultKey, isNobody, ledgerKey, load, log, loadFile, DIR, observer, readTable, sleep, sum } from "./lib.ts";
 import fs from "node:fs";
@@ -16,6 +16,6 @@ log("table", {
   id: keys.id.toString(), crank: a.table.crank.toBase58(), closed: a.table.closed, bots: a.table.botsAllowed, seated: a.table.seats.filter((s) => !isNobody(s.wallet)).length,
   hand: a.hand.handNumber.toString(), state: a.hand.state, moving: a.hand.handNumber !== b.hand.handNumber || a.hand.state !== b.hand.state,
 });
-log("G18 over", views.length, "ledgers", await books(D, keys, ledgers), { swept: house.swept.toString(), vault: (await base.tokens(houseVaultKey)).toString(), ledgers: sum(await ledgers()).toString() });
+log("books over", views.length, "ledgers", await books(D, keys, ledgers), { swept: house.swept.toString(), vault: (await base.tokens(houseVaultKey)).toString(), ledgers: sum(await ledgers()).toString() });
 log("deployer lamports", await base.balance(deployer.publicKey));
 process.exit(0);

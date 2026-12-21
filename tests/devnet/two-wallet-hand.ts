@@ -99,7 +99,7 @@ async function play(plan: (typeof PLANS)[number], n: bigint) {
   log(JSON.stringify(r, null, 1));
 }
 
-/** The host is also the admin. In a hand, neither may touch the crank (G22). */
+/** The host is also the admin. In a hand, neither may touch the crank. */
 async function hostTries() {
   const live = (await tableNow()).crank, out: any = {};
   for (const [name, i] of [["cancel_crank", ix.cancelCrank(payer, live)], ["schedule", ix.schedule(payer, randomBytes(32), live)]] as const) out[name] = await D.send([i]).then(() => "ACCEPTED", (e) => e.name);
@@ -221,7 +221,7 @@ try {
   console.error("FAILED", ev.failed);
 } finally {
   if (crank) await cancelBetweenHands(crank).then((x) => (ev.crank_cancelled = x), (e) => log("cancel failed", errMsg(e)));
-  appendRun("first-hand.json", "Phase 6, game program on devnet and devnet-tee. Every run is appended.", ev);
+  appendRun("first-hand.json", "Game program on devnet and devnet-tee. Every run is appended.", ev);
   log("pass:", ev.pass ?? false);
   process.exit(0);
 }

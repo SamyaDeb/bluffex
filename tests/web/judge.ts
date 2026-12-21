@@ -1,7 +1,7 @@
-// C1, the judge flow: a clean browser, Play now on the hub, to the first deal of the
+// The new-player flow: a clean browser, Play now on the hub, to the first deal of the
 // player's own cards, timed. Each run is a new burner and costs the sponsor SOL.
 // Usage: tsx judge.ts [runs]
-import { APP, appendEvidence, closeBrowser, context, dealt, sol, steps, watchConsole } from "./lib.ts";
+import { APP, appendResult, closeBrowser, context, dealt, sol, steps, watchConsole } from "./lib.ts";
 
 const RUNS = Number(process.argv[2] ?? 1), results: any[] = [];
 for (let i = 0; i < RUNS; i++) {
@@ -47,7 +47,7 @@ for (let i = 0; i < RUNS; i++) {
   console.log(JSON.stringify(run));
   if (run.failed) console.log(errors.join("\n"));
   results.push(run);
-  appendEvidence("judge_flow", run);
+  appendResult("judge_flow", run);
   await ctx.close();
 }
 await closeBrowser();

@@ -1,4 +1,4 @@
-// Play the Market, Phase B, on the practice table (local, no chain, no wallet, no private data):
+// On the practice table (local, no chain, no wallet, no private data):
 //   1. the points meter shows "pts" for your own hand only (no opponent seat carries one);
 //   2. the chart glows when the live price crosses OPEN (normal motion);
 //   3. under reduced motion it never glows, while the price still crosses OPEN;
@@ -6,7 +6,7 @@
 // Crossings are counted independently from the practice page's own price tape (test hook).
 // Usage: APP_URL=http://localhost:3000 npx tsx chart.ts   (build with NEXT_PUBLIC_TEST_HOOKS=1)
 import type { Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, launch } from "./lib.ts";
+import { APP, appendResult, closeBrowser, launch } from "./lib.ts";
 
 const ev: any = {};
 const b = await launch();
@@ -71,5 +71,5 @@ try {
 await closeBrowser();
 ev.pass = !ev.failed && ev.normal_motion?.pass && ev.reduced_motion?.pass && ev.tick?.pass;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("ptm_chart", ev);
+appendResult("ptm_chart", ev);
 process.exit(ev.pass ? 0 : 1);

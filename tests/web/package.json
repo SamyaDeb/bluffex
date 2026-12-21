@@ -2,7 +2,7 @@
   "name": "bluffex-web-tests",
   "private": true,
   "type": "module",
-  "description": "Playwright runs of the web app on devnet with the local relayer (doc 14, Phase 8). Never records traces, screenshots or videos: hole cards may be on screen.",
+  "description": "Playwright runs of the web app on devnet with the local relayer. Never records traces, screenshots or videos: hole cards may be on screen.",
   "scripts": {
     "typecheck": "tsc --noEmit"
   },

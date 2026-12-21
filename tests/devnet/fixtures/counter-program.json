@@ -1,0 +1,4915 @@
+{
+  "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6",
+  "metadata": {
+    "name": "per_spike",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "advance",
+      "docs": [
+        "PER, permissionless and time-gated: steps once the deadline has passed; otherwise a no-op.",
+        "Counts steps driven by this ticker's own crank separately."
+      ],
+      "discriminator": [
+        7,
+        56,
+        108,
+        201,
+        36,
+        20,
+        57,
+        89
+      ],
+      "accounts": [
+        {
+          "name": "ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  105,
+                  99,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticker.authority",
+                "account": "Ticker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "instructions_sysvar",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "arm_capture",
+      "docs": [
+        "PER, permissionless: arm the next capture target (unix seconds)."
+      ],
+      "discriminator": [
+        180,
+        73,
+        17,
+        213,
+        115,
+        26,
+        142,
+        7
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  112,
+                  116,
+                  117,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture.authority",
+                "account": "Capture"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "street",
+          "type": "u8"
+        },
+        {
+          "name": "target",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "capture_price",
+      "docs": [
+        "PER, permissionless: write-once capture while publish_time ∈ [target, target + 1] (S2)."
+      ],
+      "discriminator": [
+        151,
+        185,
+        32,
+        21,
+        120,
+        211,
+        104,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  112,
+                  116,
+                  117,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture.authority",
+                "account": "Capture"
+              }
+            ]
+          }
+        },
+        {
+          "name": "feed"
+        }
+      ],
+      "args": [
+        {
+          "name": "street",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "credit_deposit",
+      "docs": [
+        "PER, anyone: credit a ticket to its wallet's ledger once."
+      ],
+      "discriminator": [
+        4,
+        82,
+        10,
+        16,
+        162,
+        151,
+        85,
+        226
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticket.wallet",
+                "account": "DepositTicket"
+              },
+              {
+                "kind": "account",
+                "path": "ticket.nonce",
+                "account": "DepositTicket"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ledger.wallet",
+                "account": "Ledger"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deal_callback",
+      "docs": [
+        "VRF callback: derive two cards (1..=20 deck slots) and write them into the private seat."
+      ],
+      "discriminator": [
+        146,
+        208,
+        252,
+        193,
+        2,
+        69,
+        129,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true,
+          "address": "41hX4ZqN3C7QAcX5owSzGdrDAfizviHErToWmx4VCY6m"
+        },
+        {
+          "name": "seat",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "delegate_capture",
+      "discriminator": [
+        59,
+        106,
+        111,
+        134,
+        59,
+        18,
+        88,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  112,
+                  116,
+                  117,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_ledger",
+      "discriminator": [
+        159,
+        3,
+        197,
+        64,
+        7,
+        12,
+        101,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ledger"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ledger"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ledger"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_seat",
+      "docs": [
+        "Base: delegate the seat to the PER validator passed as the first remaining account."
+      ],
+      "discriminator": [
+        53,
+        85,
+        50,
+        81,
+        161,
+        68,
+        71,
+        212
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_ticker",
+      "discriminator": [
+        210,
+        153,
+        28,
+        149,
+        45,
+        187,
+        102,
+        126
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticker"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticker"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticker"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  105,
+                  99,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "delegate_ticket",
+      "discriminator": [
+        195,
+        3,
+        78,
+        64,
+        128,
+        235,
+        209,
+        171
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticket"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticket"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticket"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "delegate_withdrawal",
+      "discriminator": [
+        37,
+        224,
+        4,
+        209,
+        97,
+        158,
+        97,
+        148
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "request"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "request"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "request"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Base: move tokens into escrow and create the deposit ticket."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "wallet_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ticket",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  112,
+                  111,
+                  115,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_capture",
+      "docs": [
+        "Base: create the public capture record (PDA of the creator)."
+      ],
+      "discriminator": [
+        2,
+        137,
+        170,
+        173,
+        128,
+        194,
+        254,
+        148
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  112,
+                  116,
+                  117,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_escrow",
+      "docs": [
+        "Base: create the program-owned escrow token account (never delegated)."
+      ],
+      "discriminator": [
+        70,
+        46,
+        40,
+        23,
+        6,
+        11,
+        81,
+        139
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "escrow_auth",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "escrow",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_ledger",
+      "docs": [
+        "Base: create and delegate-ready ledger for a wallet."
+      ],
+      "discriminator": [
+        91,
+        194,
+        32,
+        83,
+        92,
+        206,
+        54,
+        67
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_seat",
+      "docs": [
+        "Base: create the seat and pre-fund rent for its 2-member ephemeral permission."
+      ],
+      "discriminator": [
+        239,
+        28,
+        83,
+        94,
+        20,
+        162,
+        99,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "session_signer",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "init_seat_permission",
+      "docs": [
+        "PER: create the permission (owner + session key, private). Idempotent."
+      ],
+      "discriminator": [
+        7,
+        181,
+        166,
+        201,
+        32,
+        242,
+        90,
+        14
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat.owner",
+                "account": "Seat"
+              }
+            ]
+          }
+        },
+        {
+          "name": "permission",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  109,
+                  105,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  58
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                136,
+                161,
+                10,
+                196,
+                33,
+                152,
+                1,
+                214,
+                246,
+                106,
+                29,
+                60,
+                6,
+                152,
+                192,
+                102,
+                169,
+                175,
+                212,
+                217,
+                180,
+                252,
+                231,
+                71,
+                151,
+                141,
+                209,
+                5,
+                168,
+                212,
+                103,
+                82
+              ]
+            }
+          }
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_ticker",
+      "docs": [
+        "Base: create the ticker and fund it to sponsor its crank's ephemeral rent."
+      ],
+      "discriminator": [
+        247,
+        211,
+        41,
+        27,
+        135,
+        143,
+        5,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  105,
+                  99,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_withdrawal",
+      "docs": [
+        "Base: create an empty withdrawal request; delegated before use."
+      ],
+      "discriminator": [
+        42,
+        23,
+        148,
+        88,
+        85,
+        182,
+        218,
+        222
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "pay_withdrawal",
+      "docs": [
+        "Base, anyone: pay a committed request exactly once."
+      ],
+      "discriminator": [
+        170,
+        92,
+        44,
+        156,
+        67,
+        44,
+        231,
+        216
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "request.wallet",
+                "account": "WithdrawalRequest"
+              },
+              {
+                "kind": "account",
+                "path": "request.nonce",
+                "account": "WithdrawalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "escrow_auth",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "escrow",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  115,
+                  99,
+                  114,
+                  111,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "process_undelegation",
+      "discriminator": [
+        196,
+        28,
+        41,
+        206,
+        48,
+        37,
+        51,
+        167
+      ],
+      "accounts": [
+        {
+          "name": "base_account",
+          "writable": true
+        },
+        {
+          "name": "buffer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  110,
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  101,
+                  45,
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_account"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                181,
+                183,
+                0,
+                225,
+                242,
+                87,
+                58,
+                192,
+                204,
+                6,
+                34,
+                1,
+                52,
+                74,
+                207,
+                151,
+                184,
+                53,
+                6,
+                235,
+                140,
+                229,
+                25,
+                152,
+                204,
+                98,
+                126,
+                24,
+                147,
+                128,
+                167,
+                62
+              ]
+            }
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "account_seeds",
+          "type": {
+            "vec": "bytes"
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_deal",
+      "docs": [
+        "PER: request randomness; the callback writes the private seat (S1)."
+      ],
+      "discriminator": [
+        33,
+        8,
+        55,
+        83,
+        144,
+        145,
+        124,
+        236
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "seat",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat.owner",
+                "account": "Seat"
+              }
+            ]
+          }
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true
+        },
+        {
+          "name": "program_identity",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  100,
+                  101,
+                  110,
+                  116,
+                  105,
+                  116,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "caller_seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_withdrawal",
+      "docs": [
+        "PER, wallet only (never a session key): debit the ledger, fill the request,",
+        "then commit and undelegate the request (only the request reaches base)."
+      ],
+      "discriminator": [
+        251,
+        85,
+        121,
+        205,
+        56,
+        201,
+        12,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "wallet",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "ledger",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  100,
+                  103,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "request",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  105,
+                  116,
+                  104,
+                  100,
+                  114,
+                  97,
+                  119
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              },
+              {
+                "kind": "account",
+                "path": "request.nonce",
+                "account": "WithdrawalRequest"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "s6_advance",
+      "discriminator": [
+        137,
+        134,
+        111,
+        94,
+        203,
+        31,
+        220,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "table",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  116,
+                  97,
+                  98,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table.authority",
+                "account": "S6Table"
+              },
+              {
+                "kind": "account",
+                "path": "table.id",
+                "account": "S6Table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "writable": true
+        },
+        {
+          "name": "house",
+          "writable": true
+        },
+        {
+          "name": "deck",
+          "writable": true
+        },
+        {
+          "name": "cards0",
+          "writable": true
+        },
+        {
+          "name": "cards1",
+          "writable": true
+        },
+        {
+          "name": "cards2",
+          "writable": true
+        },
+        {
+          "name": "cards3",
+          "writable": true
+        },
+        {
+          "name": "entropy0",
+          "writable": true
+        },
+        {
+          "name": "entropy1",
+          "writable": true
+        },
+        {
+          "name": "entropy2",
+          "writable": true
+        },
+        {
+          "name": "entropy3",
+          "writable": true
+        },
+        {
+          "name": "feed",
+          "address": "ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu"
+        },
+        {
+          "name": "instructions_sysvar",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "program_identity",
+          "address": "5wirZSN9UBsoZKspyYPnzdpbwjaiB4CNjjQjtanE5afv"
+        },
+        {
+          "name": "oracle_queue",
+          "writable": true
+        },
+        {
+          "name": "vrf_program",
+          "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "s6_deal_callback",
+      "discriminator": [
+        6,
+        97,
+        90,
+        177,
+        205,
+        108,
+        93,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "vrf_program_identity",
+          "docs": [
+            "Scoped VRF identity PDA, bound to this program. Its presence as a signer proves",
+            "the callback was issued by the VRF program for this program."
+          ],
+          "signer": true,
+          "address": "41hX4ZqN3C7QAcX5owSzGdrDAfizviHErToWmx4VCY6m"
+        },
+        {
+          "name": "table",
+          "writable": true
+        },
+        {
+          "name": "hand",
+          "writable": true
+        },
+        {
+          "name": "deck",
+          "writable": true
+        },
+        {
+          "name": "cards0",
+          "writable": true
+        },
+        {
+          "name": "cards1",
+          "writable": true
+        },
+        {
+          "name": "cards2",
+          "writable": true
+        },
+        {
+          "name": "cards3",
+          "writable": true
+        },
+        {
+          "name": "entropy0"
+        },
+        {
+          "name": "entropy1"
+        },
+        {
+          "name": "entropy2"
+        },
+        {
+          "name": "entropy3"
+        }
+      ],
+      "args": [
+        {
+          "name": "randomness",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "request_no",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "s6_delegate",
+      "discriminator": [
+        179,
+        45,
+        67,
+        224,
+        204,
+        82,
+        160,
+        131
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "buffer_target",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  117,
+                  102,
+                  102,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                148,
+                71,
+                218,
+                163,
+                223,
+                206,
+                77,
+                214,
+                142,
+                196,
+                140,
+                133,
+                85,
+                133,
+                30,
+                80,
+                121,
+                27,
+                234,
+                83,
+                114,
+                70,
+                106,
+                194,
+                235,
+                25,
+                102,
+                69,
+                171,
+                54,
+                246,
+                7
+              ]
+            }
+          }
+        },
+        {
+          "name": "delegation_record_target",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "delegation_metadata_target",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  108,
+                  101,
+                  103,
+                  97,
+                  116,
+                  105,
+                  111,
+                  110,
+                  45,
+                  109,
+                  101,
+                  116,
+                  97,
+                  100,
+                  97,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              }
+            ],
+            "program": {
+              "kind": "account",
+              "path": "delegation_program"
+            }
+          }
+        },
+        {
+          "name": "target",
+          "writable": true
+        },
+        {
+          "name": "owner_program",
+          "address": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+        },
+        {
+          "name": "delegation_program",
+          "address": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "name": "kind",
+          "type": {
+            "defined": {
+              "name": "S6Kind"
+            }
+          }
+        },
+        {
+          "name": "seat",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "s6_init_permission",
+      "discriminator": [
+        86,
+        241,
+        22,
+        240,
+        159,
+        171,
+        71,
+        31
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "table",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  116,
+                  97,
+                  98,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table.authority",
+                "account": "S6Table"
+              },
+              {
+                "kind": "account",
+                "path": "table.id",
+                "account": "S6Table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "target",
+          "writable": true
+        },
+        {
+          "name": "permission",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  109,
+                  105,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  58
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "target"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                136,
+                161,
+                10,
+                196,
+                33,
+                152,
+                1,
+                214,
+                246,
+                106,
+                29,
+                60,
+                6,
+                152,
+                192,
+                102,
+                169,
+                175,
+                212,
+                217,
+                180,
+                252,
+                231,
+                71,
+                151,
+                141,
+                209,
+                5,
+                168,
+                212,
+                103,
+                82
+              ]
+            }
+          }
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "kind",
+          "type": {
+            "defined": {
+              "name": "S6Kind"
+            }
+          }
+        },
+        {
+          "name": "seat",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "s6_init_seat",
+      "discriminator": [
+        208,
+        247,
+        170,
+        225,
+        83,
+        239,
+        164,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "table"
+          ]
+        },
+        {
+          "name": "table"
+        },
+        {
+          "name": "cards",
+          "writable": true
+        },
+        {
+          "name": "entropy",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "seat",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "s6_init_table",
+      "discriminator": [
+        130,
+        124,
+        94,
+        81,
+        245,
+        185,
+        252,
+        126
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "table",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  116,
+                  97,
+                  98,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  104,
+                  97,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "deck",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  100,
+                  101,
+                  99,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "s6_public_note",
+      "discriminator": [
+        209,
+        158,
+        39,
+        247,
+        72,
+        39,
+        151,
+        253
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true
+        },
+        {
+          "name": "table",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  116,
+                  97,
+                  98,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table.authority",
+                "account": "S6Table"
+              },
+              {
+                "kind": "account",
+                "path": "table.id",
+                "account": "S6Table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "house",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "bytes",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s6_read_probe",
+      "discriminator": [
+        106,
+        45,
+        177,
+        162,
+        211,
+        225,
+        198,
+        74
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "target"
+        },
+        {
+          "name": "house",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "offset",
+          "type": "u16"
+        },
+        {
+          "name": "len",
+          "type": "u16"
+        },
+        {
+          "name": "expected",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s6_set_run",
+      "discriminator": [
+        24,
+        87,
+        88,
+        26,
+        80,
+        220,
+        146,
+        1
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "table"
+          ]
+        },
+        {
+          "name": "table",
+          "writable": true
+        },
+        {
+          "name": "house",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "deals",
+          "type": "u16"
+        },
+        {
+          "name": "captures",
+          "type": "u16"
+        },
+        {
+          "name": "hold_secs",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "s6_set_seat",
+      "discriminator": [
+        124,
+        167,
+        209,
+        224,
+        255,
+        10,
+        150,
+        3
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "table"
+          ]
+        },
+        {
+          "name": "table",
+          "writable": true
+        },
+        {
+          "name": "hand"
+        },
+        {
+          "name": "cards",
+          "writable": true
+        },
+        {
+          "name": "permission",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  109,
+                  105,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  58
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "cards"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                136,
+                161,
+                10,
+                196,
+                33,
+                152,
+                1,
+                214,
+                246,
+                106,
+                29,
+                60,
+                6,
+                152,
+                192,
+                102,
+                169,
+                175,
+                212,
+                217,
+                180,
+                252,
+                231,
+                71,
+                151,
+                141,
+                209,
+                5,
+                168,
+                212,
+                103,
+                82
+              ]
+            }
+          }
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "player",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "flags",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "s6_submit_entropy",
+      "discriminator": [
+        232,
+        254,
+        200,
+        191,
+        49,
+        229,
+        228,
+        187
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true
+        },
+        {
+          "name": "table",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  54,
+                  95,
+                  116,
+                  97,
+                  98,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "table.authority",
+                "account": "S6Table"
+              },
+              {
+                "kind": "account",
+                "path": "table.id",
+                "account": "S6Table"
+              }
+            ]
+          }
+        },
+        {
+          "name": "hand",
+          "writable": true
+        },
+        {
+          "name": "entropy",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "bytes",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "s7_cancel",
+      "discriminator": [
+        27,
+        181,
+        47,
+        86,
+        55,
+        147,
+        63,
+        204
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "table"
+          ]
+        },
+        {
+          "name": "table",
+          "writable": true
+        },
+        {
+          "name": "crank",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "hydra_program",
+          "address": "eHyd5BU8QffvHi4GnXwxrK4WpS7pM2x9UGKHBWii7mf"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "s7_schedule",
+      "discriminator": [
+        113,
+        51,
+        56,
+        7,
+        181,
+        53,
+        83,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true
+        },
+        {
+          "name": "advance",
+          "accounts": [
+            {
+              "name": "table",
+              "writable": true,
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      115,
+                      54,
+                      95,
+                      116,
+                      97,
+                      98,
+                      108,
+                      101
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "table.authority",
+                    "account": "S6Table"
+                  },
+                  {
+                    "kind": "account",
+                    "path": "table.id",
+                    "account": "S6Table"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "hand",
+              "writable": true
+            },
+            {
+              "name": "house",
+              "writable": true
+            },
+            {
+              "name": "deck",
+              "writable": true
+            },
+            {
+              "name": "cards0",
+              "writable": true
+            },
+            {
+              "name": "cards1",
+              "writable": true
+            },
+            {
+              "name": "cards2",
+              "writable": true
+            },
+            {
+              "name": "cards3",
+              "writable": true
+            },
+            {
+              "name": "entropy0",
+              "writable": true
+            },
+            {
+              "name": "entropy1",
+              "writable": true
+            },
+            {
+              "name": "entropy2",
+              "writable": true
+            },
+            {
+              "name": "entropy3",
+              "writable": true
+            },
+            {
+              "name": "feed",
+              "address": "ENYwebBThHzmzwPLAQvCucUTsjyfBSZdD9ViXksS4jPu"
+            },
+            {
+              "name": "instructions_sysvar",
+              "address": "Sysvar1nstructions1111111111111111111111111"
+            },
+            {
+              "name": "program_identity",
+              "address": "5wirZSN9UBsoZKspyYPnzdpbwjaiB4CNjjQjtanE5afv"
+            },
+            {
+              "name": "oracle_queue",
+              "writable": true
+            },
+            {
+              "name": "vrf_program",
+              "address": "Vrf1RNUjXmQGjmQrQLvJHs9SNkvDJEsRVFPkfSQUwGz"
+            },
+            {
+              "name": "slot_hashes",
+              "address": "SysvarS1otHashes111111111111111111111111111"
+            },
+            {
+              "name": "system_program",
+              "address": "11111111111111111111111111111111"
+            }
+          ]
+        },
+        {
+          "name": "crank",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "hydra_program",
+          "address": "eHyd5BU8QffvHi4GnXwxrK4WpS7pM2x9UGKHBWii7mf"
+        }
+      ],
+      "args": [
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "interval_slots",
+          "type": "u64"
+        },
+        {
+          "name": "remaining",
+          "type": "u64"
+        },
+        {
+          "name": "cu_limit",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "name": "schedule_ticker",
+      "docs": [
+        "PER: create a Hydra crank that calls `advance` every `interval_slots`, `iterations` times."
+      ],
+      "discriminator": [
+        200,
+        35,
+        227,
+        26,
+        152,
+        144,
+        103,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "signer": true
+        },
+        {
+          "name": "ticker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  105,
+                  99,
+                  107,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "ticker.authority",
+                "account": "Ticker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "crank",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "hydra_program",
+          "address": "eHyd5BU8QffvHi4GnXwxrK4WpS7pM2x9UGKHBWii7mf"
+        }
+      ],
+      "args": [
+        {
+          "name": "seed",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "interval_slots",
+          "type": "u64"
+        },
+        {
+          "name": "iterations",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_seat_members",
+      "docs": [
+        "PER: replace the member list; `keep_session = false` revokes the session key (S3).",
+        "Owner only (never the session key)."
+      ],
+      "discriminator": [
+        170,
+        134,
+        124,
+        158,
+        83,
+        160,
+        230,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "signer": true
+        },
+        {
+          "name": "seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat.owner",
+                "account": "Seat"
+              }
+            ]
+          }
+        },
+        {
+          "name": "permission",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  109,
+                  105,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  58
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                136,
+                161,
+                10,
+                196,
+                33,
+                152,
+                1,
+                214,
+                246,
+                106,
+                29,
+                60,
+                6,
+                152,
+                192,
+                102,
+                169,
+                175,
+                212,
+                217,
+                180,
+                252,
+                231,
+                71,
+                151,
+                141,
+                209,
+                5,
+                168,
+                212,
+                103,
+                82
+              ]
+            }
+          }
+        },
+        {
+          "name": "permission_program",
+          "address": "ACLseoPoyC3cBqoUtkbjZ4aDrkurZW86v19pXz2XQnp1"
+        },
+        {
+          "name": "ephemeral_vault",
+          "writable": true,
+          "address": "MagicVau1t999999999999999999999999999999999"
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "keep_session",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "touch",
+      "docs": [
+        "PER: an action signed by the owner or a valid V2 session key (S0 fee payer test)."
+      ],
+      "discriminator": [
+        80,
+        157,
+        106,
+        220,
+        181,
+        72,
+        101,
+        81
+      ],
+      "accounts": [
+        {
+          "name": "signer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "seat",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  97,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "seat.owner",
+                "account": "Seat"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_token",
+          "optional": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "undelegate_capture",
+      "docs": [
+        "PER: commit and undelegate the public capture record (never the seat)."
+      ],
+      "discriminator": [
+        27,
+        239,
+        103,
+        209,
+        198,
+        5,
+        176,
+        191
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "capture",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  97,
+                  112,
+                  116,
+                  117,
+                  114,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "capture.authority",
+                "account": "Capture"
+              }
+            ]
+          }
+        },
+        {
+          "name": "magic_program",
+          "address": "Magic11111111111111111111111111111111111111"
+        },
+        {
+          "name": "magic_context",
+          "writable": true,
+          "address": "MagicContext1111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Capture",
+      "discriminator": [
+        123,
+        235,
+        54,
+        53,
+        102,
+        80,
+        211,
+        54
+      ]
+    },
+    {
+      "name": "DepositTicket",
+      "discriminator": [
+        147,
+        140,
+        28,
+        139,
+        216,
+        92,
+        230,
+        198
+      ]
+    },
+    {
+      "name": "Ledger",
+      "discriminator": [
+        43,
+        41,
+        21,
+        213,
+        180,
+        176,
+        95,
+        32
+      ]
+    },
+    {
+      "name": "S6Cards",
+      "discriminator": [
+        36,
+        252,
+        130,
+        93,
+        204,
+        7,
+        90,
+        26
+      ]
+    },
+    {
+      "name": "S6Deck",
+      "discriminator": [
+        96,
+        231,
+        219,
+        75,
+        197,
+        40,
+        9,
+        94
+      ]
+    },
+    {
+      "name": "S6Entropy",
+      "discriminator": [
+        27,
+        107,
+        119,
+        97,
+        192,
+        131,
+        50,
+        239
+      ]
+    },
+    {
+      "name": "S6Hand",
+      "discriminator": [
+        176,
+        238,
+        169,
+        200,
+        230,
+        194,
+        118,
+        105
+      ]
+    },
+    {
+      "name": "S6House",
+      "discriminator": [
+        155,
+        90,
+        36,
+        192,
+        196,
+        156,
+        156,
+        214
+      ]
+    },
+    {
+      "name": "S6Table",
+      "discriminator": [
+        218,
+        252,
+        202,
+        54,
+        4,
+        137,
+        234,
+        24
+      ]
+    },
+    {
+      "name": "Seat",
+      "discriminator": [
+        90,
+        228,
+        22,
+        90,
+        162,
+        86,
+        173,
+        26
+      ]
+    },
+    {
+      "name": "Ticker",
+      "discriminator": [
+        214,
+        74,
+        184,
+        188,
+        214,
+        64,
+        251,
+        53
+      ]
+    },
+    {
+      "name": "WithdrawalRequest",
+      "discriminator": [
+        242,
+        88,
+        147,
+        173,
+        182,
+        62,
+        229,
+        193
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Unauthorized",
+      "msg": "unauthorized"
+    },
+    {
+      "code": 6001,
+      "name": "WrongQueue",
+      "msg": "wrong VRF queue"
+    },
+    {
+      "code": 6002,
+      "name": "WrongFeed",
+      "msg": "wrong feed"
+    },
+    {
+      "code": 6003,
+      "name": "BadFeed",
+      "msg": "bad feed data"
+    },
+    {
+      "code": 6004,
+      "name": "TooEarly",
+      "msg": "publish_time before target"
+    },
+    {
+      "code": 6005,
+      "name": "Stale",
+      "msg": "publish_time after target + 1"
+    },
+    {
+      "code": 6006,
+      "name": "BadStreet",
+      "msg": "bad street"
+    },
+    {
+      "code": 6007,
+      "name": "BadAmount",
+      "msg": "bad amount"
+    },
+    {
+      "code": 6008,
+      "name": "AlreadyPaid",
+      "msg": "already paid"
+    },
+    {
+      "code": 6009,
+      "name": "WrongAccount",
+      "msg": "wrong account"
+    },
+    {
+      "code": 6010,
+      "name": "NotPlayer",
+      "msg": "not this seat's player"
+    },
+    {
+      "code": 6011,
+      "name": "WrongState",
+      "msg": "not allowed in this state"
+    },
+    {
+      "code": 6012,
+      "name": "NoPermissions",
+      "msg": "permissions missing"
+    },
+    {
+      "code": 6013,
+      "name": "BadArgument",
+      "msg": "bad argument"
+    },
+    {
+      "code": 6014,
+      "name": "Rules",
+      "msg": "rules error"
+    }
+  ],
+  "types": [
+    {
+      "name": "Capture",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "target",
+            "type": "i64"
+          },
+          {
+            "name": "prices",
+            "type": {
+              "array": [
+                "i64",
+                4
+              ]
+            }
+          },
+          {
+            "name": "publish_times",
+            "type": {
+              "array": [
+                "i64",
+                4
+              ]
+            }
+          },
+          {
+            "name": "posted_slots",
+            "type": {
+              "array": [
+                "u64",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CaptureRec",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "seq",
+            "type": "u32"
+          },
+          {
+            "name": "target",
+            "type": "i64"
+          },
+          {
+            "name": "publish_time",
+            "type": "i64"
+          },
+          {
+            "name": "clock",
+            "docs": [
+              "Program clock and slot when the window was resolved."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          },
+          {
+            "name": "calls",
+            "docs": [
+              "`s6_advance` calls in the whole window, and from the target second on."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "calls_due",
+            "type": "u16"
+          },
+          {
+            "name": "max_lag",
+            "docs": [
+              "Largest program clock minus feed publish_time seen in the window."
+            ],
+            "type": "i16"
+          },
+          {
+            "name": "outcome",
+            "type": "u8"
+          },
+          {
+            "name": "by_crank",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DepositTicket",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "consumed",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ledger",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Cards",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "table",
+            "type": "pubkey"
+          },
+          {
+            "name": "seat",
+            "type": "u8"
+          },
+          {
+            "name": "cards",
+            "type": {
+              "array": [
+                "i8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "tag",
+            "docs": [
+              "Unique bytes per deal. Two card bytes turn up in any response by chance; these",
+              "16 cannot, so finding them proves the account's contents leaked."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          },
+          {
+            "name": "hand_number",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Deck",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "table",
+            "type": "pubkey"
+          },
+          {
+            "name": "hand_number",
+            "type": "u64"
+          },
+          {
+            "name": "cards",
+            "type": {
+              "array": [
+                "i8",
+                20
+              ]
+            }
+          },
+          {
+            "name": "next",
+            "type": "u8"
+          },
+          {
+            "name": "seed",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Entropy",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "table",
+            "type": "pubkey"
+          },
+          {
+            "name": "seat",
+            "type": "u8"
+          },
+          {
+            "name": "bytes",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "hand_number",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Hand",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "table",
+            "type": "pubkey"
+          },
+          {
+            "name": "hand_number",
+            "type": "u64"
+          },
+          {
+            "name": "state",
+            "type": "u8"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          },
+          {
+            "name": "request_no",
+            "docs": [
+              "Never reused, across retries and hands."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "failed_deals",
+            "type": "u8"
+          },
+          {
+            "name": "submitted",
+            "type": "u8"
+          },
+          {
+            "name": "dealt_in",
+            "type": "u8"
+          },
+          {
+            "name": "button",
+            "type": "u8"
+          },
+          {
+            "name": "actor",
+            "type": "u8"
+          },
+          {
+            "name": "committed",
+            "type": {
+              "array": [
+                "u64",
+                4
+              ]
+            }
+          },
+          {
+            "name": "commitment",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "request_slot",
+            "type": "u64"
+          },
+          {
+            "name": "request_unix",
+            "type": "i64"
+          },
+          {
+            "name": "request_by_crank",
+            "type": "bool"
+          },
+          {
+            "name": "deal_slot",
+            "type": "u64"
+          },
+          {
+            "name": "deal_unix",
+            "type": "i64"
+          },
+          {
+            "name": "street",
+            "type": "u8"
+          },
+          {
+            "name": "target",
+            "type": "i64"
+          },
+          {
+            "name": "prices",
+            "type": {
+              "array": [
+                "i64",
+                4
+              ]
+            }
+          },
+          {
+            "name": "publish_times",
+            "type": {
+              "array": [
+                "i64",
+                4
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6House",
+      "docs": [
+        "Public stand-in for `HouseLedger`; also holds the measurements."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "table",
+            "type": "pubkey"
+          },
+          {
+            "name": "hands",
+            "type": "u32"
+          },
+          {
+            "name": "deals",
+            "type": "u32"
+          },
+          {
+            "name": "stuck",
+            "type": "u32"
+          },
+          {
+            "name": "abandoned",
+            "type": "u32"
+          },
+          {
+            "name": "too_few",
+            "type": "u32"
+          },
+          {
+            "name": "calls",
+            "type": "u64"
+          },
+          {
+            "name": "crank_calls",
+            "type": "u64"
+          },
+          {
+            "name": "captured",
+            "type": "u32"
+          },
+          {
+            "name": "missed",
+            "type": "u32"
+          },
+          {
+            "name": "window_calls",
+            "type": "u16"
+          },
+          {
+            "name": "window_calls_due",
+            "type": "u16"
+          },
+          {
+            "name": "window_max_lag",
+            "type": "i16"
+          },
+          {
+            "name": "lag_counts",
+            "docs": [
+              "Program clock minus publish_time, in seconds, over every call in a window:",
+              "below 0, 0, 1, 2, 3 or more, unreadable."
+            ],
+            "type": {
+              "array": [
+                "u32",
+                6
+              ]
+            }
+          },
+          {
+            "name": "ring",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "CaptureRec"
+                  }
+                },
+                8
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "probe",
+            "docs": [
+              "Result of the last `s6_read_probe`: 1 no match, 2 match."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Kind",
+      "docs": [
+        "Which account `s6_delegate` or `s6_init_permission` works on."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Table"
+          },
+          {
+            "name": "Hand"
+          },
+          {
+            "name": "House"
+          },
+          {
+            "name": "Deck"
+          },
+          {
+            "name": "Cards"
+          },
+          {
+            "name": "Entropy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S6Table",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "players",
+            "type": {
+              "array": [
+                "pubkey",
+                4
+              ]
+            }
+          },
+          {
+            "name": "occupied",
+            "type": "u8"
+          },
+          {
+            "name": "button",
+            "type": "u8"
+          },
+          {
+            "name": "stacks",
+            "type": {
+              "array": [
+                "u64",
+                4
+              ]
+            }
+          },
+          {
+            "name": "permissions",
+            "type": "u16"
+          },
+          {
+            "name": "crank",
+            "type": "pubkey"
+          },
+          {
+            "name": "deals_left",
+            "docs": [
+              "Work left for the crank. The client sets it; `s6_advance` counts it down."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "captures_left",
+            "type": "u16"
+          },
+          {
+            "name": "hold_secs",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Seat",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "cards",
+            "type": {
+              "array": [
+                "u8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "deals",
+            "type": "u32"
+          },
+          {
+            "name": "touches",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SessionTokenV2",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "target_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "session_signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_payer",
+            "type": "pubkey"
+          },
+          {
+            "name": "valid_until",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ticker",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "crank",
+            "type": "pubkey"
+          },
+          {
+            "name": "steps",
+            "type": "u32"
+          },
+          {
+            "name": "crank_steps",
+            "type": "u32"
+          },
+          {
+            "name": "calls",
+            "type": "u32"
+          },
+          {
+            "name": "deadline",
+            "type": "i64"
+          },
+          {
+            "name": "last_step_unix",
+            "type": "i64"
+          },
+          {
+            "name": "max_late_secs",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WithdrawalRequest",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "nonce",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "paid",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -26,5 +26,5 @@ const authority = async () => unpackMint(mint, await base.connection.getAccountI
 if ((await authority()).equals(payer)) signatures.mint_authority = await onBase([createSetAuthorityInstruction(mint, payer, AuthorityType.MintTokens, faucet.publicKey)]);
 const now = await authority(), spent = before - (await base.balance(payer));
 log("mint authority", now.toBase58(), "is the faucet key:", now.equals(faucet.publicKey), "spent", spent / 1e9, "SOL");
-if (Object.keys(signatures).length) appendRun("phase7-setup.json", "Phase 7: keys' public addresses, bankroll, payers and the mint authority.", { mint: mint.toBase58(), mint_authority: now.toBase58(), signatures, lamports_spent_by_deployer: spent });
+if (Object.keys(signatures).length) appendRun("relayer-setup.json", "Keys' public addresses, bankroll, payers and the mint authority.", { mint: mint.toBase58(), mint_authority: now.toBase58(), signatures, lamports_spent_by_deployer: spent });
 process.exit(0);

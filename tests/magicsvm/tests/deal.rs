@@ -1,4 +1,4 @@
-//! Phase 4: tables, seats and the sealed deal.
+//! Tables, seats and the sealed deal.
 mod common;
 
 use common::{game::*, *};
@@ -19,7 +19,7 @@ fn mask(seats: &[u8]) -> SeatMask {
     seats.iter().fold(SeatMask::EMPTY, |m, &s| m.with(s))
 }
 
-/// Recomputes a deal from doc 03 and the rules, and compares everything on chain.
+/// Recomputes a deal from the rules, and compares everything on chain.
 fn check_deal(g: &Game, vrf: &[u8; 32], entropy: &[[u8; 32]; 4], seats: &[u8], previous_button: u8) {
     let sha = |p: &[&[u8]]| hashv(p).to_bytes();
     let (h, t) = (g.hand(), g.tab());
@@ -104,7 +104,7 @@ fn deals_match_the_rules_and_only_the_owner_opens_them() {
     assert!(worst <= 200_000, "the callback uses {worst} CU");
 }
 
-/// Ends the hand by hand, as a void would: contributions back, then Waiting. Phase 5
+/// Ends the hand by hand, as a void would: contributions back, then Waiting.
 /// tests play hands out properly.
 fn abandon(g: &mut Game) {
     let (mut t, mut h) = (g.tab(), g.hand());
@@ -272,7 +272,7 @@ fn missed_entropy_sits_out_that_hand_only() {
     assert_eq!(g.hand().state, STATE_WAITING);
     g.time(closed + 3);
     g.advance();
-    assert_eq!((g.hand().state, g.hand().eligible), (STATE_SEEDING, 0b1011), "seat 2 missed two in a row (G23)");
+    assert_eq!((g.hand().state, g.hand().eligible), (STATE_SEEDING, 0b1011), "seat 2 missed two in a row");
 }
 
 #[test]
@@ -615,7 +615,7 @@ fn the_hand_account_holds_the_cash_out_commitments() {
     let mut g = seated(&[0, 1]);
     let raw = g.raw(&hand_key(&g.table)).unwrap();
     assert_eq!(raw.len(), 8 + <Hand as anchor_lang::Space>::INIT_SPACE);
-    assert_eq!(raw.len(), 1032, "doc 07 records this size");
+    assert_eq!(raw.len(), 1032, "the size clients expect");
     println!("Hand account: {} bytes", raw.len());
     g.deal(&[0, 1], 40);
     let h = g.hand();

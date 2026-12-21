@@ -1,4 +1,4 @@
-//! Phase 5: whole hands through real instructions.
+//! Whole hands through real instructions.
 mod common;
 
 use common::{game::*, *};
@@ -45,7 +45,7 @@ fn settled(g: &Game, end: u8) -> LastResult {
     h.last_result
 }
 
-// ---------- Doc 08, integration 1-4 and 7 ----------
+// ---------- Whole hands ----------
 
 #[test]
 fn a_full_hand_from_deposit_to_withdrawal() {
@@ -707,7 +707,7 @@ fn wrappers_run_only_their_own_step() {
 
 // ---------- Random play ----------
 
-/// Players, clock, feed, VRF and cranks in any order. `advance` never errors, the G18
+/// Players, clock, feed, VRF and cranks in any order. `advance` never errors, the books
 /// equation holds after every transaction, and the table always gets out again.
 #[test]
 fn random_play_never_jams_the_table() {
@@ -984,7 +984,7 @@ fn every_step_fits_the_crank_limit() {
     }
 }
 
-// ---------- Cash Out (doc 02, doc 03) ----------
+// ---------- Cash Out ----------
 
 /// Heads-up to the turn with seat `locker` locking there; everybody else holds.
 fn lock_on_turn(seed: u8) -> (Game, u8, u8) {

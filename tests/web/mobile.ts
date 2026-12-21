@@ -1,4 +1,4 @@
-// Phase 10 on devnet, the house table, with the local relayer and its two labelled bots:
+// The phone layout on devnet, the house table, with the local relayer and its two labelled bots:
 //   1. phone: a full live hand at 360×640 by touch (saved browser web-A); at each of the
 //      player's turns every tap target is checked to be at least 48 px and nothing overlaps.
 //   2. desktop: a full live hand at 1440×900 by mouse (saved browser web-B).
@@ -8,7 +8,7 @@
 // Needs a build with NEXT_PUBLIC_TEST_HOOKS=1. No screenshots, no traces; the saved browsers
 // are read, never written back. Nothing private is printed.
 import type { BrowserContext, Page } from "playwright";
-import { HOUSE, APP, appendEvidence, closeBrowser, launch, sleep, sol, watchConsole } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, launch, sleep, sol, watchConsole } from "./lib.ts";
 import { checkPhoneLayout, NAME_SHIM } from "./layout.ts";
 import * as P from "../devnet/lib.ts";
 
@@ -121,7 +121,7 @@ try {
       },
     );
     const pods = await page.locator(".mpod .pod-bot").count();
-    // Play the Market A: between hands the dock offers "Withdraw to my wallet", 48 px, nothing overlapping.
+    // Between hands the dock offers "Withdraw to my wallet", 48 px, nothing overlapping.
     const dw = page.getByTestId("dock-withdraw");
     const dockWithdraw: any = { shown: await dw.isVisible().catch(() => false) };
     if (dockWithdraw.shown) {
@@ -232,5 +232,5 @@ ev.lamports = { sponsor: before.sponsor - after.sponsor, faucet: before.faucet -
 ev.parts = PARTS;
 ev.pass = !ev.failed && PARTS.every((k) => ev[k]?.pass);
 console.log(JSON.stringify(ev, null, 1));
-if (process.env.SAVE_EVIDENCE) appendEvidence("phase10_live", ev);
+if (process.env.SAVE_EVIDENCE) appendResult("phase10_live", ev);
 process.exit(ev.pass ? 0 : 1);

@@ -1,13 +1,13 @@
-// G28: a host with no SOL creates a table through the sponsor, then makes it private on the
+// A host with no SOL creates a table through the sponsor, then makes it private on the
 // PER, and closes it again. Measures what it costs the sponsor. Uses the relayer already
 // running on this machine (FAUCET_URL / SPONSOR_URL, default the README's ports).
-// Evidence: evidence/devnet/relayer-services.json
+// Results: test-results/relayer-services.json
 import { Keypair } from "@solana/web3.js";
 import { appendRun, base, errMsg, keypairSigner, load, loadOrCreate, log, mintKey, observer, randomBytes, readU64, RelayerClient, TableInstructions, TableKeys, WalletFlows, QUEUE, isNobody } from "./lib.ts";
 
 const client = new RelayerClient(process.env.FAUCET_URL ?? "http://127.0.0.1:8787", process.env.SPONSOR_URL ?? "http://127.0.0.1:8788");
 const sponsor = load("sponsor").publicKey, host = loadOrCreate("table-host"); // holds no SOL and no tokens
-const ev: any = { kind: "table (G28)", host: host.publicKey.toBase58() };
+const ev: any = { kind: "table", host: host.publicKey.toBase58() };
 try {
   const per = await observer(host), flows = new WalletFlows(per, base, client, mintKey());
   const before = await base.balance(sponsor), started = Date.now(), steps: Record<string, number> = {};

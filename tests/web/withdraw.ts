@@ -1,9 +1,9 @@
-// C7 and Play the Market Phase A. Browser A withdraws 5 test USDC on the wallet page, then 1
+// Browser A withdraws 5 test USDC on the wallet page, then 1
 // more from the table's top bar ("Withdraw to my wallet"). Each time the page must show the
 // receipt ("You walked away with X USDC") only after the payment is confirmed, with the
 // payment's signature, an explorer link to it, and the wallet's token balance as the chain
 // reads it. This script checks every one of those against the chain itself.
-import { HOUSE, APP, appendEvidence, closeBrowser, context, sol, watchConsole } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, sol, watchConsole } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 import { PublicKey } from "@solana/web3.js";
 import type { Page } from "playwright";
@@ -80,6 +80,6 @@ const end = await sol();
 ev.lamports = { sponsor: before.sponsor - end.sponsor, faucet: before.faucet - end.faucet };
 ev.pass = !ev.failed && ev.message_ok && ev.arrived && ev.receipt_wallet_page?.pass && ev.receipt_table_top_bar?.pass;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("withdraw", ev);
+appendResult("withdraw", ev);
 await A.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);

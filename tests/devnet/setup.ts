@@ -1,5 +1,5 @@
 // Creates the test USDC mint, the config, two private ledgers with deposits, and one
-// table that allows bots. Every step is skipped if it is already done. Players hold no SOL (G16).
+// table that allows bots. Every step is skipped if it is already done. Players hold no SOL.
 import { createAssociatedTokenAccountIdempotentInstruction, createInitializeMint2Instruction, createMintToInstruction, MINT_SIZE } from "@solana/spl-token";
 import { Keypair, PublicKey, SystemProgram } from "@solana/web3.js";
 import {

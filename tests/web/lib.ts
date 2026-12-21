@@ -1,13 +1,14 @@
 // Shared by the web runs: a browser with no traces, screenshots or videos (hole cards may be
-// on screen), console lines scrubbed of login tokens, and evidence appended to
-// evidence/devnet/web-play.json. Each run's browser context starts clean unless reused.
+// on screen), console lines scrubbed of login tokens, and results appended to
+// test-results/web-play.json. Each run's browser context starts clean unless reused.
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
 import fs from "node:fs";
 
 export const APP = process.env.APP_URL ?? "http://localhost:3000";
 export const HEALTH = process.env.HEALTH_URL ?? "http://127.0.0.1:8789/health";
 export const ROOT = new URL("../../", import.meta.url).pathname;
-export const EVIDENCE = `${ROOT}evidence/devnet/web-play.json`;
+export const RESULTS = `${ROOT}test-results/web-play.json`;
+fs.mkdirSync(`${ROOT}test-results`, { recursive: true });
 /** The house table these runs play at. */
 export const HOUSE = process.env.HOUSE_TABLE ?? "30";
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -49,13 +50,13 @@ export async function sol(): Promise<{ sponsor: number; faucet: number }> {
   const P = await import("../devnet/lib.ts");
   return { sponsor: await P.base.balance(P.load("sponsor").publicKey), faucet: await P.base.balance(P.load("faucet-payer").publicKey) };
 }
-export function appendEvidence(key: string, run: unknown) {
-  const all = fs.existsSync(EVIDENCE) ? JSON.parse(fs.readFileSync(EVIDENCE, "utf8")) : {
-    note: "Phase 8: the web app on devnet and devnet-tee, run with Playwright on one development machine against the local relayer. No private values: no cards, keys, tokens or balances of other players. Failed runs are kept.",
+export function appendResult(key: string, run: unknown) {
+  const all = fs.existsSync(RESULTS) ? JSON.parse(fs.readFileSync(RESULTS, "utf8")) : {
+    note: "The web app on devnet and devnet-tee, run with Playwright on one development machine against the local relayer. No private values: no cards, keys, tokens or balances of other players. Failed runs are kept.",
     runs: {},
   };
   (all.runs[key] ??= []).push(run);
-  fs.writeFileSync(EVIDENCE, JSON.stringify(all, null, 2) + "\n");
+  fs.writeFileSync(RESULTS, JSON.stringify(all, null, 2) + "\n");
 }
 /** Waits until the page's wallet address is shown on /wallet, and returns it. */
 export async function walletOf(page: Page): Promise<string> {

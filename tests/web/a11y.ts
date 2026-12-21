@@ -1,4 +1,4 @@
-// Phase 10, Part D (accessibility), on local pages and the practice table only (no wallet, no
+// Part D (accessibility), on local pages and the practice table only (no wallet, no
 // live seat, so no private data on screen):
 //   1. WCAG AA contrast (axe-core, rule color-contrast) on the table, hub, wallet and others,
 //      at desktop and phone size.
@@ -10,7 +10,7 @@
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import type { Page } from "playwright";
-import { APP, appendEvidence, closeBrowser, launch, sleep } from "./lib.ts";
+import { APP, appendResult, closeBrowser, launch, sleep } from "./lib.ts";
 import { NAME_SHIM } from "./layout.ts";
 
 const require = createRequire(import.meta.url);
@@ -201,4 +201,4 @@ ev.axe_undecided = Object.values(ev.contrast ?? {}).reduce((n: number, v: any) =
 ev.pixel_checked = Object.values(ev.contrast ?? {}).reduce((n: number, v: any) => n + v.pixel_checked, 0);
 if (process.env.A11Y_VERBOSE) console.log("PIX" + JSON.stringify(pix));
 console.log(JSON.stringify({ ...ev, contrast: Object.fromEntries(Object.entries(ev.contrast ?? {}).map(([k, v]: any) => [k, [v.violations.length, v.incomplete, v.pixel_checked, v.pixel_fail.length]])) }, null, 1));
-if (process.env.SAVE_EVIDENCE) appendEvidence("phase10_a11y", { ...ev, contrast_list: fails, pixel_contrast_list: pix, contrast: undefined, focus: undefined });
+if (process.env.SAVE_EVIDENCE) appendResult("phase10_a11y", { ...ev, contrast_list: fails, pixel_contrast_list: pix, contrast: undefined, focus: undefined });

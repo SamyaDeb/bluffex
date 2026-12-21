@@ -1,8 +1,8 @@
-// C6: browser A leaves the house table and creates a table; browser B opens its link, both sit and
+// Browser A leaves the house table and creates a table; browser B opens its link, both sit and
 // play one hand; both leave and A closes the table (its crank stops with it).
-// C7: A withdraws from the wallet page and the tokens arrive in its wallet.
+// A withdraws from the wallet page and the tokens arrive in its wallet.
 import type { Page } from "playwright";
-import { HOUSE, APP, appendEvidence, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
+import { HOUSE, APP, appendResult, closeBrowser, context, dealt, sleep, sol, watchConsole, saveBrowser } from "./lib.ts";
 import * as P from "../devnet/lib.ts";
 
 const ev: any = { create: {}, withdraw: {} }, before = await sol();
@@ -32,7 +32,7 @@ try {
   await Promise.all([waitAttr(a, "connection", 'v==="ok"', 30_000), waitAttr(b, "connection", 'v==="ok"', 30_000)]);
   await Promise.all([leave(a), leave(b)]);
 
-  // C6: create.
+  // Create.
   await a.goto(`${APP}/create`);
   const t0 = Date.now();
   await a.getByTestId("create-table").click();
@@ -72,7 +72,7 @@ try {
   ev.create.crank_left = !P.isNobody(after.crank);
   ev.create.pass = ev.create.link_holds_only_id && ev.create.permissions === 255 && ev.create.hand.match && ev.create.closed && !ev.create.crank_left;
 
-  // C7: withdraw 5 test USDC.
+  // Withdraw 5 test USDC.
   await a.goto(`${APP}/wallet`);
   await a.waitForFunction(() => /\d/.test(document.querySelector("[data-testid=wallet-tokens]")?.textContent ?? ""), null, { timeout: 30_000 });
   await a.waitForFunction(() => /\d/.test(document.querySelector("[data-testid=private-balance]")?.textContent ?? ""), null, { timeout: 30_000 });
@@ -104,6 +104,6 @@ const end = await sol();
 ev.lamports = { sponsor: before.sponsor - end.sponsor, faucet: before.faucet - end.faucet };
 ev.pass = !ev.failed && ev.create.pass && ev.withdraw.pass;
 console.log(JSON.stringify(ev, null, 1));
-appendEvidence("create_join_withdraw", ev);
+appendResult("create_join_withdraw", ev);
 await A.close(); await B.close(); await closeBrowser();
 process.exit(ev.pass ? 0 : 1);
