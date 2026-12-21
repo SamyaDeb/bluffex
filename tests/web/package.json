@@ -1,0 +1,21 @@
+{
+  "name": "bluffex-web-tests",
+  "private": true,
+  "type": "module",
+  "description": "Playwright runs of the web app on devnet with the local relayer (doc 14, Phase 8). Never records traces, screenshots or videos: hole cards may be on screen.",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@metaplex-foundation/mpl-core": "1.10.0",
+    "@metaplex-foundation/umi": "1.6.0",
+    "@metaplex-foundation/umi-bundle-defaults": "1.6.0",
+    "@noble/hashes": "^1.8.2",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "playwright": "1.66.0-alpha-2026-12-10",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
