@@ -1,0 +1,23 @@
+cargo test --release --offline -- --nocapture   (spikes/per-spike/tests-magicsvm)
+Local only: no Hydra cranker, no VRF proof check, no TEE filtering. The tests play the cranker against the real ephemeral Hydra program.
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test a_missed_entropy_window_sits_that_seat_out ... ok
+test a_new_player_never_reads_the_last_players_cards ... ok
+test a_stuck_deal_retries_then_gives_up_then_recovers ... ok
+test advance_at_random_never_errors ... ok
+test captures_early_in_window_and_missed ... ok
+test deals_match_the_rules_crate ... 2 seats: request advance 38549 CU, callback 22175 CU
+2 seats: request advance 38571 CU, callback 22186 CU
+3 seats: request advance 38549 CU, callback 22450 CU
+4 seats: request advance 38549 CU, callback 22644 CU
+test entropy_is_accepted_only_from_the_seats_player ... ok
+test hydra_schedules_triggers_and_cancels ... hydra: schedule 68838 CU, rent 27232 lamports, trigger 33113 CU, 915 bytes
+test permissions_come_before_any_private_write ... ok
+test stale_repeated_and_forged_callbacks_change_nothing ... ok
+test the_probe_stores_only_a_yes_or_no ... ok
+test wrong_accounts_are_errors ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test s0_s1_s3_private_seat_flow ... S0/S1/S3 local: dealt slots ok, ER fee payer = zero-balance session key, read filtering ok
+test s2_capture_window ... S2 local: window [target, target+1] enforced, write-once, wrong feed rejected
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out

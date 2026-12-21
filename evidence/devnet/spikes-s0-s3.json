@@ -1,0 +1,129 @@
+{
+  "program_id": "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6",
+  "cluster": "devnet",
+  "per": "https://devnet-tee.magicblock.app",
+  "results": {
+    "tee_attestation": "verified",
+    "session_key_base_lamports": 0,
+    "seat_visible_on_per": true,
+    "init_seat_permission": {
+      "sig": "67Zc1XXeK3sa4u2ZkncXatoyNyedrJ7hBXDeZZ58KzSENxPSpkER7sBwnWM1PnNZaWy8mi6TFKN4Zc5qeS2BxQKU",
+      "ms": 1244
+    },
+    "restore_session_member": {
+      "sig": "4hktizhWpVAmCVzdL2cABhuikrSLTffzAaxAMtu7M3ZCrpzYwVc4PjJ8VyuUGmT58MnToHRGRJmykXK3FaYJ7m6U",
+      "ms": 219
+    },
+    "s0_touch_by_zero_sol_session_key": {
+      "ok": true,
+      "sig": "4tBSMC51hdtpA36FdJTx9g7gRWFWUdqPPbSdBqKB5E3VV8VgJiBbPFQLB1mbk5ZBB36CURqCQrqbKNDAFvqBRYcX",
+      "ms": 932
+    },
+    "s0_touch_by_stranger": "rejected (good)",
+    "s1_vrf": {
+      "request_sig": "5787iFagRTkcNadbKnYssUVRQBjQATCXT5jwzxUYGY41M3VAtYAGij8La7KJzvdVYPtgHRZywY6TgamK5uJkbVVa",
+      "request_confirm_ms": 536,
+      "callback_landed": true,
+      "callback_after_confirm_ms": 104,
+      "cards_valid": true
+    },
+    "s3_reads": {
+      "owner": {
+        "returned": true,
+        "len": 82
+      },
+      "session_key": {
+        "returned": true,
+        "len": 82
+      },
+      "second_wallet": {
+        "returned": false
+      },
+      "unauthenticated": {
+        "returned": false
+      }
+    },
+    "s3_gpa_second_wallet": {
+      "includes_seat": false,
+      "count": 1
+    },
+    "s3_gpa_unauthenticated": {
+      "includes_seat": false,
+      "count": 1
+    },
+    "s3_tx_owner": {
+      "returned": true,
+      "log_lines": 8,
+      "account_keys": 8
+    },
+    "s3_tx_second_wallet": {
+      "returned": true,
+      "log_lines": 0,
+      "account_keys": 0
+    },
+    "s3_tx_unauthenticated": {
+      "returned": true,
+      "log_lines": 0,
+      "account_keys": 0
+    },
+    "s3_simulate_second_wallet": {
+      "err": true,
+      "returned_seat_data": false
+    },
+    "s3_subscription_second_wallet": {
+      "received_update": false
+    },
+    "s3_session_key_edits_members": "rejected (good)",
+    "s3_revoke": {
+      "sig": "5gjKAybnurvxX83Y8c8zchAnePHsxauMmrDKVAsp4qNH9YBG4xYHRx1s6AmVF5t5WqBk9NtPYMEf46nNmwi9Ev9P",
+      "ms": 505
+    },
+    "s3_reads_after_revoke": {
+      "session_key_existing_token": {
+        "returned": false
+      },
+      "session_key_new_token": {
+        "returned": false
+      },
+      "owner": {
+        "returned": true,
+        "len": 82
+      }
+    },
+    "s3_base_seat_cards_zero": true,
+    "s2_capture_burst": {
+      "mode": "up to 8 distinct txs 150 ms apart from feed >= target; ms = first send to observed write",
+      "runs": 100,
+      "landed_in_window": 100,
+      "missed": 0,
+      "errors": {},
+      "publish_minus_target_counts": {
+        "0": 77,
+        "1": 23
+      },
+      "capture_confirm_ms_p50": 627,
+      "capture_confirm_ms_p95": 1034
+    },
+    "s2_capture_single": {
+      "mode": "one tx, confirmed; ms = send to confirm",
+      "runs": 100,
+      "landed_in_window": 98,
+      "missed": 2,
+      "errors": {
+        "custom program error: 0x1775": 2
+      },
+      "publish_minus_target_counts": {
+        "0": 88,
+        "1": 10
+      },
+      "capture_confirm_ms_p50": 673,
+      "capture_confirm_ms_p95": 1473
+    }
+  },
+  "per_version": {
+    "core": "2.1.2",
+    "solana-core": "4.2.2",
+    "feature-set": 565236538,
+    "git-commit": "a568b50"
+  }
+}

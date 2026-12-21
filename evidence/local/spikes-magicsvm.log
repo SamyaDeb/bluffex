@@ -1,0 +1,20 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+S2 local: window [target, target+1] enforced, write-once, wrong feed rejected
+test s2_capture_window ... ok
+S0/S1/S3 local: dealt slots ok, ER fee payer = zero-balance session key, read filtering ok
+test s0_s1_s3_private_seat_flow ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests per_spike_magicsvm_tests
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
