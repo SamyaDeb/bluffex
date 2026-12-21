@@ -1,6 +1,12 @@
 <div align="center">
 
-# Bluffex
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-light.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-dark.png" />
+    <img src="assets/logo-dark.png" alt="Bluffex" width="340" />
+  </picture>
+</h1>
 
 **Poker where the board is the live SOL chart.**
 
@@ -11,7 +17,7 @@ Cash out in secret, keep betting, and bluff about whether you already banked.
 
 Built for **MagicBlock Solana Blitz v11, "Play the Market"**
 
-<img src="assets/table.jpg" alt="The Bluffex table: the SOL chart above a poker table, with a Long 4x and a Short 5x card and the Cash out switch" width="860" />
+<img src="assets/table.jpg" alt="The Bluffex table: the SOL chart above a poker table, holding Short 5x and Short 4x at the turn, with the Cash out switch" width="860" />
 
 <sub>The practice table, on the turn. It uses a simulated price; the real tables use the live SOL/USD feed.</sub>
 
@@ -40,7 +46,7 @@ You are dealt two secret cards, such as `Long 3×` and `Short 1×`. Together the
 
 Tables seat 2 to 4. House tables have two bots, always labelled **BOT**, so there is someone to play against.
 
-<div align="center"><img src="assets/phone.jpg" alt="Bluffex on a phone, holding Short 6x while SOL falls" width="280" /></div>
+<div align="center"><img src="assets/phone.jpg" alt="Bluffex on a phone, holding Long 8x while SOL falls on the flop" width="280" /></div>
 
 ### Scoring
 
