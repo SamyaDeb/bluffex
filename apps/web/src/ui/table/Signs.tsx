@@ -18,6 +18,7 @@ export function Signs({ signs, view }: { signs: Sign[]; view: TableView }) {
         <motion.div
           key={s.id}
           className={`sign sign-${s.kind}`}
+          style={{ ["--sd" as string]: `${s.delay ?? 0}s` }}
           initial={{ opacity: 0, scale: 0.85, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0, rotate: s.kind === "bluff" ? -6 : 0 }}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
