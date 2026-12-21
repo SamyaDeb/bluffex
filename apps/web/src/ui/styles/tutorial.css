@@ -1,0 +1,138 @@
+/* The tutorial bubble and its pointer (TutorialTable.tsx). On a phone the bubble sits in the
+   table's flow above your dock (MobileTable's overlay slot); on desktop it is a card at the
+   top left, beside the chart. The thing it points at gets a gold ring that does not move. */
+.tut-bubble {
+  position: fixed;
+  left: 16px;
+  top: 76px;
+  z-index: 45;
+  display: grid;
+  gap: 8px;
+  width: min(320px, 24vw);
+  min-width: 260px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: var(--c-text, #f5eed7);
+  background: linear-gradient(180deg, rgba(18, 26, 21, 0.97), rgba(8, 12, 10, 0.97));
+  border: 2px solid var(--c-gold-hi, #f6d58b);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  font: 500 15px/1.45 var(--font-ui);
+}
+.tut-bubble:focus {
+  outline: none;
+}
+.tut-bubble:focus-visible {
+  outline: 3px solid #fff3c9;
+  outline-offset: 3px;
+}
+.tut-step {
+  margin-right: 4px;
+  font: 800 11px var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gold-hi, #f6d58b);
+}
+.tut-skip {
+  margin-left: auto;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(245, 238, 215, 0.85);
+  font: 600 13px var(--font-ui);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tut-text {
+  margin: 0;
+}
+.tut-hint {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(227, 181, 90, 0.14);
+  color: #fff3c9;
+  font-weight: 700;
+}
+.tut-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tut-actions .nbtn,
+.tut-actions .pill {
+  min-height: 48px;
+  height: auto;
+}
+.tut-bubble.is-final .tut-text {
+  font: 800 20px var(--font-ui);
+}
+
+/* on a phone: in the flow, full width, never over the table. The chart gives up height to
+   the bubble, and one opponent's pod lies flat. */
+.mt .tut-bubble {
+  position: static;
+  width: auto;
+  min-width: 0;
+  gap: 6px;
+  padding: 8px 10px;
+  border-width: 1.5px;
+  font-size: 14px;
+  line-height: 1.35;
+  box-shadow: none;
+}
+.mt .tut-hint {
+  padding: 4px 8px;
+}
+.is-tutorial .mt-chart {
+  min-height: 92px;
+}
+.is-tutorial .mt-opps > .mpod:only-child {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "top name name"
+    "top row under";
+  column-gap: 10px;
+}
+
+/* the pointer: a gold ring on what the bubble talks about */
+.is-tutorial[data-tut="cards"] :is(.hero-cards, .mt-cards),
+.is-tutorial[data-tut="pot"] :is(.pot, .mt-pot),
+.is-tutorial[data-tut="chart"] :is(.chart-slot .mchart-rail, .mt-chart .mchart-rail),
+.is-tutorial[data-tut="raise"] .cbtn-raise,
+.is-tutorial[data-tut="bet"] .cbtn-raise,
+.is-tutorial[data-tut="call"] .cbtn-call,
+.is-tutorial[data-tut="check"] .cbtn-call,
+.is-tutorial[data-tut="bot"] :is(.pod, .mpod) {
+  outline: 3px solid #f6d58b;
+  outline-offset: 4px;
+  border-radius: 14px;
+  animation: tutglow 1.6s ease-in-out infinite;
+}
+@keyframes tutglow {
+  50% {
+    outline-color: #fff3c9;
+    box-shadow: 0 0 22px rgba(246, 213, 139, 0.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-tutorial [class] {
+    animation-name: none;
+  }
+}
+
+/* the one-time offer on the hub */
+.tut-offer {
+  grid-column: 1 / -1;
+  gap: 8px;
+  border: 1.5px solid rgba(246, 213, 139, 0.6);
+}
+.tut-offer b {
+  font: 800 18px var(--font-ui);
+  color: #f6d58b;
+}
+.is-tutorial[data-tut="cashout"] .cashout {
+  outline: 3px solid var(--c-gold-hi, #ffe28a);
+  outline-offset: 4px;
+}
