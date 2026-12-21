@@ -7,10 +7,7 @@ next-env.d.ts
 .env.local
 .playwright-mcp/
 target/
-evidence/**/tmp/
+test-results/
 .vercel/
 .DS_Store
 *-keypair.json
-# working notes, kept out of the repository
-/reports/
-/research_notes/
