@@ -1,0 +1,69 @@
+/* "Neon Pit" tokens (doc 13 §2). Keep names in sync with the doc. */
+:root {
+  /* room & table */
+  --void: #07060d;
+  --room: #120e24;
+  --room-2: #1a1533;
+  --felt: #141b3a;
+  --felt-deep: #0c1026;
+  --rim-a: #7a5cff;
+  --rim-b: #22d3ee;
+
+  /* meaning */
+  --long: #2cffa8;
+  --short: #ff3d7f;
+  --flat: #b8c2ff;
+  --gold: #ffc84a;
+  --gold-deep: #c98a12;
+  --amber: #ffa63d;
+  --sol-a: #9945ff;
+  --sol-b: #14f195;
+  --chart: #f7f5ff;
+  --chart-glow: #22d3ee;
+  --private: #b79cff;
+
+  /* text */
+  --text: #f7f5ff;
+  --muted: #8b88b5;
+  --line: rgba(247, 245, 255, 0.1);
+
+  /* card faces (ink on foil, 4.5:1) */
+  --card-face: #f4f1ff;
+  --card-ink: #15122a;
+  --long-ink: #00804f;
+  --short-ink: #c4004a;
+  --flat-ink: #3c4380;
+
+  /* glass */
+  --glass: rgba(18, 14, 36, 0.72);
+  --glass-hi: rgba(255, 255, 255, 0.07);
+
+  /* type */
+  --font-display: var(--font-unbounded), "Unbounded", system-ui, sans-serif;
+  --font-ui: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  /* spacing (4 px scale) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* radii */
+  --r-card: 12px;
+  --r-pill: 999px;
+  --r-panel: 20px;
+
+  /* motion */
+  --ease-travel: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* glows */
+  --glow-gold: 0 0 0 2px rgba(255, 200, 74, 0.95), 0 0 24px rgba(255, 200, 74, 0.55), 0 0 60px rgba(255, 200, 74, 0.25);
+  --glow-long: 0 0 18px rgba(44, 255, 168, 0.55);
+  --glow-short: 0 0 18px rgba(255, 61, 127, 0.55);
+  --glow-violet: 0 0 24px rgba(122, 92, 255, 0.55);
+  --shadow-2: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
