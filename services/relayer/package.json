@@ -1,0 +1,13 @@
+{
+  "name": "@bluffex/relayer",
+  "private": true,
+  "type": "module",
+  "description": "Crank backup, faucet, sponsor, health and bots. Each is its own process with its own keys.",
+  "scripts": {
+    "typecheck": "tsc --noEmit", "test": "vitest run",
+    "crank": "tsx src/crank.ts", "faucet": "tsx src/faucet.ts", "sponsor": "tsx src/sponsor.ts", "health": "tsx src/health.ts",
+    "bot-signer": "tsx src/bot-signer.ts", "bot": "tsx src/bot.ts", "host": "node --import tsx src/host.ts"
+  },
+  "dependencies": { "@bluffex/protocol": "workspace:*", "@solana/spl-token": "^0.4.14", "@solana/web3.js": "^1.98.4", "bs58": "^6.0.0", "tsx": "^4.23.15" },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.3", "vitest": "^5.1.2" }
+}
