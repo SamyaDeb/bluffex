@@ -13,7 +13,6 @@ Built for MagicBlock Solana Blitz v11, "Play the Market", on a Private Ephemeral
 | | |
 |---|---|
 | Play | https://bluffex.vercel.app (devnet, test USDC only) |
-| Video | `VIDEO_URL` (not recorded yet) |
 | Program | [`EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT`](https://explorer.solana.com/address/EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT?cluster=devnet) on devnet |
 
 ## How to play
@@ -24,7 +23,7 @@ Built for MagicBlock Solana Blitz v11, "Play the Market", on a Private Ephemeral
 4. On the flop or turn, switch on **Cash out** with your action to lock your score there. The table sees only that you acted.
 5. At showdown the highest `position × price move` wins. If everybody else folds, you win without showing.
 
-House tables seat two bots, labelled **BOT** everywhere. [Full rules](docs/02-GAME-RULES.md).
+House tables seat two bots, labelled **BOT** everywhere. [Full rules](https://bluffex.vercel.app/rules).
 
 ## How it works
 
@@ -86,17 +85,17 @@ Deals and settlements have no public transaction link. The rollup shows signatur
 |---|---|
 | Rules, seal and season tests (`cargo test`) | 63 of 63 |
 | Whole hands against the built program (MagicSVM). Every chip is accounted for after every transaction | 68 of 68 |
-| Client, services and web unit tests | 236 of 236 |
+| Client, services and web unit tests | 239 of 239 |
 | Privacy suite on devnet: every private account, every read path, as 19 different observers | 18,598 checks, 0 private reads by anyone else |
 | Bots on devnet, three tables at once | 500 hands completed, none stuck; every chip accounted for at all 502 checks. One more deal was cancelled before any bet, because the bots answered too late. Median hand 28 s, 95% under 68 s |
 | A bot's action, sent to confirmed | median 0.21 s, 95% under 0.50 s; 5.5 s at worst, in a slow moment |
 
-Both devnet runs used the program that is live now. Every run is kept, failed ones too: [evidence](evidence/devnet), [how it is tested](docs/08-QUALITY-AND-TESTING.md), [status by phase](docs/14-IMPLEMENTATION-PLAN.md#status).
+Both devnet runs used the program that is live now. The scripts are in `tests/`.
 
 ## Known limits
 
 - **You trust MagicBlock's hardware enclave** to keep private accounts private, and its price feed for the prices.
-- **The VRF provider could work out a deck.** A known leak lets an outsider test guesses about private accounts. It reveals no cards, because they are also encrypted to each player, but the same leak can reveal a balance ([details](docs/03-PROTOCOL-AND-PRIVACY.md#what-this-does-and-does-not-protect)).
+- **The VRF provider could work out a deck.** A known leak lets an outsider test guesses about private accounts. It reveals no cards, because they are also encrypted to each player, but the same leak can reveal a balance.
 - **Acting later is worth something.** Someone who acts later has seen more of the chart before deciding to cash out, as with position in poker.
 - **Prices are to the second.** Whoever triggers the capture can choose within one second of the target.
 - **The season is a scoreboard, not proof of skill.** Two people can pass chips to each other. There are no prizes.
@@ -106,7 +105,7 @@ Both devnet runs used the program that is live now. Every run is kept, failed on
 
 ## Run it
 
-You need Node 24, pnpm 10 and, for the program, Rust and the Solana tools ([versions](docs/05-MAGICBLOCK-INTEGRATION.md)).
+You need Node 24, pnpm 10 and, for the program, Rust and the Solana tools.
 
 ```bash
 pnpm install
@@ -119,29 +118,17 @@ pnpm --filter web dev                                # http://localhost:3000, pr
 
 The practice table and tutorial need nothing else. The live table also needs the faucet, sponsor and crank services with keys of your own: [relayer](services/relayer/README.md).
 
-## Contents
+## Repository
 
-| Doc | What it covers |
+| Folder | What is in it |
 |---|---|
-| [01 PRD](docs/01-PRD.md) | Product, audience, goals, scope, risks, competitors |
-| [02 Game rules](docs/02-GAME-RULES.md) | Deck, hands, betting, board, scoring, rake, worked example |
-| [03 Protocol and privacy](docs/03-PROTOCOL-AND-PRIVACY.md) | Hand state machine, timing, price capture, fair dealing, privacy, custody |
-| [04 Economics](docs/04-ECONOMICS.md) | Units, stacks, blinds, rake, house vault, bots, faucet |
-| [05 MagicBlock integration](docs/05-MAGICBLOCK-INTEGRATION.md) | Stack mapping, verified facts, versions, spikes |
-| [06 Frontend and UX](docs/06-FRONTEND-AND-UX.md) | Screens, table layout, hand moments, accessibility |
-| [07 Accounts and instructions](docs/07-ACCOUNTS-AND-INSTRUCTIONS.md) | Repository layout, accounts, instructions, integer rules |
-| [08 Quality and testing](docs/08-QUALITY-AND-TESTING.md) | Unit, integration, privacy, devnet, soak, evidence |
-| [09 Build plan](docs/09-BUILD-PLAN.md) | Pre-kickoff, build week, Day 2 checkpoint and fallback, cut order |
-| [10 Demo and submission](docs/10-DEMO-AND-SUBMISSION.md) | Pitch, video script, submission text, links, publishing and judging notes |
-| [11 Agent brief](docs/11-AGENT-BRIEF.md) | Kickoff prompt for the build agent |
-| [12 Design plan](docs/12-DESIGN-PLAN.md) | Visual direction, poker wording, tutorial hand, design phases |
-| [13 Game redesign plan](docs/13-GAME-REDESIGN-PLAN.md) | "Neon Pit" art bible, table and hand-moment redesign, XP/missions/achievements, build phases R1–R14 |
-| [14 Implementation plan](docs/14-IMPLEMENTATION-PLAN.md) | Phase-by-phase plan for coding agents: fixes, spec gaps, gates, kickoff prompt, status |
-| [fixtures/demo-hands.json](fixtures/demo-hands.json) | Twelve deterministic hands with exact expected payouts |
-
-## Rules for agents
-
-See [AGENTS.md](AGENTS.md). Its hard rules (no git commits, no dates written into files) override everything else.
+| `programs/market_holdem` | The Solana program: rules, dealing, betting, settlement, season |
+| `packages/protocol` | TypeScript client shared by the web app, services and tests |
+| `apps/web` | The Next.js web app |
+| `services` | Relayer and bots, XP, moment cards |
+| `tests` | MagicSVM, devnet and browser tests |
+| `fixtures` | Example hands and vectors that the Rust and TypeScript rules must both match |
+| `deploy` | Hosting scripts |
 
 ## Licence
 
