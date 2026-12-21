@@ -1,0 +1,13 @@
+[toolchain]
+anchor_version = "1.0.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+per_spike = "AyptU6ohidL3o9FmQej6JAtHSssCNEeMBV6cbch15wA6"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
