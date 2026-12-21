@@ -1,0 +1,14 @@
+# Used to build the IDL only. Deploys are done by hand (doc 14, Phase 6).
+[toolchain]
+anchor_version = "1.0.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+market_holdem = "EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
