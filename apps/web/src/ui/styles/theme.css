@@ -1401,19 +1401,58 @@ a.pill:hover {
   padding: 0 5px;
 }
 .hud-icons {
+  display: flex;
+  align-items: center;
   gap: 2px;
 }
+.hud-icons .emotepick {
+  display: flex;
+}
+/* Every corner button is the same round 36px target with its icon in the middle. Their words
+   stay for screen readers (aria-label) and tooltips (title), not on the plate. */
 .hud-icon,
 .hud-icons .pill {
-  width: 34px;
-  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  margin: 0;
   padding: 0;
+  gap: 0;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0;
+  line-height: 0;
+  color: rgba(255, 255, 255, 0.72);
   background: transparent;
   border: 0;
+  box-shadow: none;
   backdrop-filter: none;
   transition: color 0.2s, background 0.2s;
+}
+.hud-icon svg,
+.hud-icons .pill svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.hud-icons .pill-label {
+  display: none;
+}
+/* the focus ring hugs the round button instead of floating off it */
+.hud-icon:focus-visible,
+.hud-icons .pill:focus-visible,
+.hud-home:focus-visible {
+  outline: 2px solid var(--bx-magenta);
+  outline-offset: -2px;
+}
+.hud-icons .pill:disabled {
+  opacity: 0.35;
+}
+.hud-icons .pill[aria-expanded="true"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
 }
 .hud-icon:hover,
 .hud-icons .pill:hover {
@@ -1555,4 +1594,125 @@ a.pill:hover {
     height: calc(100vh - 74px);
     height: calc(100dvh - 74px);
   }
+}
+
+/* ---------- settings drawer ---------- */
+/* A solid panel: the table and the corner buttons must not show through it. */
+.drawer {
+  z-index: 81;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 28px;
+  background: #070707;
+  border: 0;
+  border-left: 1px solid var(--bx-edge);
+  border-radius: 24px 0 0 24px;
+  box-shadow: -30px 0 80px rgba(0, 0, 0, 0.6);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.drawer-scrim {
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.drawer-head {
+  margin-bottom: 4px;
+  padding-bottom: 14px;
+}
+.drawer-head b {
+  font-size: 30px;
+}
+.drawer section {
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--bx-edge);
+}
+.drawer section:last-child {
+  border-bottom: 0;
+}
+.drawer h3 {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+.drawer .toggle,
+.drawer .slider {
+  font-size: 14px;
+  line-height: 1.35;
+  color: #fff;
+}
+.drawer .toggle {
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+/* the switch sits at the right end of its row, like the landing page's pills */
+.drawer .toggle input {
+  order: 2;
+  flex: none;
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 99px;
+  background: #242424;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.drawer .toggle input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #818184;
+  transition: translate 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s;
+}
+.drawer .toggle input:checked {
+  background: linear-gradient(90deg, var(--bx-purple), var(--bx-magenta));
+  border-color: transparent;
+}
+.drawer .toggle input:checked::after {
+  translate: 16px 0;
+  background: #fff;
+}
+.drawer .toggle input:focus-visible {
+  outline: 2px solid var(--bx-magenta);
+  outline-offset: 2px;
+}
+.drawer .slider {
+  grid-template-columns: 74px 1fr;
+  gap: 12px;
+}
+.drawer .slider input {
+  accent-color: var(--bx-magenta);
+}
+.drawer p.small {
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer .toggle input,
+  .drawer .toggle input::after {
+    transition: none;
+  }
+}
+
+/* The emote picker opens inside the blurred corner plate, where its own blur cannot work: solid. */
+.emotepick-pop {
+  top: 46px;
+  background: #070707;
+  border: 1px solid var(--bx-edge);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.emotepick-pop button:hover {
+  background: rgba(255, 255, 255, 0.1);
 }

@@ -2,18 +2,23 @@
 // Settings drawer: sound mixer, graphics quality, peek mode, reduced motion note.
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { progress, useProgress } from "@/mock/progressStore";
 import { Icon } from "../primitives";
 import { getMix, onMix, play, setMix, unlockAudio } from "../sound";
 
 export function SettingsButton() {
   const [open, setOpen] = useState(false);
+  // The drawer goes on the page itself: inside a blurred plate, like the table's corner, a
+  // fixed panel would be held to the plate's own box.
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useEffect(() => setHost(document.body), []);
   return (
     <>
-      <button className="pill" onClick={() => setOpen(true)} aria-label="Settings">
-        <Icon name="settings" size={14} /> Settings
+      <button className="pill" onClick={() => setOpen(true)} aria-label="Settings" aria-expanded={open} title="Settings">
+        <Icon name="settings" size={14} /> <span className="pill-label">Settings</span>
       </button>
-      <SettingsDrawer open={open} onClose={() => setOpen(false)} />
+      {host && createPortal(<SettingsDrawer open={open} onClose={() => setOpen(false)} />, host)}
     </>
   );
 }

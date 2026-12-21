@@ -20,8 +20,8 @@ export function EmotePicker({ onPick }: { onPick: (e: string) => void }) {
   const cooling = Date.now() < coolUntil;
   return (
     <div className="emotepick" ref={ref}>
-      <button className="pill" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Emotes" disabled={cooling}>
-        <Icon name="emote" size={14} /> Emote
+      <button className="pill" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Emotes" title="Emotes" disabled={cooling}>
+        <Icon name="emote" size={14} /> <span className="pill-label">Emote</span>
       </button>
       <AnimatePresence>
         {open && (
