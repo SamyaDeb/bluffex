@@ -1,0 +1,25 @@
+{
+  "note": "Main transactions of tests/devnet/setup.ts. Players held no SOL; the deployer paid.",
+  "signatures": {
+    "create_mint": "3NhoPzdsysQQfM9xdZ8E2TzHNoLRomMvpBSWQq9LTwXRATjy7H7hP3kipVweix5YHgzWNcFrnn2vn3ptkcz3vtej",
+    "init_config": "38a2ZhBfZ8R7mRSR9PPRaFUpoYwhhtmLVHrLHbLReL8ZFrMXzXkqYYNfsmFjbJ2H6UfQjMu61xSX8KAHvU7YZMwA",
+    "delegate_house": "578S4vChSjFSwUgA65As6WFtE1Ns5YLMQRW1eBqfuyRyxJXScUYLuTuWPKojQ1ygmJ72yBAWckXcZCqZZBniM51n",
+    "ledger_permission_a": "2CxfCStaNhD1v23MsabuVNZnLtpKq2XqEqDRLpHRJ3ouD8Ju8Q3NBvLxUF1QjD8AsB2RdphQ2bzdUbnHLm6fm4Wk",
+    "deposit_a": "2XxWYthMKPDTeGZKZboiCLKw8e7SXFgN9W1kktqoHjZAp5Tz71CSgtiL4SXGV3JqrgFcRu7kpQkpxGHeKRSBLjys",
+    "credit_a": "4SP1Jar8UYuuoxe13EfyFcFX3G9gXBJwhZqWYauk9Ee5qqWX1rkGqG8PD8LWCkB9LbM6uq9eZ7jJYs7iRDmVrFEq",
+    "ledger_permission_b": "3er61Ez4XA3M7HPYuvyWyHoPYVFkx8PP2FCDrHEFWojrQ7YHcQwJnUz3qq9qHiW3Yh29Yc9FNxzxjwGZQ1hvdRQ9",
+    "deposit_b": "2Pr9Rwd5LkuBgzXqQ1592GCtvrYN9FHRTCYe8FHjWq4H2cpWktJTcow1mgq1EBTFcAe3pbZ7dErwofUtrWZH4X3j",
+    "credit_b": "5YLNJvEdZHNjg7AwVaNcmZrALMNaxQKDa6iPCokaXCn6rb5zfBefAv6uooZ4JyH59UGvebNRXwDGAkorrxkF6srb",
+    "create_table": "2vcZW22mBpov9QJyYLijJZgVpNMcFz8Lm7f2vh9XhamUVifc5jYPypRgM3KCEBYYdhVqvmQwrY2kXALzicCfkyT5"
+  },
+  "table_permissions": "all 8 created",
+  "lamports_spent": 68290053,
+  "after_upgrade": {
+    "note": "New table (id 7, bots allowed) after the upgrade; the first table (id 3) was closed with the old program first.",
+    "closed_old_table": "22Jxki5jJkpnVx9Fut8SDH2AshmpigXoXBQURud5ApRtPJRwon4WfmDayVwATHKTiAPTykhMQgMfpZaYbtwR9Wy8",
+    "create_table": "4twknXvZVAfeCLcWemFgfEbmWnrLL4QE635UGVAwLQcJqpt1hPkhFi2e2ksDCLeYBaGm83782YH4CDkmbsMiHaQb",
+    "table": "9MuvPQxo1EznZYGQb9UiE8mRwAVZjqt7rB3euteqriTA",
+    "lamports_spent": 40536122,
+    "decoded_by_the_new_program": "Config, both player ledgers and the house ledger, with unchanged balances (82100000, 97300000, accrued 600000)"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "note": "Phase 10, A2: an expired session key is cleared from the ledger when the app opens and the player is not seated (doc 03, F1). Sizes and verdicts only.",
+  "runs": [
+    {
+      "kind": "A2: expired session retired on app open",
+      "wallet": "player-a",
+      "before": {
+        "session_key_reads_ledger_bytes": 1075,
+        "wallet_reads_ledger_bytes": 1075
+      },
+      "while_valid": "valid",
+      "after_expiry": "cleared",
+      "clear_calls": 1,
+      "drop_calls": 1,
+      "after": {
+        "ledger_reader_is_zeros": true,
+        "old_key_old_login_reads_ledger_bytes": 0,
+        "old_key_new_login_reads_ledger_bytes": 0,
+        "wallet_control_reads_ledger_bytes": 1075
+      },
+      "token_closed": true,
+      "pass": true,
+      "payer_lamports_spent": 20000
+    }
+  ]
+}

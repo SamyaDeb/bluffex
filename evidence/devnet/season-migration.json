@@ -1,0 +1,134 @@
+{
+  "note": "Play the Market E: moving devnet to the program with the on-chain season (doc 07). Failed steps are kept.",
+  "runs": [
+    {
+      "step": "pause",
+      "program_id": "EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT",
+      "client_has_season": true,
+      "signature": "49deZYmq9dBhxxxJMAvziQXD5H6u6soQDA7ViM3UtUZZxgPGuMJdmM6U6VGJHuPgqV7jCpjrzNV7LXFBf61Hg7NW",
+      "hands_ended": {
+        "30": true,
+        "31": true,
+        "32": true
+      },
+      "program": {
+        "local_bytes": 906800,
+        "local_sha256": "cc2d32e327b4ae7ffeb1b996d186878ddde3dcf9cb5c0c3c955aae9f5f8e5c06",
+        "onchain_capacity": 906800,
+        "onchain_equals_local": false
+      },
+      "config_paused": true,
+      "cranks": {
+        "30": {
+          "lists_the_season": false
+        },
+        "31": {
+          "lists_the_season": false
+        },
+        "32": {
+          "lists_the_season": false
+        }
+      },
+      "deployer_lamports_spent": 5000
+    },
+    {
+      "step": "create",
+      "program_id": "EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT",
+      "client_has_season": true,
+      "init": "4YNgNNE8pFuC2PQgM8AzasLRxpJhXXcfWQBxJUQ1s1gSxHpxkBg8bz86WcafAbioRU6iAyVBdgdh5TJdVaYid2qr",
+      "delegate": "2T3uyXSGVG94bBh2VUae3AGcrXdGB4rX7DwXuTZYMXVHb8x1TNWZNgyg6LtoSo6LWmd5En9DotU9jNR3z3Wx5KB9",
+      "season": "4kVAT5hNWaQU6ZjLneapCTvTnyCfiSDYtEEj71Q3aLJ4",
+      "bytes": 9616,
+      "readable_without_login": true,
+      "people": 0,
+      "program": {
+        "local_bytes": 906800,
+        "local_sha256": "cc2d32e327b4ae7ffeb1b996d186878ddde3dcf9cb5c0c3c955aae9f5f8e5c06",
+        "onchain_capacity": 906800,
+        "onchain_equals_local": true
+      },
+      "config_paused": true,
+      "cranks": {
+        "30": {
+          "lists_the_season": false
+        },
+        "31": {
+          "lists_the_season": false
+        },
+        "32": {
+          "lists_the_season": false
+        }
+      },
+      "deployer_lamports_spent": 27989200
+    },
+    {
+      "step": "cranks",
+      "program_id": "EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT",
+      "client_has_season": true,
+      "tables": {
+        "30": {
+          "old": "AnRcLNCKv4UHUYLWKBaUNej5T8gWciQhvwPauztyB6As",
+          "signature": "4M4KdyxHYPtzsUGttk4EtNUFebo29dKi2k9dv9MJzweMttUJkw1Bd2q9THtJuGFBjMTsyH2zMrXzijH9hHAVCqhU",
+          "new": "GG6rkvS37m4fuqs384LXBhsanHjoHfoeps79MPJkwMU7",
+          "lists_the_season": true
+        },
+        "31": {
+          "old": "EJAAPg4fXLdCz5oUeVQjC1Akmi1TDpXaTNt89dfCeKuD",
+          "signature": "5ET2JoR5acVMqqM4YmcAgZxAMxhLVGHPkKtstRweHAbzzGEWepb8PPy8wjubUPCEmszLEP7Rh41L17NuNTm1C7TT",
+          "new": "APAjVi6nbWSLhDxbVEWCT7GatvsMhxZgk8ch1Y1eEhrm",
+          "lists_the_season": true
+        },
+        "32": {
+          "old": "3U7wXwZdUtVaV1mh9rRu3AViajjAkfXAF1u8tKWa68zv",
+          "signature": "2g3BRB99dozirV6ka8JjiZmBPFuf36zG5ZGYrCporZfbsU5u2RcVEXSoE9R1CqNja44LCzDfVXcb26KAKU6Ned5M",
+          "new": "DNVCZ8vakrpnvbjdgPh9KKMHgfPAR6AxdnZw7p1vsstW",
+          "lists_the_season": true
+        }
+      },
+      "program": {
+        "local_bytes": 906800,
+        "local_sha256": "cc2d32e327b4ae7ffeb1b996d186878ddde3dcf9cb5c0c3c955aae9f5f8e5c06",
+        "onchain_capacity": 906800,
+        "onchain_equals_local": true
+      },
+      "config_paused": true,
+      "cranks": {
+        "30": {
+          "lists_the_season": true
+        },
+        "31": {
+          "lists_the_season": true
+        },
+        "32": {
+          "lists_the_season": true
+        }
+      },
+      "deployer_lamports_spent": 0
+    },
+    {
+      "step": "unpause",
+      "program_id": "EJZmqyf34uHSM6YM4gSD8srUXFKyv7RmedZbP7ti1PJT",
+      "client_has_season": true,
+      "signature": "2Z8AaKTaGZxQAHYjFY4HXRyZTSa6xhHvW5zt57Tbgx7F81WWE7Goi4VPMFJK5unmQ3exNUYbvYXdTC89qphJuhLg",
+      "program": {
+        "local_bytes": 906800,
+        "local_sha256": "cc2d32e327b4ae7ffeb1b996d186878ddde3dcf9cb5c0c3c955aae9f5f8e5c06",
+        "onchain_capacity": 906800,
+        "onchain_equals_local": true
+      },
+      "config_paused": false,
+      "cranks": {
+        "30": {
+          "lists_the_season": true
+        },
+        "31": {
+          "lists_the_season": true
+        },
+        "32": {
+          "lists_the_season": true
+        }
+      },
+      "deployer_lamports_spent": 5000
+    }
+  ]
+}

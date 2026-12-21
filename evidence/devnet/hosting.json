@@ -1,0 +1,126 @@
+{
+  "note": "House tables, bots and the hosted build. Public addresses only. Failed runs are kept.",
+  "runs": [
+    {
+      "tables": [
+        {
+          "id": "32",
+          "address": "BXvzXyXFnfftWR4CyQJsUes9pbMLyQ68UhFZUtoQWiRF",
+          "hand_bytes": 1032,
+          "permissions": 255,
+          "signatures": {
+            "create_table": "4YRPujqxwFi3PkH2jdaAnQrQX7gBQdD9Mp9DCLtbDoQ7XfBa4URk8mEymj9wMeNp1zhCdN2Z5cbXx9veUh6DZzxn",
+            "create_seat_0": "4pftpUS6bnjLymuCn9M29mvxPbonajF5ALjW2aMgRTvVa6P9oxbvXXy5hrDQP64FKSEaCSoUhyaAecn2icfkCLks",
+            "create_seat_1": "Fmed6QPwrDCZHkUTaSRBbatqVZ59AMmwsgKRyinUx1PLY7LBJVLGV1JmqSJG9AK71FCsS1NCqvDinathV8Dpoqu",
+            "create_seat_2": "5TKeDZKqwSUBeP1N3LAFZCmXxShBYPwWVBgvHy8biqpQcpRwfGQ7VDqorF9xQPjFv85tVaFuXqJs9N21WqSrHHAC",
+            "create_seat_3": "4mvZwYpMJbL7yNc7FTyvK4sNAA2wRpL258AJH2rB2pHnV6A3UYu82hc99zzyTTfnGKCrKYoQra541r4ChpQ6oPQU",
+            "delegate_0": "2Yjb3PiV6T9SXNe5PrTpgp4SPJEtkPHVVeBK2vgQsz4aJcL6QeyHm1xpxUDJMuBvzAycFzh8zRzTy4wmDAXEVc9U",
+            "delegate_1": "VZTioaEj7TMdJTWzvfUVZFewpDTNjX3n868iPWM7BPc6W3GtR29Ne2GVDzEMHG6bjjQ9AJ9wh9UANMUR6mNwdsX",
+            "delegate_2": "5GJ1LS7W3f2pPEhvXNx2humXpcpAecKPDGexMWyuzcaCRoZnwhXeWf3ASxWqEGxLx3KdAPbxi5Ty859z4guHby1U",
+            "delegate_3": "3m1BXTSQjtiZsNZNjAzRqJp9pxccQ4vM8JrGmZ7tgTpqeNyDecDRP5ViUuX28eqiD2Fzm5u1A6PZuaJ24t1DNkb4",
+            "delegate_4": "3GyCppXX9BGFwGiu5tKaKqYcszk8sUaPVjKGoCXnkETmV21MHMZ1SLd7uw1vsfjdgcPRgRaFdUnaKu63dHVCJ8n2",
+            "delegate_5": "5cGRVx6ZBFbjcVAUE7GFcQ5nfTPPbm27MMNf7NpxdGsMDqi3WvqZKnbq9FcS6sgy1ykAnvht8Xm58pjhhEnejRe8",
+            "delegate_6": "w3XePAPam5JgXivXkzuZRHfLs3wvi4QrdCjJffnCdbAuFEYAtAAUqebjzFRnEBVPn55iudLPWCeQXC7q3M3xYkt",
+            "delegate_7": "3ktA79N6KaKbWfoosHHkkNHrB3zftE7uA9jNojtJFuSeJWpGzoc2i8t4ne6CJ1JWPn8YrpZNSuFy9o6F66XQJ788",
+            "delegate_8": "5gHeGDhUiydgU4ShUibgxsRo7v8gwd9cByNwLkdjM2b4eYTrZb9y5PHLUk48TRgkGmswcmgZXqovmrFW7CbiqLB9",
+            "delegate_9": "2djKJHF9cT1Et9eQn87JLztnYFjXLFkzgehcUsmm1gMFWfqEjcXQqcWPtxVRMP73UsVsXsFHC5BMt9nSiLhKisYj",
+            "permissions_0": "5GGiZVmhBn1Sm9E6bjVPKQwxiYbUVZURMFZyanDXcEY5F5aDse2YTz892zGwV7CRgn7Ay95qBMgcXZxBgiUaRnrm",
+            "permissions_1": "5NRopo7Rd1vgGjH51GHyHMQBPVmyGWsa5DzkHGU9yDxpZD98dEtnr2Pn3uVN1VGJmD7qtZgFa5ie5NLUsEKHqSoM",
+            "permissions_2": "51SH7ac4ouc5zXV9UmgPCbHP5Twf7EctBCCaXsVVU8f6mfJjxLThCXeQ7h2rQfBte9q5QWsRZLcGa49VL3yQkbp",
+            "permissions_3": "2x8S7WaD7JkAt2wqrodp49525TTPowk1N9TAQJ8s3Y2hU8h6yiB6XVE8Ym3hzESAXNj7PVpJzsdN9J7siLHbkMhM"
+          }
+        },
+        {
+          "id": "31",
+          "address": "9SZ3fuSUu6w5Bf4NeKeWmLyb22G6pNn9FEHyE8Mef5Z5",
+          "hand_bytes": 1032,
+          "permissions": 255,
+          "signatures": {
+            "create_table": "3KThPGnie5PKxpbwMWbgXsjoaFN5QVc8W7FEM8oLS1qCkdhY32Y2DiLnSHg3TXRqNWT5veoRuPBgwbSpHDkvuaJt",
+            "create_seat_0": "3V9u2RY82YPCHZB1f8DtsVu7UdxrGsGLnXFr2TbDLqE5cb3UFtYSps9fQE6kUGSC34Mz4YeUSpHAKH3Qtfc3vyDf",
+            "create_seat_1": "z1X3jvAF8TbWMjifwU9pmviYtAU396RgHf2HdhHuMkuAM7GHhp5ouf4CAaNeNPZQ63jPLAvgvKXXnoGXvPLegRd",
+            "create_seat_2": "tcQgUB7PcfdzpWowELfNJdwuqQ8FNvSNQf9X5SNhjsx5DLHrXM4KwfAx4t1t7GeVoiy55hcCamD4juLh6kGqGUw",
+            "create_seat_3": "2iZXruBy1V8BP2YB3GQZghVMQ1ALkfL3UFz8nZkphwr8FRfFDGNBE9pH959giBe8FXkWuvtzQwDgi1ryT31SHNLu",
+            "delegate_0": "47F1tk77jvh2W8ScfXdkLNVSJG9TqmuvZCiLhNrW8QcuWBFZ9mQ6aEMb7jfjqTjDNwzpy4SGUKSJ6ArT3qRhQJxJ",
+            "delegate_1": "ck2Dz365X2bhHra6rPQxE9MrZDpUUHNZ9Fp8wchR9cFfxfnS5gN2HEg3P1C8Ukk3epLT2LJvQWBxLa2zzuA28Y8",
+            "delegate_2": "61DQQmLXJ6512fWCosZUrYDwCqdhfAkZfEJTgEHozmCQjBsqMAHwoezurtuNbqBe9uyPZC8dUK9oopidxCenDbvq",
+            "delegate_3": "2Y3mUsDyQVj3WxmGFTEWg7D94jac6tKa2yfvMETSZ4mX6oUYLEFQt9k6KPHcXahd9pUNx2iTnmYwmXXzoraxdU2C",
+            "delegate_4": "47uVX8kFjNCq3DGhYKntQ8iJKd4Tj9oq96DLbrQoi2PhxRFBv3k2BQ7bZj8BRRDQU5C3xNmyHv5A363918rREyQ5",
+            "delegate_5": "9aRKmH4xxHSCR6q55ce68d3AYHFkczSUY2oRfx6c3Nqo3kujnzN4hCz6VtsTjir96TbFGLuxMsaWFDNz8UBjgQ3",
+            "delegate_6": "5XFXYEMdWV3ui4K3uWyfh9hRnmTpHHKo5dKZXM5XNkpJfqB9eRMUYwwkStQVnXnW4dBjsxHvvKC3FppfVWNXA5ya",
+            "delegate_7": "scEKoBxzF1KU2S68j2dRaXRq4TFqnoxQ3qfMZw72tEYYpgdb7SrmKyktAm8joAoT6SiqucqwzwAMjdx85hNepSc",
+            "delegate_8": "5aRaWCLGV9XXXir3aKutYnTHWkyFCii95b8WZFTQ1sRrGsq4Cga6tmoDfgrv89VpKwy6NnFHdkTexLmAnCQFJgVD",
+            "delegate_9": "2q3ohdiLBfqUhA9qYbC4ryCL5TbC4LSRAxSvWcJPvZ9sWkQ37PY9D983PSnkDkYzN5QSEe3rbRxDy5P7pnsMojSD",
+            "permissions_0": "3BXxag4q2cdKYjiBasTHx9dNwMXC8VB8AvcnKiC1cUDm8VDSAUAeo7TETJEUUdshTuGydJzrYLfgKjm62saQF6K3",
+            "permissions_1": "3533Sq2wB8koAzNQsSwy3F3c6cLPUmUHvyWCtDqne1Uk3thqDr9U5kWdc8QLvG92twX9PFq6FpZpMbjmbgg42VjY",
+            "permissions_2": "ZrMmeMGkR8tVwxP2NpVrcQ7vvAiH5ZSkFstjQiasGEWadCmPH1Cqp6MGLXwDkzUDSS9qhMe7xTeGVtVxxpV2a4g",
+            "permissions_3": "3TWf92r3vU51hYfXnScaLRz8ZcBLpFcLn7SxuxTJgpfgVD5uyMeNkSxYdRLGRWKPBDxpdFgs5TPVywXKJHwFLyPM"
+          }
+        }
+      ],
+      "bots": [
+        {
+          "name": "bot-1",
+          "wallet": "AexmjhFtEtkRVWe55jMKpaqbuAXXGFR5JGMr7XzQ6Zhu",
+          "wallet_test_usdc": 300
+        },
+        {
+          "name": "bot-2",
+          "wallet": "DtyTz1tMzL1ZkuD6oJbk5rxvix8xJr7bKeEpMEPxDtHJ",
+          "wallet_test_usdc": 300
+        },
+        {
+          "name": "bot-3",
+          "wallet": "7T5WjAZhBo6Gmm9CYyFNjjpxCP4od5azTAQTadQnuvgC",
+          "wallet_test_usdc": 100
+        },
+        {
+          "name": "bot-4",
+          "wallet": "FfEkbS6vihS2CXHvopmfQoz8674YMqWEgejWyxp2GE3f",
+          "wallet_test_usdc": 100
+        },
+        {
+          "name": "bot-5",
+          "wallet": "26vx6ZUFhcSZsJGpNXNbtiij9Ge8pTBQttnbNtTQQVcb",
+          "bankroll": "4sWgWhNHU26ZFhCFGUGuFr1rMM5TTq1PnmMJM5A8iStdXaynEu9qrw4ycV5HBekMu8soRVeEcZstmwZHZbt7jB6u",
+          "wallet_test_usdc": 500
+        },
+        {
+          "name": "bot-6",
+          "wallet": "A6GBnp2U3DY5GBKWxxnor7ZGhvsKR3C5vNdzprprAeL5",
+          "bankroll": "2YxYbuXvptdL9v8mK6awhWWgyFWkaMxS1da1Hshka4TJF8UKz5JtMLkdNKE7AwQ39FMemHNHNKxxJaDoNFnKRFmN",
+          "wallet_test_usdc": 500
+        }
+      ],
+      "lamports_spent": {
+        "sponsor": 84011994,
+        "deployer": 0
+      }
+    },
+    {
+      "kind": "hosted",
+      "web": "https://bluffex.vercel.app",
+      "services": "shared VPS, deploy/vps/setup.sh, 13 processes, Cloudflare quick tunnel",
+      "health": "ok, 3 open tables, 0 stuck hands",
+      "proxy_hops": {
+        "entries_before_this_proxy": 1,
+        "with_forged_header": 2,
+        "trusted_proxy_hops": 2
+      },
+      "judge_flow_ms": [
+        15118,
+        74934,
+        13142,
+        12465
+      ],
+      "judge_flow_note": "run 2 failed the 30 s goal: seated during a hand; fixed in bestTable before runs 3 and 4",
+      "memory_bytes_used": 2012393472,
+      "not_run_hosted": [
+        "other browser scripts",
+        "privacy suite",
+        "soak"
+      ],
+      "failed_first_install": "protocol dependencies left out by the pnpm filter; fixed"
+    }
+  ]
+}

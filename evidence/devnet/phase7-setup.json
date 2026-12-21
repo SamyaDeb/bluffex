@@ -1,0 +1,32 @@
+{
+  "note": "Phase 7: keys' public addresses, bankroll, payers and the mint authority.",
+  "runs": [
+    {
+      "mint": "DdoX2X7ac964fkfGFvvRhmLTjXjzbeSfV3VTRkPK8s5e",
+      "mint_authority": "CBWTra6fAHQPj19M9GpDFvdQR2tCjVT11BcYwUVX62tu",
+      "signatures": {
+        "bankroll_bot_1": "2LmbEZ8hdE8AattmD9TVrY67h7TVzWvssRAPXSB56xDSykijjiJJqrk3A2V6op9PrUwpvAJKFmXrBvva1nQQVxg7",
+        "bankroll_bot_2": "4iBKVbe4SjYug12xnNH7Db6bZeDhBYWU2dmordXDp2irhc8Bc7Mvj9PgFdvfjbeT2KcNin5F1okZFgimnc2eC4th",
+        "bankroll_bot_3": "2BmSJqsLFbPW3jfsaVVyZmVMutmmHS3aiGoV7WcA3DjosGVRm8ioyfrxn5cTEAk6D32im6uuyKfsuf5YQm2xTKNS",
+        "bankroll_bot_4": "3KfznR7eN1ynzLUvFJV3osj1tYeKw4MvkcSVNnJ3cAxwP64k1kSqAXcJ4629MaVcj5ipqL66MeaRMsd6ZDhgGNB9",
+        "sol_faucet-payer": "gocaKCgxH4WgxAqMms2S9CschuShaPBmeSWhDkKvvnxQeNvRDkner4ajVfpmnSZBRnNtrDwBCRDMWWSn6FdXuKw",
+        "sol_sponsor": "5bqwcy54gx2aVZ1mdCF76u4jgotDyfkBLVr84rwpVKEbqoaTPSuA5kK3u589Z9pzQuWMuSZS1ZKDpBVfmX2xK6zE",
+        "mint_authority": "23tLKvAf1DURYvFpzWxY7LTtzPBjWbt5LVXYkXoSVEwB6uJsBAzqkqcdC2PHcPVrLiJvzbBTuM89qNhAJZSnpeGj"
+      },
+      "lamports_spent_by_deployer": 153052900
+    },
+    {
+      "what": "owner-approved top-up of the sponsor after Phase 7",
+      "signatures": {
+        "sol_sponsor_top_up": "2P1pEduViseCN3BAEr36TFAQmoYqySg8gAcHhupXnyTjYqmXZ9Q3d8i6hMzcUWqm8ECho2vVcLfe9N46ZN1gb8h2"
+      },
+      "lamports_spent_by_deployer": 200005000,
+      "balances_after_sol": {
+        "deployer": 2.348560368,
+        "sponsor": 0.234371494,
+        "faucet_payer": 0.027706575
+      },
+      "why_not_more": "a program upgrade needs about 2.29 SOL of buffer rent in the deployer for the length of the upgrade; 2.35 keeps that possible"
+    }
+  ]
+}

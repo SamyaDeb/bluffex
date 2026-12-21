@@ -1,0 +1,6771 @@
+{
+  "note": "Phase 8: the web app on devnet and devnet-tee, run with Playwright on one development machine against the local relayer. No private values: no cards, keys, tokens or balances of other players. Failed runs are kept. Phase 10 adds phase10_* runs. phase10_a11y, phase10_layout and phase10_tutorial are local (practice table and pages, no chain), marked by their scope field; phase10_live is devnet. Phase 10 re-ran every Phase 8 and 9 script: session_expiry first failed twice because the test relayer's per-wallet session limit (3) was used up by the other runs, and passed with 6; create_join_withdraw failed once on an early token read (the payment had landed: checked on chain), then on the sponsor's one-table-per-wallet-per-hour limit, and passed with a test limit of 2; spectator_and_browser_privacy failed twice (a bot-kill hand that did not settle, then a run whose table page did not show within 30 s, cause not found) and passed on the third run.",
+  "runs": {
+    "judge_flow": [
+      {
+        "run": 1,
+        "setup_steps_ms": {},
+        "click_to_first_deal_ms": 13394,
+        "click_to_seated_ms": 11607,
+        "table": "7",
+        "page_measured_ms": 11256,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "login": 645,
+          "faucet": 1929,
+          "session": 2319,
+          "ledger": 3035,
+          "session login": 268,
+          "deposit": 3265,
+          "table": 244,
+          "sit": 748
+        },
+        "click_to_first_deal_ms": 12707,
+        "click_to_seated_ms": 10921,
+        "table": "7",
+        "page_measured_ms": 10557,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 2,
+        "setup_steps_ms": {
+          "login": 737,
+          "faucet": 2154,
+          "session": 2488,
+          "ledger": 3227,
+          "session login": 290,
+          "deposit": 3408,
+          "table": 273,
+          "sit": 890
+        },
+        "click_to_first_deal_ms": 13344,
+        "click_to_seated_ms": 11554,
+        "table": "7",
+        "page_measured_ms": 11287,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 3,
+        "setup_steps_ms": {
+          "login": 5904,
+          "faucet": 7474,
+          "session": 7499,
+          "ledger": 10095,
+          "session login": 403,
+          "deposit": 3685,
+          "table": 279,
+          "sit": 890
+        },
+        "click_to_first_deal_ms": 29362,
+        "click_to_seated_ms": 27574,
+        "table": "7",
+        "page_measured_ms": 27209,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 4,
+        "setup_steps_ms": {
+          "login": 5034,
+          "faucet": 5973,
+          "session": 8339,
+          "ledger": 10811,
+          "session login": 811,
+          "deposit": 5935,
+          "table": 543,
+          "sit": 1838
+        },
+        "click_to_first_deal_ms": 33531,
+        "click_to_seated_ms": 31238,
+        "table": "7",
+        "page_measured_ms": 31210,
+        "pass": false,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "login": 0,
+          "TEE check": null,
+          "session login": 248,
+          "faucet": 1912,
+          "session": 2251,
+          "ledger": 2950,
+          "deposit": 3211,
+          "table": 237,
+          "sit": 750
+        },
+        "click_to_first_deal_ms": 13140,
+        "click_to_seated_ms": 10203,
+        "table": "7",
+        "page_measured_ms": 10633,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 2,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 260,
+          "faucet": 1887,
+          "session": 2231,
+          "ledger": 2881,
+          "deposit": 3244,
+          "table": 231,
+          "sit": 816
+        },
+        "click_to_first_deal_ms": 11950,
+        "click_to_seated_ms": 10162,
+        "table": "7",
+        "page_measured_ms": 9950,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 3,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 259,
+          "faucet": 1837,
+          "session": 2193,
+          "ledger": 2766,
+          "deposit": 3185,
+          "table": 228,
+          "sit": 718
+        },
+        "click_to_first_deal_ms": 11626,
+        "click_to_seated_ms": 9842,
+        "table": "7",
+        "page_measured_ms": 9478,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 4,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 249,
+          "faucet": 1955,
+          "session": 2272,
+          "ledger": 2864,
+          "deposit": 3251,
+          "table": 230,
+          "sit": 714
+        },
+        "click_to_first_deal_ms": 11811,
+        "click_to_seated_ms": 10026,
+        "table": "7",
+        "page_measured_ms": 9663,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 5,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 275,
+          "faucet": 1824,
+          "session": 2226,
+          "ledger": 2954,
+          "deposit": 3273,
+          "table": 244,
+          "sit": 754
+        },
+        "click_to_first_deal_ms": 12265,
+        "click_to_seated_ms": 10480,
+        "table": "7",
+        "page_measured_ms": 10138,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 230,
+          "faucet": 1867,
+          "session": 2292,
+          "ledger": 3032,
+          "deposit": 3131,
+          "table": 220,
+          "sit": 691
+        },
+        "click_to_first_deal_ms": 11848,
+        "click_to_seated_ms": 10067,
+        "table": "7",
+        "page_measured_ms": 9609,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 1,
+          "session login": 303,
+          "faucet": 1939,
+          "session": 2387,
+          "ledger": 2855,
+          "deposit": 3134,
+          "table": 137,
+          "sit": 761
+        },
+        "click_to_first_deal_ms": 11735,
+        "click_to_seated_ms": 9948,
+        "table": "30",
+        "page_measured_ms": 9423,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "login": 0,
+          "TEE check": null,
+          "session login": 385,
+          "faucet": 2361,
+          "session": 3128,
+          "ledger": 3582,
+          "deposit": 2802,
+          "table": 167,
+          "sit": 959
+        },
+        "click_to_first_deal_ms": 15118,
+        "click_to_seated_ms": 12826,
+        "table": "30",
+        "page_measured_ms": 11478,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 2,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 335,
+          "faucet": 2312,
+          "session": 2714,
+          "ledger": 3381,
+          "deposit": 3056,
+          "table": 152,
+          "sit": 611
+        },
+        "click_to_first_deal_ms": 74934,
+        "click_to_seated_ms": 10915,
+        "table": "30",
+        "page_measured_ms": 72580,
+        "pass": false,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 1,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 1,
+          "session login": 335,
+          "faucet": 1919,
+          "session": 2482,
+          "ledger": 2942,
+          "deposit": 2736,
+          "table": 184,
+          "sit": 838
+        },
+        "click_to_first_deal_ms": 13142,
+        "click_to_seated_ms": 11355,
+        "table": "31",
+        "page_measured_ms": 10002,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      },
+      {
+        "run": 2,
+        "setup_steps_ms": {
+          "TEE check": null,
+          "login": 0,
+          "session login": 421,
+          "faucet": 1892,
+          "session": 2476,
+          "ledger": 3237,
+          "deposit": 2707,
+          "table": 209,
+          "sit": 678
+        },
+        "click_to_first_deal_ms": 12465,
+        "click_to_seated_ms": 10660,
+        "table": "30",
+        "page_measured_ms": 10094,
+        "pass": true,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475
+        },
+        "left": true
+      }
+    ],
+    "two_browsers": [
+      {
+        "seated_ms": {
+          "A": 25008,
+          "B": 26719
+        },
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 119,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false,
+          "b_traffic_messages": 1858,
+          "b_traffic_holds_a_cards_account": false,
+          "b_traffic_holds_a_ledger_account": false,
+          "pass": true
+        },
+        "reload": {
+          "stage_before": "betting",
+          "back_in_ms": 3436,
+          "same_hand": true,
+          "cards_back": true,
+          "timer_back": true,
+          "seat_back": true
+        },
+        "result": {
+          "chain": {
+            "hand": 119,
+            "kind": "split",
+            "winners": "0,1",
+            "revealed": "0,1,2"
+          },
+          "A": {
+            "kind": "split",
+            "winners": "0,1"
+          },
+          "B": {
+            "kind": "split",
+            "winners": "0,1"
+          },
+          "both_match_chain": true,
+          "showdown": true
+        },
+        "per_blocked": {
+          "banner_after_ms": 5801,
+          "actions_off": true,
+          "no_fake_state": false,
+          "recovered_ms": 3692,
+          "view_rebuilt": true,
+          "pass": false
+        },
+        "wallets": {
+          "A": "xfdQkLSDdMMxuDwJfaMATB9tBNmD5FccEBC4dsCnxUr",
+          "B": "2vj5MjNngendNeNYAkpoWb4r2EADQMnBtD4GZd1UmPLZ"
+        },
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": false
+      },
+      {
+        "seated_ms": {
+          "A": 26797,
+          "B": 26913
+        },
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 245,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false,
+          "b_traffic_messages": 778,
+          "b_traffic_holds_a_cards_account": false,
+          "b_traffic_holds_a_ledger_account": false,
+          "pass": true
+        },
+        "reload": {
+          "stage_before": "betting",
+          "back_in_ms": 2430,
+          "same_hand": true,
+          "cards_back": true,
+          "timer_back": true,
+          "seat_back": true
+        },
+        "result": {
+          "chain": {
+            "hand": 245,
+            "kind": "showdown",
+            "winners": "0",
+            "revealed": "0,1"
+          },
+          "A": {
+            "kind": "showdown",
+            "winners": "0"
+          },
+          "B": {
+            "kind": "showdown",
+            "winners": "0"
+          },
+          "both_match_chain": true,
+          "showdown": true
+        },
+        "per_blocked": {
+          "banner_after_ms": 3283,
+          "actions_off": true,
+          "no_fake_state": false,
+          "recovered_ms": 1555,
+          "view_rebuilt": true,
+          "pass": false
+        },
+        "wallets": {
+          "A": "EDxmHL4Vpd7UxKnkEYtgnVepRjd97BbNUfYGNZJ2531U",
+          "B": "4jkER1LM5spHuXwjMthxniQUD6ZKkztrpHsHsQRs9VbD"
+        },
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": false
+      },
+      {
+        "seated_ms": {
+          "A": 26160,
+          "B": 26143
+        },
+        "seats": {
+          "A": 1,
+          "B": 0
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 270,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false,
+          "b_traffic_messages": 3575,
+          "b_traffic_holds_a_cards_account": false,
+          "b_traffic_holds_a_ledger_account": false,
+          "pass": true
+        },
+        "reload": {
+          "stage_before": "betting",
+          "back_in_ms": 2335,
+          "same_hand": true,
+          "cards_back": true,
+          "timer_back": true,
+          "seat_back": true
+        },
+        "result": {
+          "chain": {
+            "hand": 270,
+            "kind": "showdown",
+            "winners": "2",
+            "revealed": "0,1,2,3"
+          },
+          "A": {
+            "kind": "showdown",
+            "winners": "2"
+          },
+          "B": {
+            "kind": "showdown",
+            "winners": "2"
+          },
+          "both_match_chain": true,
+          "showdown": true
+        },
+        "per_blocked": {
+          "banner_after_ms": 4793,
+          "actions_off": true,
+          "no_fake_state": true,
+          "recovered_ms": 2820,
+          "view_rebuilt": true,
+          "pass": true
+        },
+        "wallets": {
+          "A": "52xoUjaSTToyVkqjHnnwtjzGgnpt7R8HduPvh2YGdufc",
+          "B": "9sMEQ8g5pWoxtwvUERAB4s2BN4jCNHbiwcpeafn2Pt6s"
+        },
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": true
+      },
+      {
+        "seated_ms": {
+          "A": 25154,
+          "B": 31162
+        },
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 328,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false
+        },
+        "failed": "locator.waitFor: Timeout 30000ms exceeded.",
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": false
+      },
+      {
+        "seated_ms": {
+          "A": 31714,
+          "B": 27744
+        },
+        "seats": {
+          "A": 1,
+          "B": 0
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 333,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false,
+          "b_traffic_messages": 2365,
+          "b_traffic_holds_a_cards_account": false,
+          "b_traffic_holds_a_ledger_account": false,
+          "pass": true
+        },
+        "reload": {
+          "stage_before": "betting",
+          "back_in_ms": 1837,
+          "same_hand": true,
+          "cards_back": true,
+          "timer_back": true,
+          "seat_back": true
+        },
+        "result": {
+          "chain": {
+            "hand": 333,
+            "kind": "showdown",
+            "winners": "2",
+            "revealed": "0,1,2,3"
+          },
+          "A": {
+            "kind": "showdown",
+            "winners": "2"
+          },
+          "B": {
+            "kind": "showdown",
+            "winners": "2"
+          },
+          "both_match_chain": true,
+          "showdown": true
+        },
+        "settle_chip": {
+          "A": {
+            "hand": 333,
+            "says_paid": true,
+            "links_hand_account": true
+          },
+          "B": {
+            "hand": 333,
+            "says_paid": true,
+            "links_hand_account": true
+          },
+          "pass": true
+        },
+        "per_blocked": {
+          "banner_after_ms": 5291,
+          "actions_off": true,
+          "no_fake_state": true,
+          "recovered_ms": 2480,
+          "view_rebuilt": true,
+          "pass": true
+        },
+        "wallets": {
+          "A": "HakdnFpqS9eWfQzmVVpA9vY7KovcnR5x1B8ttZtoY9At",
+          "B": "AFNZBrPf1CwGUWBxWM5nSCPRYK989jwUDZJghFp9oSTd"
+        },
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": true
+      },
+      {
+        "seated_ms": {
+          "A": 39751,
+          "B": 39629
+        },
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "house_full": "shown, nothing spent",
+        "hand": 127,
+        "privacy": {
+          "a_private_bytes_read_by_a": true,
+          "b_reads_a_cards": "nothing",
+          "b_reads_a_ledger": "nothing",
+          "b_view_shows_a_cards_before_showdown": false,
+          "b_traffic_messages": 1346,
+          "b_traffic_holds_a_cards_account": false,
+          "b_traffic_holds_a_ledger_account": false,
+          "pass": true
+        },
+        "reload": {
+          "stage_before": "betting",
+          "back_in_ms": 2340,
+          "same_hand": true,
+          "cards_back": true,
+          "timer_back": true,
+          "seat_back": true
+        },
+        "result": {
+          "chain": {
+            "hand": 127,
+            "kind": "showdown",
+            "winners": "3",
+            "revealed": "0,1,3"
+          },
+          "A": {
+            "kind": "showdown",
+            "winners": "3"
+          },
+          "B": {
+            "kind": "showdown",
+            "winners": "3"
+          },
+          "both_match_chain": true,
+          "showdown": true
+        },
+        "settle_chip": {
+          "A": {
+            "hand": 127,
+            "says_paid": true,
+            "links_hand_account": true
+          },
+          "B": {
+            "hand": 127,
+            "says_paid": true,
+            "links_hand_account": true
+          },
+          "pass": true
+        },
+        "per_blocked": {
+          "banner_after_ms": 5293,
+          "actions_off": true,
+          "no_fake_state": true,
+          "recovered_ms": 2590,
+          "view_rebuilt": true,
+          "pass": true
+        },
+        "wallets": {
+          "A": "5xxErgzpE71KyChpw3VjiMcx6vyw79iFhJiTQqBcgyTn",
+          "B": "BmtUup5EZcHhF4n16nfb8SfRU6zKhjuJbHPG1WT55xnH"
+        },
+        "lamports": {
+          "sponsor": 21368216,
+          "faucet": 1528950
+        },
+        "pass": true
+      }
+    ],
+    "per_blocked": [
+      {
+        "banner_after_ms": 5814,
+        "actions_off": true,
+        "no_fake_state": true,
+        "connection_while_blocked": "unreachable",
+        "recovered_ms": 3871,
+        "view_hand_after": 121,
+        "chain_hand_after": 121,
+        "view_rebuilt": true,
+        "console_errors": 14,
+        "pass": true
+      },
+      {
+        "banner_after_ms": 5810,
+        "actions_off": true,
+        "no_fake_state": true,
+        "connection_while_blocked": "unreachable",
+        "recovered_ms": 875,
+        "view_hand_after": 246,
+        "chain_hand_after": 246,
+        "view_rebuilt": true,
+        "console_errors": 13,
+        "pass": true
+      },
+      {
+        "banner_after_ms": 5869,
+        "actions_off": true,
+        "no_fake_state": true,
+        "connection_while_blocked": "unreachable",
+        "recovered_ms": 815,
+        "view_hand_after": 270,
+        "chain_hand_after": 270,
+        "view_rebuilt": true,
+        "console_errors": 13,
+        "pass": true
+      },
+      {
+        "banner_after_ms": 5822,
+        "actions_off": true,
+        "no_fake_state": true,
+        "connection_while_blocked": "unreachable",
+        "recovered_ms": 668,
+        "view_hand_after": 146,
+        "chain_hand_after": 146,
+        "view_rebuilt": true,
+        "console_errors": 13,
+        "pass": true
+      }
+    ],
+    "create_join_withdraw": [
+      {
+        "create": {
+          "ms": 24526,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 9112,
+            "create table": 6676,
+            "move to the private rollup": 7437,
+            "make the seats private": 1014
+          },
+          "permissions": 255,
+          "host_is_a": true,
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          },
+          "closed": true,
+          "crank_left": false,
+          "pass": true
+        },
+        "withdraw": {
+          "ms": 7367,
+          "message_ok": true,
+          "signature": "4sgJZMYH",
+          "tokens_before": "0",
+          "tokens_after": "0",
+          "arrived": false,
+          "pass": false
+        },
+        "table": "7476030404267135447",
+        "lamports": {
+          "sponsor": 43977497,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "could not leave",
+        "console_errors": [],
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {
+          "ms": 9445,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 297,
+            "create table": 2034,
+            "move to the private rollup": 5755,
+            "make the seats private": 887
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately"
+        },
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "table": "1490472826274392415",
+        "lamports": {
+          "sponsor": 40486122,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {
+          "ms": 10027,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 264,
+            "create table": 2191,
+            "move to the private rollup": 6426,
+            "make the seats private": 939
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately",
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          },
+          "closed": true,
+          "crank_left": false,
+          "pass": true
+        },
+        "withdraw": {
+          "ms": 6899,
+          "message_ok": true,
+          "signature": "45V1jMqU",
+          "tokens_before": "5",
+          "tokens_after": "10",
+          "arrived": true,
+          "pass": true
+        },
+        "table": "3848223322108311289",
+        "lamports": {
+          "sponsor": 43977497,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "create": {
+          "ms": 9456,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 466,
+            "create table": 2050,
+            "move to the private rollup": 5727,
+            "make the seats private": 821
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately",
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          },
+          "closed": true,
+          "crank_left": false,
+          "pass": true
+        },
+        "withdraw": {
+          "ms": 5328,
+          "message_ok": true,
+          "signature": "pasceESg",
+          "tokens_before": "0",
+          "tokens_after": "0",
+          "arrived": false,
+          "pass": false
+        },
+        "table": "6333934698792607433",
+        "lamports": {
+          "sponsor": 55377005,
+          "faucet": 764475
+        },
+        "pass": false
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "failed_at": {
+          "url": "/create",
+          "steps": [
+            "login:done",
+            "create table:running"
+          ],
+          "error": [
+            "this wallet has to wait"
+          ]
+        },
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false
+      },
+      {
+        "create": {
+          "ms": 8939,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 272,
+            "create table": 1969,
+            "move to the private rollup": 5572,
+            "make the seats private": 801
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately",
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          },
+          "closed": true,
+          "crank_left": false,
+          "pass": true
+        },
+        "withdraw": {
+          "ms": 6356,
+          "message_ok": true,
+          "signature": "44d2meSh",
+          "tokens_before": "5",
+          "tokens_after": "10",
+          "arrived": true,
+          "pass": true
+        },
+        "table": "5460634657297046207",
+        "lamports": {
+          "sponsor": 43977497,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "create": {
+          "ms": 10553,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 228,
+            "create table": 1984,
+            "move to the private rollup": 6701,
+            "make the seats private": 1018
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately"
+        },
+        "withdraw": {},
+        "failed": "locator.waitFor: Timeout 120000ms exceeded.",
+        "console_errors": [],
+        "failed_at": {
+          "url": "/t/690146687688577089",
+          "steps": [],
+          "error": []
+        },
+        "table": "690146687688577089",
+        "lamports": {
+          "sponsor": 41189690,
+          "faucet": 0
+        },
+        "pass": false,
+        "why_failed": "browser A had 16.5 test USDC left after the Cash Out run (a seat takes 30) and the faucet gives once an hour, so it could not sit"
+      },
+      {
+        "create": {
+          "ms": 9445,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 209,
+            "create table": 1938,
+            "move to the private rollup": 5752,
+            "make the seats private": 1097
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately",
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          }
+        },
+        "withdraw": {},
+        "failed": "locator.click: Timeout 30000ms exceeded.",
+        "console_errors": [],
+        "failed_at": {
+          "url": "/t/2905388943634767357",
+          "steps": [],
+          "error": []
+        },
+        "table": "2905388943634767357",
+        "lamports": {
+          "sponsor": 41189690,
+          "faucet": 0
+        },
+        "pass": false,
+        "why_failed": "the offer to withdraw, which opens after leaving with winnings, covered the Close table button; tables.ts now closes it first"
+      },
+      {
+        "create": {},
+        "withdraw": {},
+        "failed": "create refused: this wallet has to wait",
+        "console_errors": [],
+        "failed_at": {
+          "url": "/create",
+          "steps": [
+            "login:done",
+            "create table:failed"
+          ],
+          "error": [
+            "this wallet has to wait"
+          ]
+        },
+        "table": null,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false,
+        "why_failed": "the sponsor's limit of two new tables an hour for one wallet"
+      },
+      {
+        "create": {
+          "ms": 9567,
+          "link_holds_only_id": true,
+          "steps_ms": {
+            "login": 386,
+            "create table": 2205,
+            "move to the private rollup": 5745,
+            "make the seats private": 1016
+          },
+          "permissions": 255,
+          "host_is_a": "checked separately",
+          "hand": {
+            "number": 1,
+            "chain_kind": "showdown",
+            "a": "showdown",
+            "b": "showdown",
+            "match": true
+          },
+          "closed": true,
+          "crank_left": false,
+          "pass": true
+        },
+        "withdraw": {
+          "ms": 6843,
+          "message_ok": true,
+          "signature": "kXeB1A5B",
+          "tokens_before": "6",
+          "tokens_after": "11",
+          "arrived": true,
+          "pass": true
+        },
+        "table": "2776247398771994296",
+        "lamports": {
+          "sponsor": 44681065,
+          "faucet": 764475
+        },
+        "pass": true
+      }
+    ],
+    "withdraw": [
+      {
+        "ms_to_paid": 7886,
+        "message_ok": true,
+        "signature_prefix": "45DiK5qD",
+        "page_tokens": {
+          "before": 5,
+          "after": 10
+        },
+        "chain_tokens": {
+          "before": 5,
+          "after": 10
+        },
+        "arrived": true,
+        "lamports": {
+          "sponsor": 3491375,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "ms_to_paid": 6857,
+        "message_ok": true,
+        "signature_prefix": "5qLxKVRA",
+        "page_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "chain_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "arrived": true,
+        "lamports": {
+          "sponsor": 3491375,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "ms_to_paid": 5876,
+        "message_ok": true,
+        "signature_prefix": "3VvXuntk",
+        "page_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "chain_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "arrived": true,
+        "lamports": {
+          "sponsor": 3491375,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "ms_to_paid": 6365,
+        "message_ok": true,
+        "signature_prefix": "2R9XTZ2E",
+        "receipt_wallet_page": {
+          "text_ok": true,
+          "amount_shown": 5,
+          "signature_prefix": "2R9XTZ2E",
+          "tx_link_ok": true,
+          "account_link_ok": true,
+          "chain_status": "finalized",
+          "balance_shown": 15,
+          "balance_chain": 15,
+          "balance_matches_chain": true,
+          "tx_pays_this_wallet": true,
+          "tx_amount": 5,
+          "pass": true
+        },
+        "page_tokens": {
+          "before": 10,
+          "after": 15
+        },
+        "chain_tokens": {
+          "before": 10,
+          "after": 15
+        },
+        "arrived": true,
+        "receipt_table_top_bar": {
+          "text_ok": true,
+          "amount_shown": 1,
+          "signature_prefix": "67NtYRve",
+          "tx_link_ok": true,
+          "account_link_ok": true,
+          "chain_status": "finalized",
+          "balance_shown": 16,
+          "balance_chain": 16,
+          "balance_matches_chain": true,
+          "tx_pays_this_wallet": true,
+          "tx_amount": 1,
+          "pass": true,
+          "ms_to_receipt": 6354
+        },
+        "lamports": {
+          "sponsor": 6982750,
+          "faucet": 0
+        },
+        "pass": true
+      },
+      {
+        "ms_to_paid": 7920,
+        "message_ok": true,
+        "signature_prefix": "2gmJQXUg",
+        "receipt_wallet_page": {
+          "text_ok": true,
+          "amount_shown": 5,
+          "signature_prefix": "2gmJQXUg",
+          "tx_link_ok": true,
+          "account_link_ok": true,
+          "chain_status": "finalized",
+          "balance_shown": 5,
+          "balance_chain": 5,
+          "balance_matches_chain": true,
+          "tx_pays_this_wallet": true,
+          "tx_amount": 5,
+          "pass": true
+        },
+        "page_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "chain_tokens": {
+          "before": 0,
+          "after": 5
+        },
+        "arrived": true,
+        "receipt_table_top_bar": {
+          "text_ok": true,
+          "amount_shown": 1,
+          "signature_prefix": "5GpSgRjm",
+          "tx_link_ok": true,
+          "account_link_ok": true,
+          "chain_status": "finalized",
+          "balance_shown": 6,
+          "balance_chain": 6,
+          "balance_matches_chain": true,
+          "tx_pays_this_wallet": true,
+          "tx_amount": 1,
+          "pass": true,
+          "ms_to_receipt": 8485
+        },
+        "lamports": {
+          "sponsor": 6982750,
+          "faucet": 0
+        },
+        "pass": true
+      }
+    ],
+    "session_expiry": [
+      {
+        "seated_and_dealt_ms": 13312,
+        "prompt_after_ms": 88900,
+        "prompts_before_renew": 1,
+        "renew_ms": 4402,
+        "failed": "page.waitForFunction: Timeout 180000ms exceeded.",
+        "prompts_total": 1,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 11399508,
+          "faucet": 764475
+        },
+        "test_settings": "session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=2"
+      },
+      {
+        "failed": "page.waitForURL: Timeout 120000ms exceeded.",
+        "prompts_total": 0,
+        "console_errors": [
+          "[C] Failed to load resource: net::ERR_CONNECTION_REFUSED"
+        ],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "test_settings": "browser B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "seated_and_dealt_ms": 24636,
+        "topped_up": true,
+        "prompt_after_ms": 94239,
+        "prompts_before_renew": 1,
+        "renew_ms": 3969,
+        "after_renew": {
+          "hand": 138,
+          "seat": 0,
+          "in_last_result": true,
+          "chain_kind_end": 1
+        },
+        "prompts_total": 1,
+        "pass": true,
+        "left": true,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "test_settings": "browser B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "seated_and_dealt_ms": 8860,
+        "prompt_after_ms": 87406,
+        "prompts_before_renew": 1,
+        "failed": "page.waitForFunction: Timeout 90000ms exceeded.",
+        "prompts_total": 2,
+        "console_errors": [
+          "[C] Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+        ],
+        "lamports": {
+          "sponsor": 715400,
+          "faucet": 0
+        },
+        "test_settings": "browser B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-A",
+        "failed": "page.waitForURL: Timeout 120000ms exceeded.",
+        "prompts_total": 0,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 715400,
+          "faucet": 0
+        },
+        "test_settings": "browser web-A reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-B",
+        "seated_and_dealt_ms": 10179,
+        "prompt_after_ms": 87729,
+        "prompts_before_renew": 1,
+        "renew_ms": 3873,
+        "topped_up": true,
+        "after_renew": {
+          "hand": 256,
+          "seat": 0,
+          "in_last_result": true,
+          "chain_kind_end": 1
+        },
+        "prompts_total": 1,
+        "pass": true,
+        "left": true,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-B",
+        "failed": "page.waitForURL: Timeout 120000ms exceeded.",
+        "prompts_total": 0,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 715400,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-B",
+        "failed": "page.waitForURL: Timeout 120000ms exceeded.",
+        "prompts_total": 0,
+        "console_errors": [
+          "[C] Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+        ],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-B",
+        "seated_and_dealt_ms": 8728,
+        "prompt_after_ms": 88367,
+        "prompts_before_renew": 1,
+        "renew_ms": 3566,
+        "topped_up": true,
+        "after_renew": {
+          "hand": 282,
+          "seat": 0,
+          "in_last_result": true,
+          "chain_kind_end": 1
+        },
+        "prompts_total": 1,
+        "pass": true,
+        "left": true,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET=3"
+      },
+      {
+        "browser": "web-B",
+        "seated_and_dealt_ms": 82494,
+        "prompt_after_ms": 87286,
+        "prompts_before_renew": 1,
+        "renew_ms": 4877,
+        "after_renew": {
+          "hand": 140,
+          "seat": 1,
+          "in_last_result": true,
+          "chain_kind_end": 1
+        },
+        "prompts_total": 2,
+        "pass": false,
+        "left": true,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET of 3 or more (6 in the Phase 10 runs)",
+        "why_failed": "renewed and played on, but the prompt showed a second time: a late refusal of the old key marked the new session as expired. Fixed in apps/web/src/chain/source.ts (noteError)"
+      },
+      {
+        "browser": "web-B",
+        "seated_and_dealt_ms": 8527,
+        "prompt_after_ms": 88110,
+        "prompts_before_renew": 1,
+        "renew_ms": 7995,
+        "topped_up": true,
+        "after_renew": {
+          "hand": 151,
+          "seat": 0,
+          "in_last_result": true,
+          "chain_kind_end": 1
+        },
+        "prompts_total": 1,
+        "pass": true,
+        "left": true,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "test_settings": "browser web-B reused; session length 90 s through the test hook; test relayer LIMIT_PER_WALLET of 3 or more (6 in the Phase 10 runs)"
+      }
+    ],
+    "g25_blocked_ledger": [
+      {
+        "run": "g25_blocked_ledger",
+        "ledger_existed_before": false,
+        "stranger_funded": "XZA5RdYjvMDtiozmbGSdA3WJDM4dT3CQZ3uGT9bKXSSgew1moH5WS3q2v6Aiy8x1d5xqfVgjXRUTo2e73LgZdrL",
+        "failed": "Simulation failed. ",
+        "setup_steps": {},
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 354600,
+          "faucet": 0,
+          "throwaway_left": 349600
+        },
+        "note": "Failed in the test, not the app: the throwaway wallet was funded with too little SOL to keep its own rent minimum, so its transfer was refused."
+      },
+      {
+        "run": "g25_blocked_ledger",
+        "ledger_existed_before": false,
+        "stranger_funded": "vGkUVmY6K2mhuzxkkZHTSYiZKCqJABmY9XmtsrSqahb27EnQQba93Dv6mdbGM1SVU8cXYG7J62DqS1DQ3Ww81Lc",
+        "block": "hWEgn7WBv517wmqqbD52E3vcv3mhrMnccK38oyUPEC6yVKWEEeYozAax4d63KSynUEfxXb6r6MvqqT5afE59k73",
+        "blocked_address_lamports": 329600,
+        "note_shown": null,
+        "failed": "page.waitForURL: Timeout 120000ms exceeded.",
+        "setup_steps": {
+          "login": {
+            "state": "done",
+            "ms": 0
+          },
+          "faucet": {
+            "state": "done",
+            "ms": 1824
+          },
+          "ledger": {
+            "state": "failed",
+            "ms": null
+          },
+          "session": {
+            "state": "done",
+            "ms": 2322
+          },
+          "deposit": {
+            "state": "waiting",
+            "ms": null
+          },
+          "session login": {
+            "state": "done",
+            "ms": 251
+          },
+          "table": {
+            "state": "waiting",
+            "ms": null
+          },
+          "sit": {
+            "state": "waiting",
+            "ms": null
+          },
+          "TEE check": {
+            "state": "done",
+            "ms": null
+          }
+        },
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 7292893,
+          "faucet": 764475,
+          "throwaway_left": 334600
+        },
+        "note": "Failed: the client did not recognise the block. A blocked ledger never shows up on the PER, so openLedger gave up with 'the ledger did not reach the PER' instead of the 'blocked' error. Fixed in packages/protocol (WalletFlows.permissionBlocked, BlockedError)."
+      },
+      {
+        "run": "g25_blocked_ledger",
+        "ledger_existed_before": false,
+        "stranger_funded": "5DRLchY8TYWCuNtdTsNhQ37iwL2DnLibakM2g48jZyP1rMWAdGiKmnYsA7SFTCSEfM8iVYBSTDawdEhW4zjkxJZQ",
+        "block": "2surdCoELir4wDCzgNd45fZDqJmGzaoRPonmQ7MKUhwJj5CbPXRHv8SqXTMsHywhdXWBzYs9HA8rrzz6QuSyFRyo",
+        "blocked_address_lamports": 329600,
+        "note_shown": "Someone blocked this new wallet's private account, so we are making you another wallet. Nothing was lost.",
+        "click_to_first_deal_ms": 16798,
+        "new_burner": true,
+        "left": true,
+        "pass": true,
+        "lamports": {
+          "sponsor": 11739108,
+          "faucet": 1528950,
+          "throwaway_left": 334600
+        },
+        "note": "The client now checks the permission address on base before the sponsor pays for a ledger, so the blocked burner cost no ledger rent. The faucet had already sent it test USDC (it runs in parallel); that test USDC stays with the abandoned burner."
+      },
+      {
+        "run": "g25_blocked_ledger",
+        "ledger_existed_before": false,
+        "stranger_funded": "5JMYpd1LsoMMspgktPLhgScAAgfM1qgMVEYDmQGym3xhuvAZAgGjbjyDJz3Pduq6tkLcVcoU85L6itMMrn3rjDy2",
+        "block": "3sNehqoyUvyBq2cU4YBZ9dAWobz2p1DuQ8MukWvwNCb5xukyQKzeE8rNZpo82XWZg3adzaUrdV4xzjkLpShajwvG",
+        "blocked_address_lamports": 329600,
+        "note_shown": "Someone blocked this new wallet's private account, so we are making you another wallet. Nothing was lost.",
+        "click_to_first_deal_ms": 15852,
+        "new_burner": true,
+        "blocked_burner_got_a_ledger": false,
+        "new_burner_ledger_on_base": true,
+        "left": true,
+        "pass": true,
+        "lamports": {
+          "sponsor": 11739108,
+          "faucet": 1528950,
+          "throwaway_left": 334600
+        }
+      }
+    ],
+    "spectator_and_browser_privacy": [
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 227,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,2,3",
+            "winners": "3",
+            "folded": "",
+            "mucked": ""
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/7": {
+            "bytes": 9644,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9659,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16753,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15357,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13424,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "failed": "page.evaluate: ReferenceError: __name is not defined\n    at eval (eval at evaluate (:377:30), <anonymous>:1:21)\n    at UtilityScript.evaluate (<anonymous>:379:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
+        "fixture_snapshots": 11,
+        "lamports": {
+          "sponsor": -1390800,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "spectator_screen": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": false,
+          "logs": false,
+          "tee_button": false
+        },
+        "all_pass": false
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 229,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1",
+            "winners": "1",
+            "folded": "2,3",
+            "mucked": ""
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "failed": "bots_killed: the hand did not settle"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 232,
+            "kind": "showdown",
+            "dealt_in": "0,1,3",
+            "revealed": "0,3",
+            "winners": "0",
+            "folded": "1",
+            "mucked": ""
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 233,
+            "kind": "split",
+            "dealt_in": "0,1,2,3",
+            "revealed": "2,3",
+            "winners": "2,3",
+            "folded": "",
+            "mucked": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/7": {
+            "bytes": 9644,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9659,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16753,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15357,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13424,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 120,
+          "ws_frames": 1634,
+          "bodies": 192,
+          "secrets_known": 9,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "output_after_kill": [
+            {
+              "bytes": 137,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            },
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 129271,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 55
+          },
+          "bot-2.log": {
+            "bytes": 126338,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 57
+          },
+          "bot-signer.log": {
+            "bytes": 8851,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 127805,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 2296,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 1313,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 6544,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 1096,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 448,
+          "hidden_faces": 4,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 1,
+          "stages": [
+            "waiting",
+            "betting",
+            "window",
+            "foldWin",
+            "showdown"
+          ],
+          "results": [
+            {
+              "hand": 228,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 229,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 231,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 232,
+              "result": "showdown",
+              "shown": "0,3"
+            },
+            {
+              "hand": 233,
+              "result": "split",
+              "shown": "2,3"
+            }
+          ]
+        },
+        "spectator_followed": [
+          {
+            "hand": 229,
+            "chain": "showdown",
+            "chain_revealed": "0,1",
+            "screen": {
+              "hand": 229,
+              "result": "showdown",
+              "shown": "0,1"
+            }
+          },
+          {
+            "screen": null
+          },
+          {
+            "hand": 232,
+            "chain": "showdown",
+            "chain_revealed": "0,3",
+            "screen": {
+              "hand": 232,
+              "result": "showdown",
+              "shown": "0,3"
+            }
+          },
+          {
+            "hand": 233,
+            "chain": "split",
+            "chain_revealed": "2,3",
+            "screen": {
+              "hand": 233,
+              "result": "split",
+              "shown": "2,3"
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 134,
+          "ws_frames": 6033,
+          "bodies": 185,
+          "secrets_known": 22,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 107,
+          "ws_frames": 6032,
+          "bodies": 164,
+          "secrets_known": 22,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 35,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectators": true,
+          "spectator_screen": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": false
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 235,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,2,3",
+            "winners": "2",
+            "folded": "",
+            "mucked": ""
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "failed": "bots_killed: the hand did not settle (last state none, hand null)"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/7": {
+            "bytes": 9644,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9659,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16753,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15357,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13424,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 176,
+          "ws_frames": 4250,
+          "bodies": 304,
+          "secrets_known": 9,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "output_after_kill": [
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ],
+          "restarted": true,
+          "output_after_restart": [
+            {
+              "bytes": 167,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 167,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 133182,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 58
+          },
+          "bot-2.log": {
+            "bytes": 129941,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 61
+          },
+          "bot-signer.log": {
+            "bytes": 9089,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 128036,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 2296,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 1313,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 6973,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 1096,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "failed": "fold_win: the hand did not settle (last state none, hand null)",
+        "fixture_snapshots": 11,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectator_screen": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": false
+        },
+        "all_pass": false
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 239,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,3",
+            "winners": "3",
+            "not_revealed": "2"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "hand": 240,
+            "kind": "foldWin",
+            "dealt_in": "0,2,3",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,2,3"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 243,
+            "kind": "foldWin",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,1"
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 244,
+            "kind": "void",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "",
+            "not_revealed": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/7": {
+            "bytes": 9644,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9659,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16753,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15357,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13424,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 119,
+          "ws_frames": 1996,
+          "bodies": 189,
+          "secrets_known": 12,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "at": "betting-preflop",
+          "bot-1": "killed (SIGKILL)",
+          "bot-2": "killed (SIGKILL)",
+          "output_after_kill": [
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            },
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            }
+          ],
+          "restarted": true,
+          "output_after_restart": [
+            {
+              "bytes": 242,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 242,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 135516,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 62
+          },
+          "bot-2.log": {
+            "bytes": 132897,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 66
+          },
+          "bot-signer.log": {
+            "bytes": 9565,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 128099,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 2296,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 1313,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 6973,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 1096,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 377,
+          "hidden_faces": 8,
+          "faces_seen": 172,
+          "faces_not_public": 0,
+          "faces_from_last_hand_while_leaving": 0,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 0,
+          "stages": [
+            "waiting",
+            "betting",
+            "window",
+            "showdown",
+            "foldWin",
+            "void"
+          ],
+          "results": [
+            {
+              "hand": 238,
+              "result": "showdown",
+              "shown": "0,3"
+            },
+            {
+              "hand": 239,
+              "result": "showdown",
+              "shown": "0,1,3"
+            },
+            {
+              "hand": 240,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 241,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 242,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 243,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 244,
+              "result": "void",
+              "shown": ""
+            }
+          ]
+        },
+        "spectator_followed": [
+          {
+            "hand": 239,
+            "chain": "showdown",
+            "chain_revealed": "0,1,3",
+            "screen": {
+              "hand": 239,
+              "result": "showdown",
+              "shown": "0,1,3"
+            }
+          },
+          {
+            "hand": 240,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 240,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 243,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 243,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 244,
+            "chain": "void",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 244,
+              "result": "void",
+              "shown": ""
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 130,
+          "ws_frames": 5543,
+          "bodies": 180,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 96,
+          "ws_frames": 5542,
+          "bodies": 146,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 30,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectators": true,
+          "spectator_screen": true,
+          "followed_showdown_foldwin_void": true,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": true
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 273,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,2,3",
+            "winners": "2",
+            "not_revealed": "1"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "failed": "bots_killed: the hand did not settle (last state waiting, hand null)"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": "not tested (no web pid)",
+          "/t/7": {
+            "bytes": 9759,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9774,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16900,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15472,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13539,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": "not tested"
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 206,
+          "ws_frames": 3514,
+          "bodies": 364,
+          "secrets_known": 12,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 2,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 4,
+          "hosts": [
+            "127.0.0.1:8787",
+            "127.0.0.1:8788",
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "output_after_kill": [
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 9296,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 17
+          },
+          "bot-2.log": {
+            "bytes": 8269,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 14
+          },
+          "bot-signer.log": {
+            "bytes": 2708,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 1015,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 1833,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 106,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "launcher.log": {
+            "bytes": 237,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "progress.log": {
+            "bytes": 5019,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 6776,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-build-hooks.log": {
+            "bytes": 870,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-dev.log": {
+            "bytes": 92757,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 150,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "failed": "fold_win: the hand did not settle (last state waiting, hand null)",
+        "fixture_snapshots": 11,
+        "lamports": {
+          "sponsor": 8597908,
+          "faucet": 764475,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectator_screen": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": false
+        },
+        "all_pass": false
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": "not tested (no web pid)",
+          "/t/7": {
+            "bytes": 9759,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9774,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16900,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15472,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13539,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": "not tested"
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "failed": "TimeoutError: locator.getAttribute: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('live-table')\u001b[22m\n",
+        "fixture_snapshots": 0,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "spectator_screen": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": false,
+          "logs": false,
+          "tee_button": false
+        },
+        "all_pass": false
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 284,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,3",
+            "winners": "3",
+            "not_revealed": "2"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "hand": 285,
+            "kind": "foldWin",
+            "dealt_in": "0,2,3",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,2,3"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 288,
+            "kind": "foldWin",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,1"
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 289,
+            "kind": "void",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "",
+            "not_revealed": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": "not tested (no web pid)",
+          "/t/7": {
+            "bytes": 9759,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9774,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16900,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15472,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13539,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": "not tested"
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 120,
+          "ws_frames": 2155,
+          "bodies": 191,
+          "secrets_known": 12,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 1,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "at": "betting-preflop",
+          "bot-1": "killed (SIGKILL)",
+          "bot-2": "killed (SIGKILL)",
+          "output_after_kill": [
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            },
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 14356,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 29
+          },
+          "bot-2.log": {
+            "bytes": 14670,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 26
+          },
+          "bot-signer.log": {
+            "bytes": 3943,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 1397,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 1963,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 159,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "launcher.log": {
+            "bytes": 532,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "progress.log": {
+            "bytes": 8434,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 8067,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-build-hooks.log": {
+            "bytes": 870,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-dev.log": {
+            "bytes": 92757,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 150,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 402,
+          "hidden_faces": 8,
+          "faces_seen": 138,
+          "faces_not_public": 0,
+          "faces_from_last_hand_while_leaving": 0,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 0,
+          "stages": [
+            "waiting",
+            "betting",
+            "window",
+            "showdown",
+            "foldWin",
+            "void"
+          ],
+          "results": [
+            {
+              "hand": 283,
+              "result": "showdown",
+              "shown": "0,3"
+            },
+            {
+              "hand": 284,
+              "result": "showdown",
+              "shown": "0,1,3"
+            },
+            {
+              "hand": 285,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 286,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 287,
+              "result": "void",
+              "shown": ""
+            },
+            {
+              "hand": 288,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 289,
+              "result": "void",
+              "shown": ""
+            }
+          ]
+        },
+        "spectator_followed": [
+          {
+            "hand": 284,
+            "chain": "showdown",
+            "chain_revealed": "0,1,3",
+            "screen": {
+              "hand": 284,
+              "result": "showdown",
+              "shown": "0,1,3"
+            }
+          },
+          {
+            "hand": 285,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 285,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 288,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 288,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 289,
+            "chain": "void",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 289,
+              "result": "void",
+              "shown": ""
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 133,
+          "ws_frames": 5670,
+          "bodies": 184,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 98,
+          "ws_frames": 5672,
+          "bodies": 150,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 30,
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectators": true,
+          "spectator_screen": true,
+          "followed_showdown_foldwin_void": true,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": true
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "7",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 347,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,3",
+            "winners": "3",
+            "not_revealed": "2"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "hand": 348,
+            "kind": "foldWin",
+            "dealt_in": "0,2,3",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,2,3"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 351,
+            "kind": "foldWin",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,1"
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 352,
+            "kind": "void",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "",
+            "not_revealed": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/7": {
+            "bytes": 9759,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/7?watch=1": {
+            "bytes": 9774,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 16900,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15472,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 13768,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 160,
+          "ws_frames": 2316,
+          "bodies": 271,
+          "secrets_known": 12,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 1,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 4,
+          "hosts": [
+            "127.0.0.1:8787",
+            "127.0.0.1:8788",
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "at": "betting-preflop",
+          "bot-1": "killed (SIGKILL)",
+          "bot-2": "killed (SIGKILL)",
+          "output_after_kill": [
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            },
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            }
+          ],
+          "restarted": true,
+          "output_after_restart": [
+            {
+              "bytes": 242,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 242,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 10656,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 21
+          },
+          "bot-2.log": {
+            "bytes": 11414,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 21
+          },
+          "bot-signer.log": {
+            "bytes": 2663,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 907,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 1115,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 53,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "progress.log": {
+            "bytes": 6271,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 5761,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-build.log": {
+            "bytes": 1121,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 810,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 411,
+          "hidden_faces": 18,
+          "faces_seen": 210,
+          "faces_not_public": 0,
+          "faces_from_last_hand_while_leaving": 0,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 0,
+          "stages": [
+            "waiting",
+            "betting",
+            "window",
+            "showdown",
+            "foldWin",
+            "void"
+          ],
+          "results": [
+            {
+              "hand": 346,
+              "result": "showdown",
+              "shown": "0,2,3"
+            },
+            {
+              "hand": 347,
+              "result": "showdown",
+              "shown": "0,1,3"
+            },
+            {
+              "hand": 348,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 349,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 350,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 351,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 352,
+              "result": "void",
+              "shown": ""
+            }
+          ]
+        },
+        "spectator_settle_chip": {
+          "hands": [
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352
+          ],
+          "bad_links": 0
+        },
+        "spectator_followed": [
+          {
+            "hand": 347,
+            "chain": "showdown",
+            "chain_revealed": "0,1,3",
+            "screen": {
+              "hand": 347,
+              "result": "showdown",
+              "shown": "0,1,3"
+            }
+          },
+          {
+            "hand": 348,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 348,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 351,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 351,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 352,
+            "chain": "void",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 352,
+              "result": "void",
+              "shown": ""
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 126,
+          "ws_frames": 5630,
+          "bodies": 170,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 101,
+          "ws_frames": 5633,
+          "bodies": 156,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 30,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectators": true,
+          "spectator_screen": true,
+          "settle_chip": true,
+          "followed_showdown_foldwin_void": true,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": true
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "30",
+        "hands": [],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": "not tested (no web pid)",
+          "/t/30": {
+            "bytes": 10259,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/30?watch=1": {
+            "bytes": 10274,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 18249,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15720,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 14016,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": "not tested"
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "failed": "showdown: the hand did not settle (last state waiting, hand null)",
+        "fixture_snapshots": 0,
+        "lamports": {
+          "sponsor": 10684108,
+          "faucet": 764475,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "spectator_screen": false,
+          "settle_chip": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": false,
+          "logs": false,
+          "tee_button": false
+        },
+        "all_pass": false,
+        "why_failed": "browser B was still sat out from the failed mobile run and the script never pressed Sit in; fixed in spectate.ts. This failed run had also emptied the recorded unit-test fixture; the original was put back and the script now writes it only after a run that did not fail"
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "30",
+        "hands": [],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/30": {
+            "bytes": 10259,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/30?watch=1": {
+            "bytes": 10274,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 18249,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15720,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 14016,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "failed": "showdown: the hand did not settle (last state capture, hand null)",
+        "fixture_snapshots": 0,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "spectator_screen": false,
+          "settle_chip": false,
+          "followed_showdown_foldwin_void": false,
+          "ssr": true,
+          "bot_kill_output": false,
+          "logs": false,
+          "tee_button": false
+        },
+        "all_pass": false,
+        "why_failed": "hands were being dealt, but never with both of the script's players. Probable, not proven: a short stack that the script's own player never topped up; spectate.ts now does"
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "30",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 171,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1,2",
+            "winners": "1",
+            "not_revealed": "3"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "hand": 172,
+            "kind": "foldWin",
+            "dealt_in": "0,2,3",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,2,3"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 175,
+            "kind": "foldWin",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,1"
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 176,
+            "kind": "void",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "",
+            "not_revealed": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/30": {
+            "bytes": 10259,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/30?watch=1": {
+            "bytes": 10274,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 18249,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15720,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 14016,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 93,
+          "ws_frames": 1042,
+          "bodies": 133,
+          "secrets_known": 9,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 1,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "127.0.0.1:8791",
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": [
+            "127.0.0.1:8791"
+          ]
+        },
+        "bot_kill": {
+          "at": "betting-preflop",
+          "bot-1": "killed (SIGKILL)",
+          "bot-2": "killed (SIGKILL)",
+          "output_after_kill": [
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 0,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ],
+          "restarted": true,
+          "output_after_restart": [
+            {
+              "bytes": 243,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 243,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 67322,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 126
+          },
+          "bot-2.log": {
+            "bytes": 68492,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 126
+          },
+          "bot-signer.log": {
+            "bytes": 13029,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 6048,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 3998,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 265,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "moments.log": {
+            "bytes": 27005,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "progress.log": {
+            "bytes": 40043,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 16742,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-build.log": {
+            "bytes": 1454,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 5389,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 255,
+          "hidden_faces": 8,
+          "faces_seen": 92,
+          "faces_not_public": 0,
+          "faces_from_last_hand_while_leaving": 0,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 0,
+          "stages": [
+            "waiting",
+            "betting",
+            "foldWin",
+            "window",
+            "showdown",
+            "void"
+          ],
+          "results": [
+            {
+              "hand": 170,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 171,
+              "result": "showdown",
+              "shown": "0,1,2"
+            },
+            {
+              "hand": 172,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 174,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 175,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 176,
+              "result": "void",
+              "shown": ""
+            }
+          ]
+        },
+        "spectator_settle_chip": {
+          "hands": [
+            170,
+            171,
+            172,
+            174,
+            175,
+            176
+          ],
+          "bad_links": 0
+        },
+        "spectator_followed": [
+          {
+            "hand": 171,
+            "chain": "showdown",
+            "chain_revealed": "0,1,2",
+            "screen": {
+              "hand": 171,
+              "result": "showdown",
+              "shown": "0,1,2"
+            }
+          },
+          {
+            "hand": 172,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 172,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 175,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 175,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 176,
+            "chain": "void",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 176,
+              "result": "void",
+              "shown": ""
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 115,
+          "ws_frames": 3830,
+          "bodies": 138,
+          "secrets_known": 31,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 86,
+          "ws_frames": 3858,
+          "bodies": 122,
+          "secrets_known": 31,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 29,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": false,
+          "spectators": true,
+          "spectator_screen": true,
+          "settle_chip": true,
+          "followed_showdown_foldwin_void": true,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": false,
+        "why_failed": "the only finding is a host missing from the script's allow list: our own moments service (127.0.0.1:8791). All secret counts are 0. The list now has both newer services"
+      },
+      {
+        "kind": "spectator and browser privacy",
+        "table": "30",
+        "hands": [
+          {
+            "plan": "showdown, with B's browser and the bots",
+            "hand": 178,
+            "kind": "showdown",
+            "dealt_in": "0,1,2,3",
+            "revealed": "0,1",
+            "winners": "0",
+            "not_revealed": "2,3"
+          },
+          {
+            "plan": "house bots killed mid-hand",
+            "hand": 179,
+            "kind": "showdown",
+            "dealt_in": "0,2,3",
+            "revealed": "0",
+            "winners": "0",
+            "not_revealed": "2,3"
+          },
+          {
+            "plan": "fold win: C folds",
+            "hand": 182,
+            "kind": "foldWin",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "0",
+            "not_revealed": "0,1"
+          },
+          {
+            "plan": "void: nobody reveals",
+            "hand": 183,
+            "kind": "void",
+            "dealt_in": "0,1",
+            "revealed": "",
+            "winners": "",
+            "not_revealed": "0,1"
+          }
+        ],
+        "notes": [],
+        "ssr": {
+          "outbound_connections_before": 0,
+          "/t/30": {
+            "bytes": 10259,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/t/30?watch=1": {
+            "bytes": 10274,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/play": {
+            "bytes": 18249,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/live": {
+            "bytes": 15720,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "/lobby": {
+            "bytes": 14016,
+            "chain_state_in_html": false,
+            "token_text": false,
+            "secrets": 0
+          },
+          "outbound_connections_after": 0
+        },
+        "spectator_open": {
+          "from_lobby": true,
+          "spectator_attr": "1",
+          "sound_off_by_default": true,
+          "hero_or_actions": 0,
+          "from_link": true
+        },
+        "privacy_B_seat": 1,
+        "privacy_B": {
+          "requests": 137,
+          "ws_frames": 3050,
+          "bodies": 221,
+          "secrets_known": 12,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 1,
+            "session_keys": 0,
+            "idb_databases": 1,
+            "idb_records": 4
+          },
+          "own_tokens_seen": 3,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 6,
+          "relayer_requests": 0,
+          "hosts": [
+            "127.0.0.1:8791",
+            "api.devnet.solana.com",
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "bot_kill": {
+          "at": "betting-preflop",
+          "bot-1": "killed (SIGKILL)",
+          "bot-2": "killed (SIGKILL)",
+          "output_after_kill": [
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            },
+            {
+              "bytes": 51,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 1
+            }
+          ],
+          "restarted": true,
+          "output_after_restart": [
+            {
+              "bytes": 243,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            },
+            {
+              "bytes": 243,
+              "known_secrets": 0,
+              "hex_32_byte_runs": 0,
+              "base64_32_or_64_byte_runs": 0,
+              "byte_arrays": 0,
+              "words": 0
+            }
+          ]
+        },
+        "log_scan": {
+          "bot-1.log": {
+            "bytes": 68942,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 129
+          },
+          "bot-2.log": {
+            "bytes": 70352,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 129
+          },
+          "bot-signer.log": {
+            "bytes": 13269,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "crank.log": {
+            "bytes": 6048,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "faucet.log": {
+            "bytes": 3998,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "health.log": {
+            "bytes": 265,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "moments.log": {
+            "bytes": 27902,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "progress.log": {
+            "bytes": 41549,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "sponsor.log": {
+            "bytes": 16742,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web-build.log": {
+            "bytes": 1454,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          },
+          "web.log": {
+            "bytes": 5389,
+            "known_secrets": 0,
+            "hex_32_byte_runs": 0,
+            "base64_32_or_64_byte_runs": 0,
+            "byte_arrays": 0,
+            "words": 0
+          }
+        },
+        "spectator_screen": {
+          "samples": 497,
+          "hidden_faces": 8,
+          "faces_seen": 194,
+          "faces_not_public": 0,
+          "faces_from_last_hand_while_leaving": 0,
+          "hero_or_action_bar": 0,
+          "shown_before_reveal": 0,
+          "stages": [
+            "waiting",
+            "betting",
+            "window",
+            "showdown",
+            "foldWin",
+            "void"
+          ],
+          "results": [
+            {
+              "hand": 177,
+              "result": "showdown",
+              "shown": "0,2,3"
+            },
+            {
+              "hand": 178,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 179,
+              "result": "showdown",
+              "shown": "0"
+            },
+            {
+              "hand": 180,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 181,
+              "result": "showdown",
+              "shown": "0,1"
+            },
+            {
+              "hand": 182,
+              "result": "foldWin",
+              "shown": ""
+            },
+            {
+              "hand": 183,
+              "result": "void",
+              "shown": ""
+            }
+          ]
+        },
+        "spectator_settle_chip": {
+          "hands": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183
+          ],
+          "bad_links": 0
+        },
+        "spectator_followed": [
+          {
+            "hand": 178,
+            "chain": "showdown",
+            "chain_revealed": "0,1",
+            "screen": {
+              "hand": 178,
+              "result": "showdown",
+              "shown": "0,1"
+            }
+          },
+          {
+            "hand": 179,
+            "chain": "showdown",
+            "chain_revealed": "0",
+            "screen": {
+              "hand": 179,
+              "result": "showdown",
+              "shown": "0"
+            }
+          },
+          {
+            "hand": 182,
+            "chain": "foldWin",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 182,
+              "result": "foldWin",
+              "shown": ""
+            }
+          },
+          {
+            "hand": 183,
+            "chain": "void",
+            "chain_revealed": "",
+            "screen": {
+              "hand": 183,
+              "result": "void",
+              "shown": ""
+            }
+          }
+        ],
+        "privacy_spectator_lobby": {
+          "requests": 166,
+          "ws_frames": 7589,
+          "bodies": 240,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "privacy_spectator_link": {
+          "requests": 124,
+          "ws_frames": 7588,
+          "bodies": 198,
+          "secrets_known": 39,
+          "secrets_in_traffic": 0,
+          "secrets_in_dom": 0,
+          "secrets_in_console": 0,
+          "secrets_in_storage": 0,
+          "storage": {
+            "local_keys": 0,
+            "session_keys": 0,
+            "idb_databases": 0,
+            "idb_records": 0
+          },
+          "own_tokens_seen": 0,
+          "token_in_page_url": false,
+          "token_in_referer": false,
+          "token_in_storage": false,
+          "token_in_dom": false,
+          "token_in_console": false,
+          "login_requests": 0,
+          "relayer_requests": 0,
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000"
+          ],
+          "other_hosts": []
+        },
+        "tee_button": {
+          "state": "verified",
+          "hosts": [
+            "devnet-tee.magicblock.app",
+            "localhost:3000",
+            "pccs.phala.network"
+          ],
+          "login_requests": 0
+        },
+        "fixture_snapshots": 37,
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0,
+          "privacy_payer": 1430800
+        },
+        "pass": {
+          "browser_B": true,
+          "spectators": true,
+          "spectator_screen": true,
+          "settle_chip": true,
+          "followed_showdown_foldwin_void": true,
+          "ssr": true,
+          "bot_kill_output": true,
+          "logs": true,
+          "tee_button": true
+        },
+        "all_pass": true
+      }
+    ],
+    "phase10_a11y": [
+      {
+        "keyboard_hand": {
+          "keys_pressed": [
+            "1:c",
+            "1:r",
+            "2:f"
+          ],
+          "announced": [
+            "Your turn",
+            "Open price captured at 150.39",
+            "Flop captured at 151.02, +0.420%",
+            "Hand 1 over: You win, you take 1.9",
+            "Your turn",
+            "Hand 2 over: Kip (bot) wins"
+          ],
+          "turn_announced": true,
+          "result_announced": true,
+          "keys_used": "cfr",
+          "transform_animations_seen": [],
+          "sound_on_by_default": false
+        },
+        "contrast_failures": 0,
+        "focus_without_ring": {},
+        "pass": true,
+        "pixel_contrast_failures": 0,
+        "axe_undecided": 757,
+        "pixel_checked": 738,
+        "contrast_list": [],
+        "pixel_contrast_list": [],
+        "scope": "local: practice table (mock engine) and static pages on a local build; no chain"
+      },
+      {
+        "keyboard_hand": {
+          "keys_pressed": [
+            "1:c",
+            "1:r",
+            "3:f"
+          ],
+          "announced": [
+            "Your turn",
+            "Open price captured at 149.78",
+            "Flop captured at 149.24, −0.363%",
+            "Hand 1 over: You win, you take 1.9",
+            "Hand 2 over: You win, you take 1",
+            "Your turn",
+            "Hand 3 over: Kip (bot) wins"
+          ],
+          "turn_announced": true,
+          "result_announced": true,
+          "keys_used": "cfr",
+          "transform_animations_seen": [],
+          "sound_on_by_default": false
+        },
+        "contrast_failures": 0,
+        "focus_without_ring": {},
+        "pass": true,
+        "pixel_contrast_failures": 0,
+        "axe_undecided": 721,
+        "pixel_checked": 697,
+        "contrast_list": [],
+        "pixel_contrast_list": [],
+        "scope": "local: practice table (mock engine) and static pages on a local build; no chain"
+      }
+    ],
+    "phase10_layout": [
+      {
+        "what": "practice table layout (no chain)",
+        "sizes": {
+          "360x640 portrait": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          },
+          "360x640 landscape": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          },
+          "390x844 portrait": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          },
+          "390x844 landscape": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          },
+          "412x915 portrait": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          },
+          "412x915 landscape": {
+            "at_turn": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "fairness_open": {
+              "problems": [],
+              "targets": 7,
+              "smallest": 48
+            },
+            "console_errors": 0,
+            "pass": true
+          }
+        },
+        "frames": {
+          "360x640 portrait": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          },
+          "360x640 landscape": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          },
+          "390x844 portrait": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          },
+          "390x844 landscape": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          },
+          "412x915 portrait": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          },
+          "412x915 landscape": {
+            "checked": 24,
+            "problems": [],
+            "pass": true
+          }
+        },
+        "pages": {
+          "/": "no sideways scroll",
+          "/lobby": "no sideways scroll",
+          "/wallet": "no sideways scroll",
+          "/rules": "no sideways scroll",
+          "/live": "no sideways scroll",
+          "/create": "no sideways scroll",
+          "/missions": "no sideways scroll",
+          "/profile": "no sideways scroll",
+          "/leaderboard": "no sideways scroll",
+          "/locker": "no sideways scroll"
+        },
+        "desktop": {
+          "stage": true,
+          "phone_layout": false
+        },
+        "pass": true,
+        "scope": "local: practice table (mock engine) and static pages on a local build; no chain"
+      }
+    ],
+    "phase10_tutorial": [
+      {
+        "offered_first_visit": true,
+        "phone_touch": {
+          "steps_seen": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "final"
+          ],
+          "layout_problems": [],
+          "enabled_buttons_on_your_turn": [
+            1
+          ],
+          "final_shown": true,
+          "play_link": "/live",
+          "console_errors": 11,
+          "requests_outside_app": [
+            "devnet-tee.magicblock.app",
+            "api.devnet.solana.com"
+          ],
+          "pass": true
+        },
+        "offered_again_after": false,
+        "rules_link": "/tutorial",
+        "keyboard_reduced_motion": {
+          "steps_seen": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "final"
+          ],
+          "focus_moves_to_each_bubble": true,
+          "transform_animations_running_at_end": 0,
+          "console_errors": 0,
+          "requests_outside_app": [],
+          "pass": true
+        },
+        "skipped": {
+          "at_step": "3",
+          "back_on": "/",
+          "mark": "skipped",
+          "requests_outside_app": [],
+          "pass": true
+        },
+        "tutorial_page_offline": true,
+        "pass": true,
+        "scope": "local: practice table (mock engine) and static pages on a local build; no chain"
+      },
+      {
+        "offered_first_visit": true,
+        "phone_touch": {
+          "steps_seen": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "final"
+          ],
+          "layout_problems": [],
+          "enabled_buttons_on_your_turn": [
+            1
+          ],
+          "final_shown": true,
+          "play_link": "/live",
+          "console_errors": 11,
+          "requests_outside_app": [
+            "devnet-tee.magicblock.app",
+            "api.devnet.solana.com"
+          ],
+          "pass": true
+        },
+        "offered_again_after": false,
+        "rules_link": "/tutorial",
+        "keyboard_reduced_motion": {
+          "steps_seen": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "final"
+          ],
+          "focus_moves_to_each_bubble": true,
+          "transform_animations_running_at_end": 0,
+          "console_errors": 0,
+          "requests_outside_app": [],
+          "pass": true
+        },
+        "skipped": {
+          "at_step": "3",
+          "back_on": "/",
+          "mark": "skipped",
+          "requests_outside_app": [],
+          "pass": true
+        },
+        "tutorial_page_offline": true,
+        "pass": true
+      }
+    ],
+    "phase10_live": [
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 265,
+          "result": "showdown",
+          "on_chain_view_hand": 265,
+          "bots_labelled": 2,
+          "turns_checked": 6,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "desktop": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c"
+          ],
+          "hand": 266,
+          "result": "showdown",
+          "on_chain_view_hand": 266,
+          "bots_labelled": 2,
+          "stage_layout": true,
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "keyboard_reduced_motion": {
+          "actions": [
+            "c",
+            "r",
+            "c"
+          ],
+          "hand": 267,
+          "result": "foldWin",
+          "on_chain_view_hand": 267,
+          "bots_labelled": 2,
+          "keys_pressed": [
+            "c",
+            "r",
+            "f"
+          ],
+          "folded_with_f": true,
+          "turn_announced": true,
+          "result_announced": true,
+          "announced": [
+            "Your turn",
+            "Your turn",
+            "Hand 267 over: Bot 3 (bot) wins"
+          ],
+          "transform_animations_seen": [],
+          "left_seat": true,
+          "console_errors": 0,
+          "console_error_lines": [],
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": true,
+        "scope": "devnet: live table 7 with the local relayer, from one machine"
+      },
+      {
+        "failed": "page.waitForFunction: Timeout 180000ms exceeded.",
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": false
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 334,
+          "result": "showdown",
+          "on_chain_view_hand": 334,
+          "bots_labelled": 2,
+          "turns_checked": 5,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [
+              "tap target 103x24: view on-chain",
+              "overlap banners0 / dock0 (340x74)",
+              "overlap banners0 / button0 (108x52)",
+              "overlap banners0 / button1 (108x52)",
+              "overlap banners0 / button2 (108x52)"
+            ],
+            "smallest_target_px": 24,
+            "settle_chip": true,
+            "pass": false
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": false
+        },
+        "desktop": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 335,
+          "result": "showdown",
+          "on_chain_view_hand": 335,
+          "bots_labelled": 2,
+          "stage_layout": true,
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "keyboard_reduced_motion": {
+          "actions": [
+            "c",
+            "r",
+            "c"
+          ],
+          "hand": 337,
+          "result": "foldWin",
+          "on_chain_view_hand": 337,
+          "bots_labelled": 2,
+          "keys_pressed": [
+            "c",
+            "r",
+            "f"
+          ],
+          "folded_with_f": true,
+          "turn_announced": true,
+          "result_announced": true,
+          "announced": [
+            "Your turn",
+            "Open price captured at 59.43",
+            "Flop captured at 59.43, +0.007%",
+            "Turn captured at 59.43, +0.004%",
+            "Close captured at 59.42, −0.016%",
+            "Hand 336 over: Bot 3 (bot) wins",
+            "Your turn",
+            "Hand 337 over: Bot 4 (bot) wins"
+          ],
+          "transform_animations_seen": [],
+          "left_seat": true,
+          "console_errors": 0,
+          "console_error_lines": [],
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": false
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 339,
+          "result": "split",
+          "on_chain_view_hand": 339,
+          "bots_labelled": 2,
+          "turns_checked": 7,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [
+              "dock0 outside the screen (10,442,403,516)",
+              "button2 outside the screen (277,524,403,576)"
+            ],
+            "smallest_target_px": 48,
+            "settle_chip_in_dock": true,
+            "pass": false
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": false
+        },
+        "desktop": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 341,
+          "result": "showdown",
+          "on_chain_view_hand": 341,
+          "bots_labelled": 2,
+          "stage_layout": true,
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "keyboard_reduced_motion": {
+          "actions": [
+            "c",
+            "r",
+            "c"
+          ],
+          "hand": 343,
+          "result": "foldWin",
+          "on_chain_view_hand": 343,
+          "bots_labelled": 2,
+          "keys_pressed": [
+            "c",
+            "r",
+            "f"
+          ],
+          "folded_with_f": true,
+          "turn_announced": true,
+          "result_announced": true,
+          "announced": [
+            "Your turn",
+            "Hand 342 over: Bot 3 (bot) wins",
+            "Open price captured at 59.43",
+            "Flop captured at 59.44, +0.017%",
+            "Your turn",
+            "Turn captured at 59.45, +0.033%",
+            "Hand 343 over: Bot 3 (bot) wins"
+          ],
+          "transform_animations_seen": [],
+          "left_seat": true,
+          "console_errors": 0,
+          "console_error_lines": [],
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": false
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r"
+          ],
+          "hand": 345,
+          "result": "foldWin",
+          "on_chain_view_hand": 345,
+          "bots_labelled": 2,
+          "turns_checked": 2,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [],
+            "smallest_target_px": 48,
+            "settle_chip_in_dock": true,
+            "pass": true
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "spectator_phone"
+        ],
+        "pass": true
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 354,
+          "result": "showdown",
+          "on_chain_view_hand": 354,
+          "bots_labelled": 2,
+          "turns_checked": 8,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [
+              "overlap banners0 / dock0 (340x73)"
+            ],
+            "smallest_target_px": 48,
+            "settle_chip_in_dock": true,
+            "pass": false
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": false
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch"
+        ],
+        "pass": false
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 358,
+          "result": "showdown",
+          "on_chain_view_hand": 358,
+          "bots_labelled": 2,
+          "turns_checked": 6,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [],
+            "smallest_target_px": 48,
+            "settle_chip_in_dock": true,
+            "pass": true
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "spectator_phone"
+        ],
+        "pass": true
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 141,
+          "result": "showdown",
+          "on_chain_view_hand": 141,
+          "bots_labelled": 2,
+          "turns_checked": 8,
+          "smallest_target_px": 44,
+          "layout_problems": [
+            "tap target 93x44: Claim card",
+            "tap target 58x44: Later"
+          ],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [
+              "tap target 93x44: Claim card",
+              "tap target 58x44: Later",
+              "overlap banners0 / dock0 (340x11)",
+              "with a banner: tap target 93x44: Claim card",
+              "with a banner: tap target 58x44: Later",
+              "with a banner: overlap banners0 / dock0 (340x74)",
+              "with a banner: overlap banners0 / button0 (108x1)",
+              "with a banner: overlap banners0 / button1 (108x1)",
+              "with a banner: overlap banners0 / button2 (108x1)"
+            ],
+            "smallest_target_px": 44,
+            "settle_chip_in_dock": true,
+            "pass": false
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": false
+        },
+        "failed": "page.waitForFunction: Timeout 180000ms exceeded.",
+        "lamports": {
+          "sponsor": -695400,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": false,
+        "why_failed": "two causes. Phone: the Claim card notice had 44 px buttons and a short-stack banner reached 11 px behind the dock; both fixed in CSS. Desktop: the script did not act in the hand under way, so its player was sat out; fixed in mobile.ts",
+        "note": "appended by hand from the script output"
+      },
+      {
+        "failed": "page.waitForFunction: Timeout 180000ms exceeded.",
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop"
+        ],
+        "pass": false,
+        "why_failed": "the player's stack was short after the warm-up hand and the script answered the top-up prompt only once, at the start; mobile.ts now answers it whenever it shows"
+      },
+      {
+        "phone_touch": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 185,
+          "result": "showdown",
+          "on_chain_view_hand": 185,
+          "bots_labelled": 2,
+          "turns_checked": 5,
+          "smallest_target_px": 48,
+          "layout_problems": [],
+          "bot_badges": 2,
+          "phone_layout": true,
+          "dock_withdraw": {
+            "shown": true,
+            "height_px": 48,
+            "layout_problems": [],
+            "smallest_target_px": 48,
+            "settle_chip_in_dock": true,
+            "pass": true
+          },
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "desktop": {
+          "actions": [
+            "c",
+            "r",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c",
+            "c"
+          ],
+          "hand": 189,
+          "result": "showdown",
+          "on_chain_view_hand": 189,
+          "bots_labelled": 2,
+          "stage_layout": true,
+          "left_seat": true,
+          "console_errors": 0,
+          "pass": true
+        },
+        "keyboard_reduced_motion": {
+          "actions": [
+            "c",
+            "r"
+          ],
+          "hand": 191,
+          "result": "foldWin",
+          "on_chain_view_hand": 191,
+          "bots_labelled": 2,
+          "keys_pressed": [
+            "c",
+            "c",
+            "f",
+            "c",
+            "c",
+            "r"
+          ],
+          "folded_with_f": true,
+          "turn_announced": true,
+          "result_announced": true,
+          "announced": [
+            "Your turn",
+            "Open price captured at 58.02",
+            "Flop captured at 58.02, 0.000%",
+            "Your turn",
+            "Hand 190 over: Bot 4 (bot) wins",
+            "Open price captured at 58.03",
+            "Flop captured at 58.04, +0.017%",
+            "Hand 191 over: You win, you take 2.85"
+          ],
+          "transform_animations_seen": [],
+          "left_seat": true,
+          "console_errors": 0,
+          "console_error_lines": [],
+          "pass": true
+        },
+        "spectator_phone": {
+          "spectator": true,
+          "phone_layout": true,
+          "dock": 0,
+          "action_buttons": 0,
+          "layout_problems": [],
+          "smallest_target_px": 48,
+          "pass": true
+        },
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "parts": [
+          "phone_touch",
+          "desktop",
+          "keyboard_reduced_motion",
+          "spectator_phone"
+        ],
+        "pass": true
+      }
+    ],
+    "ptm_chart": [
+      {
+        "normal_motion": {
+          "glows": 0,
+          "crossings": 0,
+          "saw_points": false,
+          "opponent_meters": 0,
+          "pass": false
+        },
+        "reduced_motion": {
+          "glows": 0,
+          "crossings": 0,
+          "saw_points": false,
+          "opponent_meters": 0,
+          "pass": false
+        },
+        "tick": {
+          "off_by_default": true,
+          "sound_off_by_default": true,
+          "remembered_when_on": true,
+          "pass": true
+        },
+        "pass": false
+      },
+      {
+        "normal_motion": {
+          "glows": 3,
+          "crossings": 8,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": true
+        },
+        "reduced_motion": {
+          "glows": 0,
+          "crossings": 3,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": true
+        },
+        "tick": {
+          "off_by_default": true,
+          "sound_off_by_default": true,
+          "remembered_when_on": true,
+          "pass": true
+        },
+        "pass": true
+      },
+      {
+        "normal_motion": {
+          "glows": 0,
+          "crossings": 0,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": false
+        },
+        "reduced_motion": {
+          "glows": 0,
+          "crossings": 13,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": true
+        },
+        "tick": {
+          "off_by_default": true,
+          "sound_off_by_default": true,
+          "remembered_when_on": true,
+          "pass": true
+        },
+        "pass": false
+      },
+      {
+        "normal_motion": {
+          "glows": 7,
+          "crossings": 11,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": true
+        },
+        "reduced_motion": {
+          "glows": 0,
+          "crossings": 6,
+          "saw_points": true,
+          "opponent_meters": 0,
+          "pass": true
+        },
+        "tick": {
+          "off_by_default": true,
+          "sound_off_by_default": true,
+          "remembered_when_on": true,
+          "pass": true
+        },
+        "pass": true
+      }
+    ],
+    "ptm_d_a11y_seated": [
+      {
+        "practice": {
+          "desktop": {
+            "reached": true,
+            "axe_tries": 1,
+            "axe": {
+              "checked": 12,
+              "violations": []
+            },
+            "keyboard_tries": 1,
+            "keyboard": {
+              "reached_by_tab": true,
+              "role": "switch",
+              "before": "false",
+              "after": "true",
+              "hint": "On: goes with your next action this street. Nobody else can see it.",
+              "focus_ring": true,
+              "pass": true
+            },
+            "pass": true
+          },
+          "phone": {
+            "reached": true,
+            "axe_tries": 1,
+            "axe": {
+              "checked": 12,
+              "violations": []
+            },
+            "keyboard_tries": 1,
+            "keyboard": {
+              "reached_by_tab": true,
+              "role": "switch",
+              "before": "false",
+              "after": "true",
+              "hint": "On: goes with your next action this street. Nobody else can see it.",
+              "focus_ring": true,
+              "pass": true
+            },
+            "pass": true
+          }
+        },
+        "live": "not run (set A11Y_LIVE=1 with the stack up and the Cash Out program on devnet)",
+        "pass": true
+      },
+      {
+        "practice": {
+          "desktop": {
+            "reached": true,
+            "axe_tries": 3,
+            "axe": {
+              "checked": 12,
+              "violations": []
+            },
+            "keyboard_tries": 1,
+            "keyboard": {
+              "reached_by_tab": true,
+              "role": "switch",
+              "before": "false",
+              "after": "true",
+              "hint": "On: goes with your next action this street. Nobody else can see it.",
+              "focus_ring": true,
+              "pass": true
+            },
+            "pass": true
+          },
+          "phone": {
+            "reached": true,
+            "axe_tries": 1,
+            "axe": {
+              "checked": 12,
+              "violations": []
+            },
+            "keyboard_tries": 2,
+            "keyboard": {
+              "reached_by_tab": true,
+              "role": "switch",
+              "before": "false",
+              "after": "true",
+              "hint": "On: goes with your next action this street. Nobody else can see it.",
+              "focus_ring": true,
+              "pass": true
+            },
+            "pass": true
+          }
+        },
+        "live": {
+          "withdraw_dialog": {
+            "checked": 14,
+            "violations": []
+          },
+          "receipt": {
+            "checked": 8,
+            "violations": []
+          },
+          "switch_reached": true,
+          "cashout": {
+            "checked": 12,
+            "violations": []
+          },
+          "pass": true
+        },
+        "pass": true
+      }
+    ],
+    "ptm_d_cashout_two_browsers": [
+      {
+        "hands": [
+          {
+            "hand": "0",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 1,
+            "b_page_lock_words": false,
+            "result": "",
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "1",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED +0.1 pts at TURN",
+            "b_pod_texts": 5,
+            "b_page_lock_words": false,
+            "a_folded": true,
+            "result": "showdown",
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": true,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "2",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED +4.3 pts at TURN",
+            "b_pod_texts": 17,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": true,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "revealed_lock_seen": false,
+        "fold_or_muck_lock_hidden_seen": true,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false,
+        "note": "run 1 (table 30): B never saw A's lock tag in 3 hands; no chain result recorded yet. Added a public read of last_result per hand."
+      },
+      {
+        "hands": [
+          {
+            "hand": "3",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED 0 pts at TURN",
+            "b_pod_texts": 10,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                0,
+                2,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                1,
+                3
+              ]
+            },
+            "a_revealed_on_b": true,
+            "tag_on_b": "CASHED OUT AT TURN",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": false,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "4",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED 0 pts at TURN",
+            "b_pod_texts": 19,
+            "b_page_lock_words": true,
+            "a_folded": true,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "revealed": [
+                0,
+                2,
+                3
+              ]
+            },
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 1,
+            "lock_hidden_ok": true,
+            "b_cannot_tell": false
+          }
+        ],
+        "seats": {
+          "A": 1,
+          "B": 0
+        },
+        "revealed_lock_seen": false,
+        "fold_or_muck_lock_hidden_seen": true,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false,
+        "note": "run 2: chain showed A revealed with lock 2 but the check expected 'cashed out at TURN' in mixed case (CSS capitalises) and treated a bot's public tag as A's; checks fixed."
+      },
+      {
+        "hands": [
+          {
+            "hand": "4",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 1,
+            "b_page_lock_words": false,
+            "result": "",
+            "chain": null,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "6",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED 0 pts at TURN",
+            "b_pod_texts": 12,
+            "b_page_lock_words": false,
+            "a_folded": true,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "revealed": [
+                1,
+                2
+              ]
+            },
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": true,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "7",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED −18 pts at TURN",
+            "b_pod_texts": 21,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": false,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "revealed_lock_seen": false,
+        "fold_or_muck_lock_hidden_seen": true,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 1430800,
+          "faucet": 0
+        },
+        "pass": false,
+        "note": "run 3: chain said A revealed and locked, B's page had not reached the result yet (B plays states in order with a dwell). Added a wait for B's result."
+      },
+      {
+        "hands": [
+          {
+            "hand": "8",
+            "a_locked_sent": true,
+            "a_saw_locked": null,
+            "b_pod_texts": 7,
+            "b_page_lock_words": false,
+            "result": "split",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                2
+              ]
+            },
+            "b_lag_ms": 2,
+            "a_revealed_on_b": true,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": false,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "9",
+            "a_locked_sent": true,
+            "a_saw_locked": null,
+            "b_pod_texts": 9,
+            "b_page_lock_words": false,
+            "a_folded": true,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                1
+              ]
+            },
+            "b_lag_ms": 2,
+            "a_revealed_on_b": true,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": false,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "10",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED +1 pts at TURN",
+            "b_pod_texts": 17,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                1,
+                2
+              ]
+            },
+            "b_lag_ms": 15058,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": false,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "revealed_lock_seen": false,
+        "fold_or_muck_lock_hidden_seen": false,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false,
+        "note": "run 4: same symptom with a 15 s wait: not timing. A real UI fault, found in run 5."
+      },
+      {
+        "hands": [
+          {
+            "hand": "11",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED 0 pts at TURN",
+            "b_pod_texts": 21,
+            "b_page_lock_words": false,
+            "switch_checked_before_action": "true",
+            "result": "split",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                2,
+                2
+              ],
+              "revealed": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "b_lag_ms": 15060,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": false,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "revealed_lock_seen": false,
+        "fold_or_muck_lock_hidden_seen": false,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": false,
+        "note": "run 5 (diagnostics): B's DOM showed A's pod as SITTING OUT with no cards. A was sat out at settlement (short stack), and the pod showed 'sitting out' before the showdown line. Fixed in Seat.tsx and MobileTable.tsx: a settled revealed seat shows its line first. The test now presses Sit in / Top up as a player would."
+      },
+      {
+        "hands": [
+          {
+            "hand": "12",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED +11 pts at TURN",
+            "b_pod_texts": 18,
+            "b_page_lock_words": false,
+            "switch_checked_before_action": "true",
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                2,
+                2
+              ],
+              "revealed": [
+                0,
+                2,
+                3
+              ]
+            },
+            "b_lag_ms": 2,
+            "a_revealed_on_b": true,
+            "tag_on_b": "CASHED OUT AT TURN",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": true,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "13",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED −6.3 pts at TURN",
+            "b_pod_texts": 12,
+            "b_page_lock_words": false,
+            "switch_checked_before_action": "true",
+            "a_folded": true,
+            "click_errors": [
+              "fold: locator.click: Timeout 2000ms exceeded."
+            ],
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "revealed": [
+                1,
+                2
+              ]
+            },
+            "b_lag_ms": 1,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_hidden_ok": true,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "revealed_lock_seen": true,
+        "fold_or_muck_lock_hidden_seen": true,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 3715815,
+          "faucet": 10000
+        },
+        "pass": true,
+        "note": "run 6: pass."
+      },
+      {
+        "hands": [
+          {
+            "hand": "127",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 2,
+            "b_page_lock_words": false,
+            "result": "",
+            "chain": null,
+            "b_lag_ms": 12,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "129",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 1,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                2,
+                0
+              ],
+              "revealed": [
+                2,
+                3
+              ]
+            },
+            "b_lag_ms": 4,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "130",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED −2.9 pts at TURN",
+            "b_pod_texts": 26,
+            "b_page_lock_words": false,
+            "switch_checked_before_action": "true",
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                2,
+                2
+              ],
+              "revealed": [
+                0,
+                2,
+                3
+              ]
+            },
+            "b_lag_ms": 18,
+            "a_revealed_on_b": true,
+            "tag_on_b": "CASHED OUT AT TURN",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": true,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "131",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 1,
+            "b_page_lock_words": false,
+            "result": "",
+            "chain": null,
+            "b_lag_ms": 16,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "132",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 2,
+            "b_page_lock_words": false,
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "revealed": [
+                2,
+                3
+              ]
+            },
+            "b_lag_ms": 2,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "133",
+            "a_locked_sent": false,
+            "a_saw_locked": null,
+            "b_pod_texts": 3,
+            "b_page_lock_words": false,
+            "result": "foldWin",
+            "chain": {
+              "end": "fold_win",
+              "a_revealed": false,
+              "a_lock": 0,
+              "locks": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "revealed": []
+            },
+            "b_lag_ms": 1,
+            "a_revealed_on_b": false,
+            "tag_on_b": "",
+            "b_pod_texts_with_lock_words": 0,
+            "b_cannot_tell": true
+          },
+          {
+            "hand": "134",
+            "a_locked_sent": true,
+            "a_saw_locked": "LOCKED −1.2 pts at TURN",
+            "b_pod_texts": 15,
+            "b_page_lock_words": false,
+            "switch_checked_before_action": "true",
+            "result": "showdown",
+            "chain": {
+              "end": "showdown",
+              "a_revealed": true,
+              "a_lock": 2,
+              "locks": [
+                2,
+                0,
+                0,
+                0
+              ],
+              "revealed": [
+                0,
+                1,
+                2
+              ]
+            },
+            "b_lag_ms": 2,
+            "a_revealed_on_b": true,
+            "tag_on_b": "CASHED OUT AT TURN",
+            "b_pod_texts_with_lock_words": 0,
+            "lock_shown_ok": true,
+            "b_cannot_tell": true
+          }
+        ],
+        "seats": {
+          "A": 0,
+          "B": 1
+        },
+        "banners_pressed": 6,
+        "revealed_lock_seen": true,
+        "fold_or_muck_lock_hidden_seen": false,
+        "console_errors": [],
+        "lamports": {
+          "sponsor": 0,
+          "faucet": 0
+        },
+        "pass": true
+      }
+    ],
+    "reload_flop_then_reveal": [
+      {
+        "kind": "reload on the flop, act before the cards open, then reveal",
+        "table": "30",
+        "held_back_ms": 1200,
+        "hands": [
+          {
+            "hand": "95",
+            "clicked_before_cards": false,
+            "landed": true,
+            "card_reads_held": 1,
+            "reads_held_after_click": 0,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          },
+          {
+            "hand": "96",
+            "clicked_before_cards": false,
+            "landed": true,
+            "card_reads_held": 2,
+            "reads_held_after_click": 0,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          }
+        ],
+        "console_errors": [],
+        "pass": false,
+        "explained": "Both hands revealed, but the 1.2 s hold on the card read ended before the player's turn came, so no click was made before the cards opened. The script now holds the read until after the click."
+      },
+      {
+        "kind": "reload on the flop, act before the cards open, then reveal",
+        "table": "30",
+        "held_back_ms_after_click": 700,
+        "hands": [],
+        "failed": "locator.waitFor: Timeout 30000ms exceeded.",
+        "console_errors": [],
+        "pass": false,
+        "explained": "The table did not come back within 30 s of the reload. The reload waits for a base-layer read (session token) over the public devnet RPC, and the 896 KB program was being downloaded over the same RPC at that moment. Probable cause, not proven. In the next run the table was back in about 1 s."
+      },
+      {
+        "kind": "reload on the flop, act before the cards open, then reveal",
+        "table": "30",
+        "held_back_ms_after_click": 700,
+        "hands": [
+          {
+            "hand": "104",
+            "clicked_before_cards": true,
+            "landed": true,
+            "table_back_ms": 930,
+            "card_reads_held": 2,
+            "reads_held_after_click": 1,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          },
+          {
+            "hand": "105",
+            "clicked_before_cards": true,
+            "landed": true,
+            "table_back_ms": 1015,
+            "card_reads_held": 4,
+            "reads_held_after_click": 1,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          }
+        ],
+        "console_errors": [],
+        "pass": true
+      },
+      {
+        "kind": "reload on the flop, act before the cards open, then reveal",
+        "table": "30",
+        "held_back_ms_after_click": 700,
+        "hands": [
+          {
+            "hand": "135",
+            "clicked_before_cards": true,
+            "landed": true,
+            "table_back_ms": 1084,
+            "card_reads_held": 2,
+            "reads_held_after_click": 1,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          },
+          {
+            "hand": "137",
+            "clicked_before_cards": true,
+            "landed": true,
+            "table_back_ms": 1751,
+            "card_reads_held": 4,
+            "reads_held_after_click": 1,
+            "end": "showdown",
+            "a_revealed": true,
+            "a_folded": false
+          }
+        ],
+        "console_errors": [],
+        "pass": true
+      }
+    ]
+  },
+  "summary": {
+    "judge_flow": {
+      "runs": 5,
+      "new_burner_each": true,
+      "click_to_first_deal_ms_sorted": [
+        12707,
+        13344,
+        13394,
+        29362,
+        33531
+      ],
+      "median_ms": 13394,
+      "worst_ms": 33531,
+      "goal_ms": 30000,
+      "within_goal": 4,
+      "note": "The first run was made before the page recorded per-step times. The two slow runs lost their time in the PER login, faucet and ledger steps (5-10 s each instead of 0.6-3 s), i.e. devnet and devnet-tee latency at that moment; the table and sit steps stayed under 2 s."
+    },
+    "two_browsers": "showdown (split) shown by both browsers and matching the chain; reload restored hand, cards, seat and timer; house-full shown before anything was spent; privacy smoke passed. Its PER-block part failed: blocking routes in Playwright does not close a WebSocket that is already open, so real updates kept arriving. The test was wrong, not the app; see per_blocked for the corrected run (browser offline), which passed.",
+    "create_join_withdraw": "table creation, join by link, one hand to showdown on the new table and closing it (no crank left) passed. The withdrawal in that run was paid (signature prefix 4sgJZMYH, 5 test USDC seen in the wallet on chain afterwards) but the page read the balance before its RPC node caught up, so the check failed. The page now reads again until the balance moves; the separate withdraw run passed. host_is_a in that run compared a value with itself; the host was checked against browser A's wallet on chain afterwards and is A.",
+    "session_expiry": "The first run (new burner) expired, prompted once and renewed, but then the player had a short stack after losing chips while auto-calling, and the test clicked only the sit-in banner, not 'Top up and sit in'. Its browser context was not saved, so the seat stayed sat out; the crank now evicts such seats after the table's 5 minutes (it evicted that seat on devnet) and bots no longer count a sat-out person as a reason to play. The second run reused browser B and passed, including the short-stack top-up.",
+    "test_settings": "local relayer on this machine; faucet LIMIT_PER_IP=30, sponsor LIMIT_PER_IP=30, LIMIT_PER_WALLET=2 then 3, TABLE_LIMIT_PER_IP=3 (test settings so several test browsers share one IP); web build with NEXT_PUBLIC_TEST_HOOKS=1 for these runs; no Playwright traces, screenshots or videos."
+  }
+}
