@@ -1,4 +1,4 @@
-# Used to build the IDL only. Deploys are done by hand (doc 14, Phase 6).
+# Used to build the IDL only. Deploys are done by hand.
 [toolchain]
 anchor_version = "1.0.2"
 
