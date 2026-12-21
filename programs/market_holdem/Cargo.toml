@@ -1,0 +1,38 @@
+[package]
+name = "market-holdem"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "market_holdem"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+custom-heap = []
+custom-panic = []
+anchor-debug = []
+
+# Exact pins (doc 05). The anchor macro crates must also stay at 1.0.2 in Cargo.lock:
+# they float to 1.2.x on their own, and session-keys then fails to compile.
+[dependencies]
+anchor-lang = "=1.0.2"
+bytemuck = { version = "=1.25.2", features = ["derive", "min_const_generics"] }
+anchor-spl = { version = "=1.0.2", default-features = false, features = ["token", "token_2022", "associated_token"] }
+ephemeral-rollups-sdk = { version = "=0.18.2", features = ["anchor", "access-control", "vrf", "crank"] }
+hydra-api = "=0.2.2"
+session-keys = { version = "=3.1.1", features = ["no-entrypoint"] }
+solana-curve25519 = "=3.1.14"
+solana-sha256-hasher = { version = "=3.1.0", features = ["sha2"] }
+
+[dev-dependencies]
+proptest = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
