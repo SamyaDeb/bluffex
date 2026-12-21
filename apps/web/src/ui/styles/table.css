@@ -1,0 +1,1814 @@
+/* Casino game page (owner's mockup). Stage coordinates are 1600×1000; see geometry.ts. */
+
+.casino,
+.table-page {
+  --c-bg: #050b08;
+  --c-green: #0c2a1b;
+  --c-panel: rgba(10, 22, 15, 0.88);
+  --c-gold: #e3b55a;
+  --c-gold-hi: #f6d58b;
+  --c-gold-lo: #a8792a;
+  --c-cream: #f3ead2;
+  --c-text: #f5eed7;
+  --c-muted: #a39b84;
+  --c-up: #2bd47d;
+  --c-down: #f0524f;
+  --c-line: rgba(227, 181, 90, 0.28);
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 58px;
+  padding: 0 24px;
+  background: #050907;
+  border-bottom: 1px solid rgba(227, 181, 90, 0.16);
+  font: 500 15px var(--font-ui);
+  color: #f5eed7;
+}
+.tb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 17px var(--font-ui);
+  letter-spacing: 0.08em;
+}
+.tb-gem {
+  color: #22c06e;
+  font-size: 22px;
+  filter: drop-shadow(0 0 6px rgba(34, 192, 110, 0.6));
+}
+.tb-sep {
+  width: 1px;
+  height: 24px;
+  background: rgba(245, 238, 215, 0.18);
+}
+.tb-item {
+  white-space: nowrap;
+}
+.tb-item .mono {
+  font-weight: 700;
+}
+.tb-spacer {
+  flex: 1;
+}
+.tb-devnet {
+  padding: 6px 12px;
+  border: 1.5px solid #e3b55a;
+  border-radius: 6px;
+  color: #e3b55a;
+  font: 700 13px var(--font-ui);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.tb-link {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.tb-link:hover {
+  color: #e3b55a;
+}
+.tb-fair {
+  position: absolute;
+  right: 20px;
+  top: 64px;
+  width: 360px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #0b1610;
+  border: 1px solid rgba(227, 181, 90, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tb-fair p {
+  margin: 8px 0 0;
+}
+.tb-xp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pill,
+a.pill,
+button.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 238, 215, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  font: 600 13px var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+}
+button.pill {
+  cursor: pointer;
+}
+button.pill:hover,
+a.pill:hover {
+  border-color: rgba(227, 181, 90, 0.6);
+}
+.pill-devnet {
+  color: var(--amber);
+  border-color: rgba(255, 166, 61, 0.45);
+}
+
+/* ---------- stage ---------- */
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 58px);
+  height: calc(100dvh - 58px);
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 60% at 50% 48%, #0a1d13 0%, #08140e 50%, #050b09 100%);
+}
+.stage-wrap.is-contained {
+  height: 100%;
+}
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+.stage > * {
+  position: absolute;
+}
+/* Two soft lamps in the upper corners: a warm hotspot that fades smoothly
+   down and inward. Gradients only, no hard edges. */
+.lights {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* Two identical spotlights, mirrored. Each beam's source sits exactly in a top
+   corner and fans out diagonally toward the table, fading by mid-height. */
+.lamp {
+  position: absolute;
+  top: -3%;
+  width: 20%;
+  height: 58%;
+  transform-origin: 50% 0;
+  filter: blur(12px);
+  background:
+    radial-gradient(ellipse 30% 7% at 50% 2%, rgba(255, 234, 184, 0.8), rgba(255, 234, 184, 0) 100%),
+    radial-gradient(
+      ellipse 50% 100% at 50% 0%,
+      rgba(255, 226, 168, 0.46) 0%,
+      rgba(255, 226, 168, 0.3) 14%,
+      rgba(255, 226, 168, 0.16) 36%,
+      rgba(255, 226, 168, 0.06) 62%,
+      rgba(255, 226, 168, 0) 100%
+    );
+}
+.lamp-l {
+  left: -10%;
+  rotate: -38deg;
+}
+.lamp-r {
+  right: -10%;
+  rotate: 38deg;
+}
+
+/* ---------- chart panel ---------- */
+.chart-slot {
+  z-index: 2;
+}
+/* The chart frame, outside → in, matching the table rail: a stitched leather lip,
+   an even gold edge, an emerald band set with faceted gems in gold bezels, then a
+   fine gold line into the panel. Lit evenly so every side matches. */
+.mchart-rail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  border-radius: 34px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #15120f;
+  box-shadow:
+    inset 0 0 4px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 26px 40px rgba(0, 0, 0, 0.6),
+    0 6px 12px rgba(0, 0, 0, 0.45);
+}
+/* stitching around the leather */
+.mchart-rail::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 31px;
+  border: 1px dashed rgba(196, 160, 110, 0.22);
+  pointer-events: none;
+}
+.mchart-band {
+  --band: 12px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: var(--band);
+  border-radius: 27px;
+  border: 1.25px solid #c9984f;
+  background: #043818;
+  box-shadow:
+    0 0 0 1px #3a2408,
+    inset 0 0 0 1px #3a2408,
+    inset 0 0 8px rgba(0, 0, 0, 0.55);
+}
+/* faceted emeralds in gold bezels on lozenge plates, centred in the band */
+.mchart-gem {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: var(--band);
+  background:
+    linear-gradient(90deg, rgba(246, 213, 139, 0) 0%, rgba(246, 213, 139, 0.9) 48%, rgba(246, 213, 139, 0.9) 52%, rgba(246, 213, 139, 0) 100%) center / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(120, 78, 32, 0) 0%, rgba(168, 116, 60, 0.6) 28%, rgba(227, 181, 90, 0.85) 50%, rgba(168, 116, 60, 0.6) 72%, rgba(120, 78, 32, 0) 100%);
+  clip-path: polygon(0 50%, 22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%);
+  pointer-events: none;
+}
+.mchart-gem i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #ffffff 0%, rgba(255, 255, 255, 0) 22%),
+    conic-gradient(from 20deg, #1fae6a, #0b5a32, #3fd08b, #08401f, #1c9a5c, #0b5a32, #1fae6a);
+  border: 1.5px solid #f6d58b;
+  box-shadow: 0 0 0 1px #5e3a18, 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(43, 212, 125, 0.35);
+}
+.mchart-gem-t1,
+.mchart-gem-t2 {
+  top: 0;
+}
+.mchart-gem-b1,
+.mchart-gem-b2 {
+  bottom: 0;
+}
+.mchart-gem-t1,
+.mchart-gem-b1 {
+  left: 25%;
+  translate: -50% 0;
+}
+.mchart-gem-t2,
+.mchart-gem-b2 {
+  left: 75%;
+  translate: -50% 0;
+}
+.mchart-gem-l,
+.mchart-gem-r {
+  top: 50%;
+  width: var(--band);
+  height: 74px;
+  translate: 0 -50%;
+  background:
+    linear-gradient(180deg, rgba(246, 213, 139, 0) 0%, rgba(246, 213, 139, 0.9) 48%, rgba(246, 213, 139, 0.9) 52%, rgba(246, 213, 139, 0) 100%) center / 1px 100% no-repeat,
+    linear-gradient(180deg, rgba(120, 78, 32, 0) 0%, rgba(168, 116, 60, 0.6) 28%, rgba(227, 181, 90, 0.85) 50%, rgba(168, 116, 60, 0.6) 72%, rgba(120, 78, 32, 0) 100%);
+  clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%);
+}
+.mchart-gem-l {
+  left: 0;
+}
+.mchart-gem-r {
+  right: 0;
+}
+/* Panel inside the frame: header row on the felt, then the chart in its own box. */
+.mchart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 10px 12px 12px;
+  border-radius: 18px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #1c1e1f 0%, #141617 55%, #0e1011 100%);
+  border: 1.5px solid #f6d58b;
+  /* one bright gold line, with a dark hairline so it sits crisply on the green */
+  box-shadow:
+    0 0 0 1px #1a0f05,
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    inset 0 0 22px rgba(0, 0, 0, 0.5);
+}
+.mchart-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 2px 10px 10px;
+}
+.mchart-quote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.mchart-sol {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px rgba(168, 116, 60, 0.7), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.mchart-pair {
+  font: 700 17px var(--font-ui);
+  letter-spacing: 0.04em;
+  color: var(--c-text);
+}
+.mchart-price {
+  margin-left: 4px;
+  font: 700 26px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.mchart-ch {
+  font: 600 15px var(--font-mono);
+  color: var(--c-muted);
+}
+.mchart-ch.up {
+  color: var(--c-up);
+}
+.mchart-ch.down {
+  color: var(--c-down);
+}
+.mchart-note {
+  width: min-content;
+  white-space: normal;
+  font: 700 12px/1.15 var(--font-ui);
+  color: var(--c-gold-hi);
+}
+/* void notice, over the dimmed chart */
+.mchart-void {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font: 700 11px var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* OPEN → CLOSE timeline: four captures over one rail that fills with time */
+.mtrack {
+  min-width: 0;
+}
+.msteps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 7px;
+  padding: 0;
+  list-style: none;
+}
+.mstep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 600 13px var(--font-ui);
+  letter-spacing: 0.1em;
+  color: rgba(245, 238, 215, 0.58); /* AA on the chart frame (Phase 10 contrast check) */
+  white-space: nowrap;
+}
+.mstep i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.mstep b {
+  font-weight: 700;
+}
+.mstep span {
+  font-size: 13px;
+  letter-spacing: 0;
+  color: rgba(245, 238, 215, 0.75);
+}
+.mstep span.up {
+  color: var(--c-up);
+}
+.mstep span.down {
+  color: var(--c-down);
+}
+.mstep.is-done {
+  color: rgba(245, 238, 215, 0.9);
+}
+.mstep.is-done i {
+  background: var(--c-cream);
+  border-color: var(--c-cream);
+}
+.mstep.is-done.is-close i {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+}
+.mstep.is-active {
+  color: var(--c-gold);
+}
+.mstep.is-active i {
+  background: var(--c-gold);
+  border-color: var(--c-gold);
+  box-shadow: 0 0 8px rgba(227, 181, 90, 0.8);
+}
+.mstep.is-active span {
+  color: var(--c-gold-hi);
+}
+.mtrack-rail {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(245, 238, 215, 0.12);
+}
+.mtrack-rail > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(227, 181, 90, 0.55), var(--c-gold));
+  box-shadow: 0 0 8px rgba(227, 181, 90, 0.45);
+  transition: width 0.25s linear;
+}
+.mtrack-rail.is-closed > span {
+  background: linear-gradient(90deg, var(--c-gold), var(--c-gold-hi));
+}
+/* the chart's own box, inset inside the panel */
+.mchart-plot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 8px 4px 4px 0;
+  border-radius: 14px;
+  background: radial-gradient(ellipse 80% 90% at 50% 40%, #0a2316 0%, #06150c 75%, #04100a 100%);
+  border: 1.5px solid rgba(168, 116, 60, 0.8);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 220, 160, 0.06);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.mchart-window .mchart-plot {
+  border-color: #c9965a;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(201, 150, 90, 0.08);
+}
+.mchart-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+
+/* ---------- table ---------- */
+.table-wrap {
+  perspective: 2200px;
+  perspective-origin: 50% 0%;
+  z-index: 0;
+  pointer-events: none;
+}
+.table-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  transform: rotateX(48deg);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 40px 50px rgba(0, 0, 0, 0.65));
+  user-select: none;
+}
+/* equipped table themes: FeltFilter in Table.tsx recolours only the green felt */
+.table-img.felt-burgundy {
+  filter: url(#felt-burgundy) drop-shadow(0 40px 50px rgba(0, 0, 0, 0.65));
+}
+.table-img.felt-midnight {
+  filter: url(#felt-midnight) drop-shadow(0 40px 50px rgba(0, 0, 0, 0.65));
+}
+
+/* ---------- pot ---------- */
+.pot {
+  translate: -50% -50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.4s 1.4s;
+}
+.pot.is-paid {
+  opacity: 0;
+}
+.pot.is-empty {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.pot-label {
+  font: 600 22px var(--font-ui);
+  letter-spacing: 0.06em;
+  color: rgba(245, 238, 215, 0.85);
+}
+.pot-amt {
+  font: 800 28px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+/* ---------- chips ---------- */
+.cpile {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+/* USDC poker chips. Each chip is a short cylinder: the face (the element) is an ellipse with
+   six edge inserts and a white-rimmed inlay carrying the USDC mark; ::before is the side band
+   below it, striped to match. Chips in a pile are stacked by exactly that band's thickness,
+   so they sit flush and the pile reads as a column of striped edges. */
+.cchip {
+  --chip-face: #2775ca;
+  --chip-insert: #ffffff;
+  --chip-rim: #134a8a;
+  --chip-side: #1d62ad;
+  --usdc-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232775CA'/%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath d='M40.60 14.73A36.5 36.5 0 0 0 40.60 85.27' stroke-width='6.4'/%3E%3Cpath d='M59.40 14.73A36.5 36.5 0 0 1 59.40 85.27' stroke-width='6.4'/%3E%3Cpath d='M61.5 38.6C61.5 33.2 56.6 30.2 50.4 30.2C43.9 30.2 38.9 33.6 38.9 39C38.9 44.8 44.4 46.6 50 48C56 49.5 61.6 51.4 61.6 57.6C61.6 63.6 56.4 66.6 50 66.6C43.3 66.6 38.4 63.4 38.4 57.4' stroke-width='6.6'/%3E%3Cpath d='M50 24.2V30.2M50 66.6V72.6' stroke-width='6.6'/%3E%3C/g%3E%3C/svg%3E");
+  position: absolute;
+  left: 0;
+  isolation: isolate;
+  width: 32px;
+  height: 23px;
+}
+/* the face, painted above the side band */
+.cchip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 70% 60% at 42% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 60%),
+    var(--usdc-mark) center / 54% 54% no-repeat,
+    radial-gradient(ellipse 31% 31% at 50% 50%, #ffffff 0 86%, rgba(255, 255, 255, 0) 90%),
+    repeating-conic-gradient(from 15deg, var(--chip-face) 0 45deg, var(--chip-insert) 45deg 60deg);
+  border: 1px solid var(--chip-rim);
+}
+/* the side band: from the face's equator down by the chip's thickness (4px) */
+.cchip::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  top: 11.5px;
+  height: 15.5px;
+  border-radius: 0 0 50% 50% / 0 0 11.5px 11.5px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0) 28%, rgba(255, 255, 255, 0.12) 50%, rgba(0, 0, 0, 0) 72%, rgba(0, 0, 0, 0.45)),
+    repeating-linear-gradient(90deg, var(--chip-side) 0 5px, var(--chip-insert) 5px 7.5px);
+  border: 1px solid var(--chip-rim);
+  border-top: 0;
+}
+.cchip-1 {
+  --chip-face: #1b4f8f;
+  --chip-insert: #dbe8f8;
+  --chip-rim: #0c335f;
+  --chip-side: #143f73;
+}
+.cchip-2 {
+  --chip-face: #f4f8fd;
+  --chip-insert: #2775ca;
+  --chip-rim: #7f9fc6;
+  --chip-side: #dfe8f3;
+}
+.cchip.solo {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.5));
+}
+.bet {
+  translate: -50% -50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bet-amt {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(3, 12, 7, 0.75);
+  border: 1px solid rgba(245, 238, 215, 0.2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.flight {
+  translate: -50% -50%;
+  z-index: 6;
+  pointer-events: none;
+}
+.dealer-disc {
+  translate: -50% -50%;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font: 800 17px var(--font-ui);
+  color: #1d1a12;
+  background: radial-gradient(circle at 40% 35%, #fffdf3, #e8dcbc);
+  border: 2px solid #c9b682;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- opponent pods ---------- */
+.pod {
+  translate: -50% -50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 70px;
+  padding: 0 22px 0 5px;
+  border-radius: 999px;
+  transition: opacity 0.3s, filter 0.3s, left 0.35s ease, top 0.35s ease;
+}
+/* the pill itself, drawn behind the content so the cards can tuck under its top edge */
+.pod::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(20, 30, 24, 0.97), rgba(8, 14, 10, 0.97));
+  border: 1.5px solid rgba(245, 238, 215, 0.14);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.pod.is-acting::before {
+  border-color: var(--c-gold);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(227, 181, 90, 0.35);
+}
+.pod.is-winner::before {
+  border-color: var(--c-gold);
+  box-shadow: 0 0 0 2px rgba(227, 181, 90, 0.6), 0 0 34px rgba(227, 181, 90, 0.5);
+}
+.pod.is-folded,
+.pod.is-out {
+  opacity: 0.5;
+  filter: saturate(0.3);
+}
+/* the avatar and its timer ring sit inside the pill, 5px clear of its edge */
+.pod .timerring {
+  margin: 0;
+}
+.pod .tr-bar {
+  filter: drop-shadow(0 0 3px var(--tc));
+}
+.pod-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font: 800 20px var(--font-ui);
+  color: #1d1a12;
+  background: radial-gradient(circle at 35% 30%, #f6d58b, #a8792a);
+  border: 2px solid rgba(245, 238, 215, 0.3);
+}
+.pod-avatar[data-seat="1"] {
+  background: radial-gradient(circle at 35% 30%, #9fe3c0, #1f7a4c);
+}
+.pod-avatar[data-seat="2"] {
+  background: radial-gradient(circle at 35% 30%, #c9d3ff, #44508f);
+}
+.pod-avatar[data-seat="3"] {
+  background: radial-gradient(circle at 35% 30%, #ffc2b5, #9a3d2c);
+}
+.pod-avatar.is-bot {
+  color: var(--c-gold);
+  background: radial-gradient(circle at 35% 30%, #2a3a30, #0b130e);
+}
+.pod-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 72px;
+}
+.pod-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 800 16px var(--font-ui);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pod-bot {
+  padding: 1px 6px;
+  border: 1px solid rgba(245, 238, 215, 0.45);
+  border-radius: 4px;
+  font: 600 11px var(--font-ui);
+  letter-spacing: 0.06em;
+  color: rgba(245, 238, 215, 0.85);
+}
+.pod-stack {
+  font-size: 15px;
+  color: rgba(245, 238, 215, 0.85);
+}
+/* the two cards fan above the pill, mirror-tilted, their lower edge hidden behind it */
+.pod-cards {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 24px);
+  translate: -50% 0;
+  z-index: -2;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.pod-card {
+  display: inline-block;
+}
+.pod-card + .pod-card {
+  margin-left: -30px;
+}
+.pod-cards .ccard-sm {
+  width: 58px;
+  height: 80px;
+  transform-origin: 50% 150%;
+}
+.pod-cards .ccard-sm .ccard-back-mark {
+  font-size: 20px;
+}
+.pod.is-top-row .pod-cards {
+  bottom: calc(100% - 36px);
+}
+.pod.is-top-row .pod-cards .ccard-sm {
+  width: 50px;
+  height: 70px;
+}
+.pod.is-top-row .pod-card + .pod-card {
+  margin-left: -26px;
+}
+/* at showdown the cards rise clear of the pill and open up so both values read */
+.pod-cards.is-revealed {
+  bottom: calc(100% - 6px);
+  z-index: 1;
+}
+.pod-cards.is-revealed .pod-card + .pod-card {
+  margin-left: -4px;
+}
+.pod-cards.is-revealed .ccard-sm {
+  transform-origin: 50% 50%;
+}
+.pod.is-top-row .pod-cards.is-revealed {
+  bottom: calc(100% - 34px);
+}
+.pod-cards.is-revealed .ccard-sm .ccard-dir {
+  font-size: 10px;
+}
+.pod-cards.is-revealed .ccard-sm .ccard-mult {
+  font-size: 26px;
+}
+.pod-under {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+}
+.pod-score {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(3, 12, 7, 0.85);
+  border: 1px solid rgba(245, 238, 215, 0.2);
+  font: 800 13px var(--font-ui);
+}
+.pod-score b.up,
+.hero-net.up,
+.pod-net.up {
+  color: var(--c-up);
+}
+.pod-score b.down,
+.hero-net.down,
+.pod-net.down {
+  color: var(--c-down);
+}
+.pod-net {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(3, 12, 7, 0.85);
+  font-size: 14px;
+  font-weight: 800;
+}
+.pod-blind,
+.hero-blind {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font: 800 13px var(--font-ui);
+  color: #2a1d05;
+  background: radial-gradient(circle at 40% 35%, #ffe7a6, #d29b3a);
+  border: 2px solid #8a5d16;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+.pod-blind {
+  position: absolute;
+  right: -6px;
+  bottom: -14px;
+}
+.pod-emote,
+.hero-emote {
+  position: absolute;
+  font-size: 38px;
+  pointer-events: none;
+}
+.pod-emote {
+  left: 30px;
+  top: -10px;
+}
+.hero-emote {
+  left: 800px;
+  top: 690px;
+  z-index: 8;
+}
+.pod-dc {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 12px;
+  color: var(--amber);
+}
+
+/* action labels in the casino palette */
+.casino .alabel {
+  font-family: var(--font-ui);
+  border-radius: 6px;
+}
+
+/* ---------- position cards ---------- */
+.ccard {
+  display: inline-block;
+  perspective: 700px;
+}
+.ccard-sm {
+  width: 40px;
+  height: 56px;
+}
+.ccard-md {
+  width: 70px;
+  height: 98px;
+}
+.ccard-lg {
+  width: 84px;
+  height: 112px;
+}
+.ccard-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.ccard-face,
+.ccard-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+.ccard-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #1d1a12;
+  background: linear-gradient(170deg, #fdf7e6, #eadcb6);
+  border: 1px solid #fff9e8;
+}
+.ccard-long .ccard-dir {
+  color: #0d7a43;
+}
+.ccard-short .ccard-dir {
+  color: #b3262a;
+}
+.ccard-dir {
+  font: 800 12px var(--font-ui);
+  letter-spacing: 0.04em;
+}
+.ccard-mult {
+  font: 800 32px/1 var(--font-ui);
+  color: #1d1a12;
+}
+.ccard-sm .ccard-dir {
+  font-size: 7px;
+}
+.ccard-sm .ccard-mult {
+  font-size: 17px;
+}
+.ccard-lg .ccard-dir {
+  font-size: 14px;
+}
+.ccard-lg .ccard-mult {
+  font-size: 40px;
+}
+.ccard-back {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  background:
+    repeating-linear-gradient(45deg, rgba(227, 181, 90, 0.12) 0 2px, transparent 2px 7px),
+    linear-gradient(160deg, #1b2a21, #0a120d);
+  border: 1.5px solid var(--c-gold);
+}
+/* equippable backs; classic is the dark default above */
+.ccard-back-solana {
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0 1.5px, transparent 1.5px 8px),
+    linear-gradient(150deg, #5b2a9c, #2b3f86 52%, #0e6e58);
+}
+.ccard-back-gold {
+  background:
+    repeating-linear-gradient(45deg, rgba(74, 48, 8, 0.28) 0 1.5px, transparent 1.5px 7px),
+    repeating-linear-gradient(-45deg, rgba(74, 48, 8, 0.28) 0 1.5px, transparent 1.5px 7px),
+    linear-gradient(135deg, #a8792a, #f6d58b 45%, #c08a34 70%, #8a5f1d);
+  border-color: #4a3008;
+  box-shadow: inset 0 0 0 1.5px var(--c-gold-hi), 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+.ccard-back-mark {
+  display: grid;
+  color: var(--c-gold);
+  font-size: 14px;
+  opacity: 0.8;
+}
+.ccard-back-solana .ccard-back-mark {
+  color: var(--c-cream);
+}
+.ccard-back-gold .ccard-back-mark {
+  color: #4a3008;
+}
+.ccard-md .ccard-back-mark {
+  font-size: 22px;
+}
+.ccard-lg .ccard-back-mark {
+  font-size: 26px;
+}
+.ccard.is-dim {
+  opacity: 0.45;
+  filter: saturate(0.3);
+}
+.ccard.is-win .ccard-face {
+  box-shadow: 0 0 0 2px var(--c-gold), 0 0 18px rgba(227, 181, 90, 0.7);
+}
+
+/* ---------- hero panel ---------- */
+.hero {
+  translate: -50% -50%;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 168px 170px 116px 214px;
+  align-items: center;
+  justify-content: center;
+  column-gap: 16px;
+  width: 780px;
+  height: 164px;
+  padding: 10px 16px 12px;
+  border-radius: 30px;
+  /* the same emerald felt as the table, framed in brass and a leather rail */
+  border: 2px solid transparent;
+  background:
+    radial-gradient(ellipse 70% 110% at 50% 0%, rgba(52, 140, 88, 0.3), rgba(52, 140, 88, 0) 70%) padding-box,
+    linear-gradient(180deg, #10351f 0%, #0b2716 55%, #071b0f 100%) padding-box,
+    linear-gradient(180deg, #f8dc95 0%, #a8792a 45%, #e3b55a 70%, #7a5418 100%) border-box;
+  --hero-rail: 0 0 0 7px #17110b, 0 0 0 8.5px rgba(227, 181, 90, 0.45), 0 26px 50px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.22), inset 0 0 0 6px rgba(227, 181, 90, 0.2), inset 0 16px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--hero-rail);
+  transition: box-shadow 0.3s;
+}
+.hero-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+/* the action tray: Fold, Check / Call, Raise stacked in a leather tray with a brass hairline */
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1d150d, #0c0805);
+  border: 1.5px solid rgba(227, 181, 90, 0.45);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(246, 213, 139, 0.08);
+}
+.hero-stack .cbtn {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.hero-stack .cbtn-fold {
+  box-shadow: 0 3px 0 #1a0506, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.hero-stack .cbtn-call {
+  box-shadow: 0 3px 0 #062014, inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.hero-stack .cbtn-raise {
+  box-shadow: 0 3px 0 #7a5418, inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.hero.is-turn {
+  box-shadow: var(--hero-rail), 0 0 44px rgba(227, 181, 90, 0.45);
+}
+.hero.is-winner {
+  box-shadow: var(--hero-rail), 0 0 0 11px rgba(227, 181, 90, 0.5), 0 0 60px rgba(227, 181, 90, 0.55);
+}
+.hero-tab {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: -18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: #2a1d05;
+  background: linear-gradient(180deg, #f8dc95 0%, #e3b55a 48%, #c9963c 52%, #e0b25a 100%);
+  border: 1.5px solid #ffeab0;
+  box-shadow: 0 0 0 3px #17110b, 0 6px 14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  font: 800 14px var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hero-tab .mono {
+  color: #2a1d05;
+  letter-spacing: 0;
+}
+.hero-tab .hero-net.up {
+  color: #0c5a2f;
+}
+.hero-tab .hero-net.down {
+  color: #8f1d1b;
+}
+.hero-tab .hero-blind {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+}
+.hero-net {
+  font-size: 14px;
+}
+/* the two cards fanned from a shared point below them, the right one overlapping the left */
+/* cards, dial and clock: the same body height and a caption row, so the three captions share a baseline */
+.hero-gauge {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.hero-gauge-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+}
+.hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 16px;
+  font: 700 12px/1 var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(245, 238, 215, 0.62);
+}
+.hero-caption.mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.hero-caption svg {
+  color: var(--c-gold-hi);
+  opacity: 0.85;
+}
+.hero-caption.is-up {
+  color: var(--c-up);
+}
+.hero-caption.is-down,
+.hero-caption.is-urgent {
+  color: var(--c-down);
+}
+.hero-caption.is-gold {
+  color: var(--c-gold-hi);
+}
+.hero-caption.is-chart {
+  color: var(--c-cream);
+}
+.hero-caption.is-empty {
+  visibility: hidden;
+}
+.hero-cards {
+  user-select: none;
+}
+.hero-fan {
+  padding-left: 4px;
+  /* lift the fan so the tilted corners stay clear of the caption */
+  translate: 0 -4px;
+}
+.hero-card {
+  display: inline-block;
+}
+/* fanned like the opponents' cards (same proportions, half-card overlap, same pivot), just larger */
+.hero-card + .hero-card,
+.hero-slot + .hero-slot {
+  margin-left: -38px;
+}
+.hero-cards .ccard-lg,
+.hero-slot {
+  width: 73px;
+  height: 100px;
+}
+/* the value sits in the card's top-left corner, like a playing-card index,
+   so the back card still reads where the front card covers it */
+.hero-cards .ccard-face {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 9px 0 0 8px;
+}
+.hero-cards .ccard-lg .ccard-mult {
+  font-size: 30px;
+}
+.hero-cards .ccard-lg .ccard-dir {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.hero-cards .ccard,
+.hero-slot {
+  transform-origin: 50% 150%;
+}
+/* the front card casts a shadow onto the one behind it */
+.hero-card + .hero-card {
+  filter: drop-shadow(-5px 2px 6px rgba(0, 0, 0, 0.4));
+}
+.hero-slot {
+  border-radius: 10px;
+  border: 1.5px dashed rgba(227, 181, 90, 0.28);
+  background: rgba(0, 0, 0, 0.14);
+}
+.hero-read {
+  transition: opacity 0.3s;
+}
+.hero-read .hero-gauge-body,
+.hero-clock .hero-gauge-body {
+  align-items: flex-end;
+}
+.hero-read.is-off {
+  opacity: 0.4;
+}
+.hero-read .hdial svg {
+  width: 150px;
+  height: 87px;
+}
+/* the needle dial in brass, green and red like the board */
+.hero .hd-track {
+  stroke: rgba(0, 0, 0, 0.4);
+}
+.hero .hdial-up .hd-fill {
+  stroke: var(--c-up);
+  filter: drop-shadow(0 0 5px rgba(43, 212, 125, 0.7));
+}
+.hero .hdial-down .hd-fill {
+  stroke: var(--c-down);
+  filter: drop-shadow(0 0 5px rgba(240, 82, 79, 0.7));
+}
+.hero .hd-tick {
+  stroke: rgba(246, 213, 139, 0.6);
+}
+.hero .hd-needle {
+  stroke: var(--c-gold-hi);
+  filter: drop-shadow(0 0 4px rgba(227, 181, 90, 0.8));
+}
+.hero .hd-hub {
+  fill: var(--c-gold);
+  stroke: #7a5418;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+.hero .hd-end {
+  fill: rgba(246, 213, 139, 0.65);
+}
+.hero .hdial-hand {
+  font-family: var(--font-ui);
+  font-weight: 800;
+}
+.hero .hb-long,
+.hero .hdial-up .hdial-val,
+.hero .hdial-up .hdial-word {
+  color: var(--c-up);
+  text-shadow: 0 0 14px rgba(43, 212, 125, 0.35);
+}
+.hero .hb-short,
+.hero .hdial-down .hdial-val,
+.hero .hdial-down .hdial-word {
+  color: var(--c-down);
+  text-shadow: 0 0 14px rgba(240, 82, 79, 0.35);
+}
+.hero .hdial-zero .hdial-val,
+.hero .hdial-zero .hdial-word {
+  color: var(--c-muted);
+}
+.hero .hdial-word {
+  font-family: var(--font-ui);
+}
+.hero-xp {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(245, 238, 215, 0.08);
+  overflow: hidden;
+}
+.hero-xp span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-gold-lo), var(--c-gold-hi));
+}
+
+/* the private live risk dial */
+.hero-read-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 150px;
+}
+.mval {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.mval b {
+  font-size: 24px;
+  font-weight: 800;
+}
+.mval span {
+  font-size: 13px;
+  color: rgba(245, 238, 215, 0.72);
+}
+.mval-up b {
+  color: var(--c-up);
+}
+.mval-down b {
+  color: var(--c-down);
+}
+.mval-zero b {
+  color: var(--c-muted);
+}
+.rdial {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 104px;
+  margin-top: 16px;
+}
+.rdial svg {
+  display: block;
+  overflow: visible;
+}
+.rdial-rim {
+  fill: none;
+  stroke: rgba(227, 181, 90, 0.55);
+  stroke-width: 1.5;
+}
+.rdial-red,
+.rdial-green {
+  fill: none;
+  stroke-width: 9;
+}
+.rdial-red {
+  stroke: #f0524f;
+  opacity: 0.55;
+}
+.rdial-green {
+  stroke: #2bd47d;
+  opacity: 0.55;
+}
+.rdial-down .rdial-red,
+.rdial-up .rdial-green {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+.rdial-down .rdial-red {
+  color: #f0524f;
+}
+.rdial-up .rdial-green {
+  color: #2bd47d;
+}
+.rdial-tick {
+  stroke: rgba(245, 238, 215, 0.35);
+  stroke-width: 1.5;
+}
+.rdial-tick.is-zero {
+  stroke: rgba(245, 238, 215, 0.85);
+  stroke-width: 2;
+}
+.rdial-lbl {
+  font: 600 10px var(--font-mono);
+  fill: rgba(245, 238, 215, 0.5);
+}
+.rdial-needle {
+  transform-box: view-box;
+  transform-origin: 90px 92px;
+  transition: transform 0.18s ease-out;
+}
+.rdial-needle path {
+  fill: #f6d58b;
+  stroke: #7a5418;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 4px rgba(227, 181, 90, 0.8));
+}
+.rdial-hub {
+  fill: #0b0b09;
+  stroke: var(--c-gold);
+  stroke-width: 2.5;
+}
+.rdial-title {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  translate: -50% 0;
+  font: 800 9px var(--font-ui);
+  letter-spacing: 0.16em;
+  color: var(--c-gold);
+  white-space: nowrap;
+}
+
+/* the clock: action timer / board window */
+.tring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+}
+.hero-clock .tring {
+  width: 88px;
+  height: 88px;
+}
+.hero-clock .tring svg {
+  width: 88px;
+  height: 88px;
+}
+.tring-other .tring-bar {
+  stroke: rgba(245, 238, 215, 0.45);
+}
+.tring::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #164a2c, #071b0f 75%);
+  border: 1.5px solid rgba(227, 181, 90, 0.55);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.6), 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.tring svg {
+  position: absolute;
+  inset: 0;
+}
+.tring b {
+  position: relative;
+}
+.tring-track {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 5;
+}
+.tring-bar {
+  fill: none;
+  stroke: var(--c-gold);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+.tring-urgent .tring-bar {
+  stroke: var(--c-down);
+}
+.tring-chart .tring-bar {
+  stroke: var(--c-cream);
+}
+.tring-hands {
+  stroke: rgba(246, 213, 139, 0.55);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  fill: rgba(246, 213, 139, 0.55);
+}
+.hero.is-turn .tring::before {
+  border-color: var(--c-gold-hi);
+}
+.tring b {
+  font-size: 24px;
+}
+
+/* ---------- action buttons ---------- */
+.cbtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 60px;
+  padding: 0 14px;
+  white-space: nowrap;
+  border-radius: 13px;
+  font: 700 22px var(--font-ui);
+  letter-spacing: 0.01em;
+  color: var(--c-text);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s, filter 0.2s, opacity 0.2s;
+}
+.cbtn:not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.cbtn:not(:disabled):active {
+  transform: translateY(1px);
+}
+.cbtn:disabled {
+  opacity: 0.55;
+  filter: saturate(0.5) brightness(0.8);
+  cursor: default;
+}
+/* Fold: burgundy leather with a brass rim */
+.cbtn-fold {
+  color: #ffe3dc;
+  background: linear-gradient(180deg, #6a2023 0%, #4a1316 55%, #300a0c 100%);
+  border: 2px solid rgba(227, 181, 90, 0.75);
+  box-shadow: 0 5px 0 #1a0506, 0 12px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+/* Call / Check: the table's emerald felt with a brass rim */
+.cbtn-call {
+  color: var(--c-cream);
+  background: linear-gradient(180deg, #227049 0%, #145234 55%, #0c3a23 100%);
+  border: 2px solid rgba(227, 181, 90, 0.75);
+  box-shadow: 0 5px 0 #062014, 0 12px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+/* Raise: polished gold */
+.cbtn-raise {
+  color: #2a1d05;
+  background: linear-gradient(180deg, #f8dc95 0%, #e3b55a 48%, #c9963c 52%, #e0b25a 100%);
+  border: 2px solid #ffeab0;
+  box-shadow: 0 5px 0 #7a5418, 0 12px 22px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.hero.is-turn .cbtn-raise:not(:disabled) {
+  animation: goldpulse 1.5s ease-in-out infinite;
+}
+/* off-turn, Fold / Check only arm a pre-selection: keep them quiet until armed */
+.hero:not(.is-turn) .cbtn:not(:disabled):not(.is-armed) {
+  opacity: 0.62;
+  filter: saturate(0.6);
+}
+/* an armed pre-selection (off-turn Fold / Check) */
+.cbtn.is-armed {
+  outline: 2.5px solid var(--c-gold-hi);
+  outline-offset: 3px;
+}
+@keyframes goldpulse {
+  50% {
+    box-shadow: 0 6px 0 #7a5418, 0 12px 22px rgba(0, 0, 0, 0.5), 0 0 26px rgba(227, 181, 90, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---------- banners ---------- */
+.sign {
+  left: 800px;
+  top: 650px;
+  translate: -50% -50%;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 34px;
+  border-radius: 16px;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(14, 14, 12, 0.96), rgba(6, 6, 5, 0.96));
+  border: 2px solid rgba(227, 181, 90, 0.75);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.sign-title {
+  font: 800 30px var(--font-ui);
+  letter-spacing: 0.04em;
+}
+.sign-sub {
+  font-size: 15px;
+  color: rgba(245, 238, 215, 0.9);
+}
+.sign-move {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+.sign-intro {
+  padding: 8px 22px;
+  border-color: rgba(245, 238, 215, 0.25);
+}
+.sign-intro .sign-title {
+  font-size: 18px;
+  color: rgba(245, 238, 215, 0.9);
+}
+.sign-win .sign-title,
+.sign-bigwin .sign-title,
+.sign-monster .sign-title {
+  background: linear-gradient(180deg, #fff1c4, #e3b55a 60%, #b8842f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sign-bigwin .sign-title {
+  font-size: 42px;
+}
+.sign-monster .sign-title {
+  font-size: 54px;
+}
+.sign-bigwin,
+.sign-monster {
+  border-color: var(--c-gold-hi);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 50px rgba(227, 181, 90, 0.35);
+}
+.sign-lose,
+.sign-nosd,
+.sign-split {
+  border-color: rgba(245, 238, 215, 0.35);
+}
+.sign-void {
+  border-color: rgba(255, 166, 61, 0.8);
+}
+.sign-void .sign-title {
+  font-size: 22px;
+  color: var(--amber);
+}
+.sign-bluff,
+.sign-badbeat {
+  left: 1290px;
+  top: 791px;
+  padding: 8px 18px;
+}
+.sign-bluff {
+  border: 2px solid var(--private);
+}
+.sign-bluff .sign-title {
+  font-size: 26px;
+  color: var(--private);
+}
+.sign-badbeat {
+  border-color: var(--c-down);
+}
+.sign-badbeat .sign-title {
+  font-size: 20px;
+  color: var(--c-down);
+}
+.nexthand {
+  translate: -50% -50%;
+  z-index: 4;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(3, 12, 7, 0.8);
+  border: 1px solid rgba(245, 238, 215, 0.18);
+  font: 600 15px var(--font-ui);
+}
+.nexthand b {
+  color: var(--c-gold-hi);
+  margin-left: 4px;
+}
+.xptoast {
+  right: 26px;
+  top: 736px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 230px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(8, 8, 7, 0.95);
+  border: 1px solid rgba(227, 181, 90, 0.5);
+  font-size: 13px;
+}
+.xptoast-level {
+  font: 800 20px var(--font-ui);
+  color: var(--c-gold-hi);
+  text-align: center;
+}
+.xptoast-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.xptoast-line b {
+  color: var(--c-gold-hi);
+}
+.xptoast-line.is-private span {
+  color: var(--private);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* a pod changes place without sliding */
+  .pod {
+    transition: opacity 0.3s, filter 0.3s;
+  }
+  .hero.is-turn .cbtn-raise:not(:disabled) {
+    animation: none !important;
+  }
+  /* "sending…": a fading ring instead of a turning one */
+  .spinner {
+    border-right-color: currentColor;
+    animation: spinner-fade 1.2s ease-in-out infinite;
+  }
+}
+@keyframes spinner-fade {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* action labels on the brass name plate */
+.hero-tab .alabel-fold {
+  color: #ffd9d3;
+  background: #4a1316;
+  border-color: #300a0c;
+}
+
+/* Play the Market, Phase B: a short glow when the live price crosses OPEN. Off under reduced
+   motion (the component also skips it there). */
+.mchart-plot.is-cross-up,
+.mchart-plot.is-cross-down {
+  animation: mchart-cross 700ms ease-out;
+}
+.mchart-plot.is-cross-up { --cross: rgba(43, 212, 125, 0.45); }
+.mchart-plot.is-cross-down { --cross: rgba(240, 82, 79, 0.45); }
+@keyframes mchart-cross {
+  0% { box-shadow: inset 0 0 0 0 transparent; }
+  25% { box-shadow: inset 0 0 22px 2px var(--cross); }
+  100% { box-shadow: inset 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mchart-plot.is-cross-up,
+  .mchart-plot.is-cross-down { animation: none; }
+}
+
+/* Play the Market, Phase B: the live P&L meter in points, large, with the % beside it. */
+.hero-caption.hero-pts {
+  text-transform: none;
+  height: 28px;
+  gap: 8px;
+  align-items: baseline;
+}
+.hero-pts b {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+.hero-pts small {
+  font-size: 12px;
+  color: rgba(245, 238, 215, 0.78);
+}
+
+/* ---------- Cash Out (doc 02): the hero's own switch, lock caption and showdown tag ---------- */
+.cashout {
+  --lock: #78e6ff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cashout-panel {
+  position: absolute;
+  right: 18px;
+  bottom: calc(100% + 16px);
+  width: 270px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(7, 18, 12, 0.92);
+  border: 1.5px solid rgba(227, 181, 90, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.cashout.is-on {
+  border-color: var(--lock);
+  box-shadow: 0 0 0 1px var(--lock), 0 0 22px rgba(120, 230, 255, 0.35);
+}
+.cashout-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream, #f5eed7);
+  font: 800 14px var(--font-ui);
+  text-align: left;
+  cursor: pointer;
+}
+.cashout-switch:focus-visible {
+  outline: 2px solid var(--lock);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.cashout-knob {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(245, 238, 215, 0.18);
+  border: 1px solid rgba(245, 238, 215, 0.35);
+  transition: background 0.15s;
+}
+.cashout-knob::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5eed7;
+  transition: translate 0.15s;
+}
+.cashout.is-on .cashout-knob {
+  background: var(--lock);
+  border-color: var(--lock);
+}
+.cashout.is-on .cashout-knob::after {
+  translate: 16px 0;
+  background: #062029;
+}
+.cashout-title {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(245, 238, 215, 0.85);
+}
+.cashout-hint {
+  font: 600 11px/1.3 var(--font-ui);
+  color: rgba(245, 238, 215, 0.78);
+}
+.hero-pts.is-locked b,
+.mt-pts.is-locked {
+  color: #78e6ff;
+}
+.pod-cashout {
+  display: block;
+  margin-top: 2px;
+  font: 800 11px var(--font-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #78e6ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cashout-knob,
+  .cashout-knob::after {
+    transition: none;
+  }
+}
