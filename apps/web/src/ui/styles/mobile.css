@@ -1,0 +1,951 @@
+/* The table on a phone (MobileTable.tsx). Own layout in CSS pixels, not the 1600×1000 stage.
+   Portrait: opponents and the chart at the top, board prices and the pot in the middle, your
+   dock fixed at the bottom. Landscape: the same parts in two columns. Every tap target is at
+   least 48 px. Safe-area insets need viewport-fit=cover (app/layout.tsx). Same casino
+   materials as table.css. */
+
+.mt {
+  --hud-h: 56px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-left: var(--safe-l);
+  padding-right: var(--safe-r);
+  font-family: var(--font-ui);
+  color: var(--c-text);
+  background: radial-gradient(ellipse 90% 60% at 50% 40%, #0a1d13 0%, #08140e 55%, #050b09 100%);
+}
+.mt-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: calc(var(--hud-h) + var(--safe-t)) 8px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- opponents ---------- */
+.mt-opps {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.mt-empty {
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+.mpod {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "top top"
+    "name name"
+    "row row"
+    "under under";
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 6px 5px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20, 30, 24, 0.92), rgba(8, 14, 11, 0.92));
+  border: 1px solid rgba(227, 181, 90, 0.35);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.mpod.is-acting {
+  border-color: var(--c-gold-hi);
+  box-shadow: 0 0 0 1px var(--c-gold-hi), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.mpod.is-folded,
+.mpod.is-out {
+  opacity: 0.55;
+}
+.mpod.is-winner {
+  border-color: var(--c-gold-hi);
+  box-shadow: 0 0 0 1px var(--c-gold-hi), 0 0 18px rgba(227, 181, 90, 0.45);
+}
+.mpod-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.mpod .timerring {
+  flex: none;
+}
+.mpod-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  border-width: 1.5px;
+}
+.mpod-cards {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+.mpod-cards .ccard-sm {
+  width: 24px;
+  height: 34px;
+}
+.mpod-cards .ccard-sm .ccard-dir {
+  font-size: 0;
+}
+.mpod-cards .ccard-sm .ccard-dir::first-letter {
+  font-size: 9px;
+}
+.mpod-cards.is-revealed .ccard-sm {
+  width: 30px;
+  height: 40px;
+}
+.mpod-cards .ccard-sm .ccard-mult {
+  font-size: 13px;
+}
+.mpod-cards .ccard-back-mark {
+  font-size: 11px;
+}
+.mpod-name {
+  grid-area: name;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font: 800 12px var(--font-ui);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.mpod-name-t {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mpod-name .pod-bot {
+  flex: none;
+  padding: 0 4px;
+  font-size: 9px;
+  color: var(--c-gold-hi);
+  border-color: rgba(246, 213, 139, 0.7);
+}
+.mpod-row {
+  grid-area: row;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+}
+.mpod-stack {
+  color: rgba(245, 238, 215, 0.9);
+}
+.mpod-bet {
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2a1d05;
+  background: linear-gradient(180deg, #f8dc95, #e3b55a);
+}
+.mpod-blind {
+  padding: 0 4px;
+  border-radius: 4px;
+  font: 800 9px var(--font-ui);
+  letter-spacing: 0.06em;
+  color: var(--c-cream);
+  border: 1px solid rgba(245, 238, 215, 0.4);
+}
+.mpod-under {
+  grid-area: under;
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+.mt .alabel {
+  font-size: 9px;
+  padding: 3px 7px;
+}
+.mpod .pod-score {
+  font: 800 10px var(--font-ui);
+  white-space: nowrap;
+}
+.mpod .pod-score .up,
+.mpod .pod-net.up {
+  color: var(--c-up);
+}
+.mpod .pod-score .down,
+.mpod .pod-net.down {
+  color: var(--c-down);
+}
+.mpod .pod-net {
+  font-size: 12px;
+  font-weight: 800;
+}
+.mpod-emote {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-size: 22px;
+  pointer-events: none;
+}
+.mpod-dc {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  translate: -50% 0;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #3a2406;
+  color: var(--amber);
+}
+.mt-dealer {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: 50%;
+  font: 900 11px var(--font-ui);
+  color: #1d1a12;
+  background: radial-gradient(circle at 38% 32%, #fffdf3, #e8dfc4);
+  border: 1.5px solid #8a6a2c;
+}
+
+/* ---------- the chart ---------- */
+.mt-chart {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 150px;
+}
+.mt .mchart-rail {
+  padding: 3px;
+  border-radius: 18px;
+}
+.mt .mchart-rail::before {
+  inset: 1px;
+  border-radius: 17px;
+}
+.mt .mchart-band {
+  --band: 4px;
+  border-radius: 15px;
+}
+.mt .mchart-gem {
+  display: none;
+}
+.mt .mchart {
+  padding: 6px 6px 6px;
+  border-radius: 12px;
+}
+.mt .mchart-head {
+  display: flex;
+  gap: 8px;
+  padding: 0 4px 6px;
+}
+.mt .mchart-quote {
+  gap: 6px;
+  min-width: 0;
+}
+.mt .mchart-sol {
+  width: 20px;
+  height: 20px;
+}
+.mt .mchart-pair {
+  font-size: 12px;
+}
+.mt .mchart-price {
+  font-size: 15px;
+}
+.mt .mchart-ch,
+.mt .mchart-note {
+  font-size: 11px;
+}
+/* the board prices have their own row on a phone */
+.mt .mtrack {
+  display: none;
+}
+.mt .mchart-plot {
+  padding: 4px 2px 2px 0;
+  border-radius: 10px;
+}
+.mt .mchart-void {
+  font-size: 13px;
+}
+.mt-signs {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.mt .sign {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  max-width: 92%;
+  padding: 8px 14px;
+  white-space: normal;
+  border-radius: 12px;
+}
+.mt .sign-title {
+  font-size: 20px;
+}
+.mt .sign-intro .sign-title {
+  font-size: 14px;
+}
+.mt .sign-bigwin .sign-title {
+  font-size: 26px;
+}
+.mt .sign-monster .sign-title {
+  font-size: 30px;
+}
+.mt .sign-void .sign-title {
+  font-size: 17px;
+}
+.mt .sign-sub {
+  font-size: 12px;
+}
+.mt .sign-move {
+  font-size: 10px;
+}
+.mt .sign-bluff,
+.mt .sign-badbeat {
+  left: auto;
+  right: 8px;
+  top: auto;
+  bottom: 8px;
+  translate: 0 0;
+  padding: 6px 10px;
+}
+.mt .sign-bluff .sign-title {
+  font-size: 18px;
+}
+.mt .sign-badbeat .sign-title {
+  font-size: 15px;
+}
+.mt-toast {
+  position: absolute;
+  right: 8px;
+  top: 40px;
+  z-index: 6;
+  max-width: 70%;
+  pointer-events: none;
+}
+.mt .xptoast {
+  position: static;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+
+/* ---------- board prices and pot ---------- */
+.mt-mid {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.mt-pot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 86px;
+  min-height: 48px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 40%, #145234, #0c3a23 70%, #072414);
+  border: 1.5px solid rgba(227, 181, 90, 0.7);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+}
+.mt-pot.is-empty {
+  opacity: 0.7;
+}
+.mt-pot .cpile {
+  transform: scale(0.7);
+  transform-origin: center;
+}
+.mt-pot-read {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+.mt-pot-read small {
+  font: 800 9px var(--font-ui);
+  letter-spacing: 0.12em;
+  color: rgba(245, 238, 215, 0.7);
+}
+.mt-pot-read .mono,
+.mt-pot-read b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--c-gold-hi);
+}
+.mt-board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 2px;
+  border-radius: 9px;
+  background: rgba(10, 16, 13, 0.85);
+  border: 1px solid rgba(227, 181, 90, 0.25);
+}
+.mt-slot b {
+  font: 800 10px var(--font-ui);
+  letter-spacing: 0.1em;
+  color: rgba(245, 238, 215, 0.72);
+}
+.mt-slot span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: clip;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: rgba(245, 238, 215, 0.6);
+}
+.mt-slot.is-done {
+  border-color: rgba(227, 181, 90, 0.6);
+  background: linear-gradient(180deg, #1d1f1d, #111312);
+}
+.mt-slot.is-done span {
+  color: var(--c-cream);
+}
+.mt-slot.is-done.is-close {
+  border-color: var(--c-gold-hi);
+}
+.mt-slot.is-done.is-close b {
+  color: var(--c-gold-hi);
+}
+.mt-slot.is-active {
+  border-color: var(--c-cream);
+}
+.mt-slot.is-active span {
+  color: var(--c-cream);
+}
+.mt-slot span.up {
+  color: var(--c-up);
+}
+.mt-slot span.down {
+  color: var(--c-down);
+}
+
+/* ---------- live banners, in the flow ---------- */
+/* On a short phone the chart gives way, so a banner and its button never end up behind the dock. */
+.mt-main:has(.live-banner) .mt-chart {
+  min-height: 110px;
+}
+.mt-main:has(.live-banner ~ .live-banner) .mt-chart {
+  min-height: 34px;
+}
+.mt-banners {
+  flex: none;
+}
+.mt .live-banners {
+  position: static;
+  transform: none;
+  width: auto;
+  gap: 6px;
+}
+.mt .live-banner {
+  padding: 8px 10px;
+  font-size: 13px;
+  box-shadow: none;
+}
+.mt .live-banner .nbtn {
+  height: auto;
+  min-height: 48px;
+  padding: 0 18px;
+}
+.mt .live-firstdeal {
+  position: static;
+  display: block;
+  text-align: center;
+}
+
+/* ---------- your dock ---------- */
+.mt-dock {
+  /* up and down text on the green felt: lighter than the chart's pair, for AA */
+  --c-up: #74eaa9;
+  --c-down: #ffb0aa;
+  flex: none;
+  display: grid;
+  gap: 8px;
+  padding: 8px 10px calc(8px + var(--safe-b));
+  border-radius: 18px 18px 0 0;
+  background:
+    radial-gradient(ellipse 80% 120% at 50% 0%, rgba(34, 112, 73, 0.55), transparent 70%),
+    linear-gradient(180deg, #0f3a24 0%, #0a2818 60%, #071c11 100%);
+  border-top: 2px solid #c9984f;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 234, 176, 0.25);
+}
+.mt-dock.is-winner {
+  border-top-color: var(--c-gold-hi);
+}
+.mt-me {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 70px;
+}
+.mt-cards {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 4px 2px 2px;
+}
+.mt-card + .mt-card {
+  margin-left: -4px;
+}
+.mt-cards .ccard-md {
+  width: 48px;
+  height: 66px;
+}
+.mt-cards .ccard-md .ccard-dir {
+  font-size: 8px;
+}
+.mt-cards .ccard-md .ccard-mult {
+  font-size: 22px;
+}
+.mt-cards .ccard-md .ccard-back-mark {
+  font-size: 16px;
+}
+.mt-slotcard {
+  display: inline-block;
+  width: 44px;
+  height: 62px;
+}
+.mt-slotcard + .mt-slotcard {
+  margin-left: -12px;
+}
+.mt-dealer-me {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+}
+.mt-read {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.mt-hand {
+  height: auto;
+  font-size: 12px;
+}
+.mt-hand.is-zero {
+  color: rgba(245, 238, 215, 0.72);
+}
+.mt-hand.is-flat {
+  color: var(--c-cream);
+}
+.mt-meter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.mt-meter.is-off {
+  opacity: 0.45;
+}
+.mt-meter .hdial svg {
+  display: block;
+  width: 56px;
+  height: auto;
+}
+.mt-meter .hd-track {
+  stroke: rgba(0, 0, 0, 0.45);
+}
+.mt-meter .hdial-up .hd-fill {
+  stroke: var(--c-up);
+}
+.mt-meter .hdial-down .hd-fill {
+  stroke: var(--c-down);
+}
+.mt-meter .hd-needle {
+  stroke: var(--c-gold-hi);
+}
+.mt-meter .hd-hub {
+  fill: var(--c-gold);
+}
+.mt-meter b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.mt-meter b.up {
+  color: var(--c-up);
+}
+.mt-meter b.down {
+  color: var(--c-down);
+}
+.mt-meter b.is-zero {
+  color: rgba(245, 238, 215, 0.6);
+}
+.mt-you {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  font: 700 12px var(--font-ui);
+  white-space: nowrap;
+}
+.mt-you > span:first-child {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 238, 215, 0.7);
+}
+.mt-you .mono {
+  color: var(--c-gold-hi);
+}
+.mt-you .mpod-bet {
+  color: #2a1d05; /* dark ink on the gold chip, not gold on gold */
+}
+.mt-you .hero-net.up {
+  color: var(--c-up);
+}
+.mt-you .hero-net.down {
+  color: var(--c-down);
+}
+.mt-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.mt-clock .hero-gauge-body {
+  height: auto;
+}
+.mt-clock .tring,
+.mt-clock .tring svg {
+  width: 52px;
+  height: 52px;
+}
+.mt-clock .tring b {
+  font-size: 15px;
+}
+.mt-clock .hero-caption {
+  height: 12px;
+  max-width: 80px;
+  overflow: hidden;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.mt-dock.is-turn .tring::before {
+  border-color: var(--c-gold-hi);
+}
+.mt-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.mt-actions .cbtn {
+  height: 52px;
+  min-height: 48px;
+  padding: 0 6px;
+  border-radius: 12px;
+  font-size: 16px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-actions .cbtn:not(:disabled):hover {
+  transform: none;
+}
+.mt-dock.is-turn .cbtn-raise:not(:disabled) {
+  animation: goldpulse 1.5s ease-in-out infinite;
+}
+.mt-dock:not(.is-turn) .cbtn:not(:disabled):not(.is-armed) {
+  opacity: 0.62;
+  filter: saturate(0.6);
+}
+
+/* ---------- landscape: two columns ---------- */
+@media (orientation: landscape) {
+  .mt.has-dock {
+    flex-direction: row;
+  }
+  .mt-main {
+    padding-bottom: calc(8px + var(--safe-b));
+  }
+  .mt-dock {
+    width: clamp(250px, 38vw, 330px);
+    align-content: end;
+    padding: calc(var(--hud-h) + var(--safe-t) + 4px) 10px calc(8px + var(--safe-b));
+    border-radius: 18px 0 0 0;
+    border-top: 0;
+    border-left: 2px solid #c9984f;
+  }
+  .mt-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .mt-actions .cbtn {
+    height: 48px;
+  }
+  /* opponents as short rows so the chart keeps its height */
+  .mpod {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "top name"
+      "top row"
+      "top under";
+    column-gap: 6px;
+    row-gap: 1px;
+    padding: 4px 6px;
+  }
+  .mpod .mpod-blind {
+    display: none;
+  }
+  /* the BOT badge sits on the avatar's lower edge, so the name keeps its width */
+  .mpod-name .pod-bot {
+    position: absolute;
+    left: 6px;
+    top: 35px;
+    width: 40px;
+    padding: 0;
+    text-align: center;
+    font-size: 8px;
+    line-height: 12px;
+    background: #0b130e;
+  }
+  .mpod-top .mpod-cards {
+    display: none;
+  }
+  .mpod-under {
+    min-height: 16px;
+  }
+  .mt-chart {
+    min-height: 120px;
+  }
+}
+
+/* ---------- the HUD on a phone ---------- */
+@media (max-width: 900px), (max-height: 500px) {
+  .hud {
+    top: max(4px, env(safe-area-inset-top, 0px));
+    gap: 4px;
+  }
+  .hud-l {
+    left: max(6px, env(safe-area-inset-left, 0px));
+    max-width: calc(100vw - 172px);
+  }
+  .hud-r {
+    right: max(6px, env(safe-area-inset-right, 0px));
+  }
+  .hud-plate {
+    height: 52px;
+    gap: 4px;
+    padding: 0 6px 0 2px;
+    min-width: 0;
+  }
+  .hud-plate-r {
+    padding: 0 2px;
+    gap: 0;
+  }
+  /* 48 px tap targets; the coin and icons are drawn inside */
+  .hud-home {
+    isolation: isolate;
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: 0;
+  }
+  .hud-home::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #ffeab0, #e3b55a 55%, #a8792a);
+    border: 2px solid #17110b;
+  }
+  .hud-table {
+    min-width: 0;
+  }
+  .hud-table b,
+  .hud-table small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hud-devnet {
+    flex: none;
+    font-size: 8px;
+  }
+  .hud-icon,
+  .hud-icons .pill {
+    width: 48px;
+    height: 48px;
+  }
+  .hud-icons .pill:disabled {
+    opacity: 0.45;
+  }
+  .hud-icon svg,
+  .hud-icons .pill svg {
+    width: 20px;
+    height: 20px;
+  }
+  .hud-fair,
+  .tb-fair {
+    position: fixed;
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .emotepick-pop {
+    right: 0;
+    left: auto;
+    max-width: calc(100vw - 16px);
+  }
+  .emotepick-pop button {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+@media (max-width: 420px) {
+  /* room for the icons: the off-table balance is on the wallet page; your stack is in the dock */
+  .hud-balance {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-dock.is-turn .cbtn-raise:not(:disabled) {
+    animation: none !important;
+  }
+}
+
+/* ---------- the other pages on a phone: nothing runs off the side ---------- */
+@media (max-width: 560px) {
+  .topbar.shellnav {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .snav-play {
+    padding: 0 14px;
+  }
+  .shell {
+    padding: 20px 12px 72px;
+  }
+  .hubcard {
+    min-width: 0;
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+  .live-join,
+  .live-made {
+    flex-wrap: wrap;
+  }
+  .live-join input,
+  .live-made input {
+    min-width: 0;
+    flex: 1 1 160px;
+  }
+  /* the lobby's table becomes one card per row */
+  .live-tables thead {
+    display: none;
+  }
+  .live-tables,
+  .live-tables tbody,
+  .live-tables tr,
+  .live-tables td {
+    display: block;
+  }
+  .live-tables tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .live-tables td {
+    padding: 2px 0;
+    border: 0;
+  }
+  .live-row-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .live-row-actions .pill {
+    min-height: 48px;
+  }
+}
+
+/* Play the Market, Phase B: points first and large, the % small beside it. */
+.mt-meter b.mt-pts {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.mt-meter b.mt-pts small {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(245, 238, 215, 0.8);
+}
+
+/* Cash Out in the phone dock: one slim row above the actions, no box, so the dock grows little */
+.cashout-dock {
+  gap: 0;
+}
+.cashout-dock.is-on {
+  box-shadow: none;
+}
+.cashout-dock .cashout-switch {
+  min-height: 48px;
+  width: 100%;
+}
+.cashout-dock .cashout-hint {
+  margin-top: -6px;
+}
+/* The tutorial's bubble gives the same instruction; keep the hint for screen readers only. */
+.is-tutorial .cashout-dock .cashout-hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* At 360×640 the tutorial bubble needs the room: closer rows while the switch shows. */
+.is-tutorial .mt-dock:has(.cashout-dock) {
+  gap: 2px;
+}
