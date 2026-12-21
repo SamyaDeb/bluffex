@@ -1,0 +1,9 @@
+{
+  "name": "@bluffex/progress",
+  "private": true,
+  "type": "module",
+  "description": "XP, levels and a humans-only leaderboard from public settled hands. Reads only public Table and Hand data; never logs in.",
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run", "start": "tsx src/progress.ts" },
+  "dependencies": { "@bluffex/protocol": "workspace:*", "@solana/web3.js": "^1.98.4", "tsx": "^4.23.15" },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.3", "vitest": "^5.1.2" }
+}
