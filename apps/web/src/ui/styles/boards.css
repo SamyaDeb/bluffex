@@ -1,0 +1,162 @@
+/* The game page's minimal overlay (corner controls instead of the navbar). */
+
+/* ---------- game page HUD instead of the navbar ---------- */
+.table-page.is-hud .stage-wrap {
+  height: 100vh;
+  height: 100dvh;
+}
+.hud {
+  position: fixed;
+  top: 14px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px var(--font-ui);
+  color: #f5eed7;
+}
+.hud-l {
+  left: 18px;
+}
+.hud-r {
+  right: 18px;
+}
+/* top-left: one plate, like a table placard */
+.hud-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  background: rgba(6, 14, 10, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(227, 181, 90, 0.35);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.hud-home {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 13px;
+  color: #10351f;
+  text-decoration: none;
+  background: radial-gradient(circle at 38% 32%, #ffeab0, #e3b55a 55%, #a8792a);
+  border: 2px solid #17110b;
+  transition: filter 0.15s;
+}
+.hud-home:hover {
+  filter: brightness(1.1);
+}
+.hud-table {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.hud-table b {
+  font: 800 11px var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hud-table small {
+  font: 500 10px var(--font-ui);
+  color: rgba(245, 238, 215, 0.55);
+}
+.hud-devnet {
+  padding: 2px 6px;
+  border: 1px solid rgba(227, 181, 90, 0.6);
+  border-radius: 5px;
+  color: #e3b55a;
+  /* long labels stack on two lines so the plate stays clear of the chart */
+  width: min-content;
+  text-align: center;
+  font: 800 9px/1.15 var(--font-ui);
+  letter-spacing: 0.1em;
+}
+/* top-right: one placard with the balance and the icon buttons */
+.hud-plate-r {
+  gap: 2px;
+  padding: 0 4px;
+}
+.hud-balance {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid rgba(227, 181, 90, 0.25);
+  white-space: nowrap;
+}
+.hud-balance-coin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font: 800 13px var(--font-ui);
+  color: #2a1d05;
+  background: radial-gradient(circle at 38% 32%, #ffeab0, #e3b55a 55%, #a8792a);
+  border: 2px solid #17110b;
+}
+.hud-balance .mono {
+  font-size: 15px;
+  font-weight: 800;
+  color: #f6d58b;
+}
+.hud-balance small {
+  width: min-content;
+  white-space: normal;
+  font: 600 9px/1.15 var(--font-ui);
+  letter-spacing: 0.08em;
+  color: rgba(245, 238, 215, 0.55);
+}
+.hud-icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.hud-icon,
+.hud-icons .pill {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  color: rgba(245, 238, 215, 0.75);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+/* icon-only: hide the button labels, keep the svg */
+.hud-icons .pill {
+  font-size: 0;
+  gap: 0;
+}
+.hud-icon svg,
+.hud-icons .pill svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.hud-icons .emotepick {
+  display: flex;
+}
+.hud-icon:hover,
+.hud-icons .pill:hover {
+  color: #f6d58b;
+  background: rgba(227, 181, 90, 0.12);
+}
+.hud-fair {
+  top: 50px;
+  right: 0;
+  left: auto;
+}
+
+.hero .hb-flat {
+  color: var(--c-cream);
+}
