@@ -1,0 +1,14 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!packages
+!services
+!apps/web/package.json
+!apps/web/src/game
+**/node_modules
+**/.next
+**/.env*
+**/*.log
+**/*-keypair.json
+**/test
