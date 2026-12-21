@@ -8,7 +8,7 @@ for (let i = 0; i < RUNS; i++) {
   const ctx = await context(), page = await ctx.newPage(), errors = watchConsole(page, `run${i + 1}`), before = await sol();
   const run: any = { run: i + 1 };
   try {
-    await page.goto(APP);
+    await page.goto(`${APP}/`);
     await page.getByTestId("play-now").waitFor();
     const t0 = Date.now();
     await page.getByTestId("play-now").click();

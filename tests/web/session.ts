@@ -15,7 +15,7 @@ let prompts = 0, shown = false, watching = true;
 let calling = true;
 const autoCall = (p: Page) => (async () => { while (calling) { try { if ((await attr("turn")) === "1") await p.locator(".cbtn-call").click({ timeout: 2000 }); for (const b of ["banner-satout", "banner-short"]) if (await p.getByTestId(b).isVisible()) { if (b === "banner-short") ev.topped_up = true; await p.getByTestId(b).locator("button").click({ timeout: 2000 }); } } catch {} await sleep(300); } })();
 try {
-  await page.goto(APP);
+  await page.goto(`${APP}/`);
   await page.evaluate(async () => {
     localStorage.setItem("bluffex.test.sessionSeconds", "90");
     // Drop this browser's stored sessions (they hold no funds) so a short one is made.

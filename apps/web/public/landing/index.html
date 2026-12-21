@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Bluffex — Poker played on the chart</title>
+    <link rel="icon" href="/landing/eyes.svg" />
+    <link rel="preload" href="/landing/fonts/spark.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/landing/style.css" />
+    <script type="module" src="/landing/src/main.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="symbols" aria-hidden="true">
+      <symbol id="eyes" viewBox="0 0 84 31">
+        <path
+          d="M1 1Q1 20 14 27C23 32 34 31 37 24L30 20Q22 21 21 14ZM83 1Q83 20 70 27C61 32 50 31 47 24L54 20Q62 21 63 14Z"
+        />
+      </symbol>
+      <symbol id="cube" viewBox="0 0 40 40">
+        <path
+          d="M2 10V2H10M30 2H38V10M38 30V38H30M10 38H2V30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+        />
+        <path d="M7 13L20 6 33 13 20 20ZM6 15L19 22V35L6 28ZM34 15L21 22V35L34 28Z" opacity=".36" />
+      </symbol>
+      <symbol id="flame" viewBox="0 0 50 34">
+        <path
+          d="M2 33Q-2 25 6 21L7 26Q10 22 8 17T14 9Q12 16 17 16C12 4 23 5 25 0Q24 6 29 7L28 11Q36 12 33 4Q40 9 37 18Q42 16 41 13C47 19 41 26 48 24Q46 28 50 33L42 30L40 25L37 30L38 21Q33 22 33 15Q26 23 24 14Q22 20 17 19L17 25L12 21L13 29L8 28L7 33ZM16 26L23 29Q19 34 16 26M33 26L26 29Q30 34 33 26"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <div class="brand-area">
+        <a href="#home" class="logo" aria-label="Bluffex home"
+          ><svg><use href="#eyes" /></svg><b>BLUFFEX</b></a
+        >
+      </div>
+      <nav aria-label="Main">
+        <a href="#platform">Cash Out</a><a href="#game">Cards</a><a href="#guilds">Features</a
+        ><a href="#company">About</a>
+      </nav>
+      <div class="actions">
+        <div class="pill top">
+          <button class="light" data-panel="login">Wallet</button><a href="/live" class="dot">Play Now</a>
+        </div>
+        <button aria-label="Toggle navigation" aria-expanded="false" class="menu"><i></i><i></i></button>
+      </div>
+    </header>
+    <main>
+      <section class="scene home" aria-label="Welcome">
+        <canvas id="fire" class="art" aria-hidden="true"></canvas>
+
+        <span class="counter" aria-hidden="true"></span>
+        <div class="copy hero">
+          <p class="eyebrow">Poker on the live SOL chart</p>
+          <h1><span>Poker played</span><span>On the chart.</span></h1>
+          <p>
+            Your two cards are a secret position. The live SOL<br />
+            price is the flop, the turn and the river.
+          </p>
+          <div class="pill play">
+            <a href="/live" class="light" data-testid="play-now">Play Now</a><a href="#platform" class="dot">How It Works</a>
+          </div>
+        </div>
+      </section>
+      <section class="scene wheel" aria-label="The secret cash out">
+        <div class="copy limitless">
+          <p class="eyebrow">The Secret Cash Out</p>
+          <h2><span>Bank your score</span><span>Keep bluffing.</span></h2>
+          <p>
+            Lock in your score on the flop or the turn and bet on.<br />Nobody can tell if you are
+            safe or still exposed.
+          </p>
+        </div>
+      </section>
+      <section class="scene treasure" aria-label="How a hand is won">
+        <canvas id="vault" class="art" aria-hidden="true"></canvas>
+        <div class="copy magic">
+          <p class="eyebrow">How A Hand Is Won</p>
+          <h2><span>The best score</span><span>Takes the pot.</span></h2>
+          <p>
+            Your score is your position times the move in SOL. Be the highest <br />at showdown, or make
+            everyone else fold.
+          </p>
+        </div>
+        <div class="copy thrill">
+          <p class="eyebrow">EXPLORE THE GAME</p>
+          <h2><span>Made for</span><span>The bluff.</span></h2>
+        </div>
+      </section>
+      <section class="scene games" aria-label="Cards and moves"><div class="deck"></div></section>
+      <section class="scene platform" aria-label="Features">
+        <div class="paper">
+          <div class="copy streak">
+            <p class="eyebrow">Why Play Bluffex</p>
+            <h2><span>Easy to start</span><span>Hard to read.</span></h2>
+          </div>
+          <div class="grid">
+            <article>
+              <img data-illustration="prism" alt="" /><small>01</small>
+              <div>
+                <h3>Two cards<br />one position</h3>
+                <p>Long or Short, from 1× to 5×. Add your two secret cards to get your position.</p>
+              </div>
+            </article>
+            <article>
+              <img data-illustration="lucky" alt="" /><small>02</small>
+              <div>
+                <h3>No wallet app<br />no SOL needed</h3>
+                <p>Press Play Now and get test USDC to sit down.</p>
+              </div>
+            </article>
+            <article class="rewards">
+              <canvas id="crystal" class="art" aria-hidden="true"></canvas><small>03</small>
+              <div>
+                <h3>Moment cards<br />for special hands</h3>
+                <p>Claim a cosmetic card for a standout hand and keep it in your own wallet.</p>
+                <ol>
+                  <li>Winning your first hand</li>
+                  <li>Coming from behind on the river</li>
+                  <li>Beating a full table</li>
+                  <li>Winning on a hot streak</li>
+                </ol>
+              </div>
+            </article>
+            <article>
+              <img data-illustration="chips" alt="" /><small>04</small>
+              <div>
+                <h3>Play anywhere</h3>
+                <p>
+                  Open it in a browser on your phone or
+                  computer. Tables seat 2 to 4, and bots are always labelled.
+                </p>
+              </div>
+            </article>
+            <article class="safe">
+              <img data-illustration="ribbons" alt="" /><small>05</small>
+              <div>
+                <h3>Your cards<br />stay sealed</h3>
+                <p>
+                  Each hand is sealed to a key that only your browser holds. No plain card is ever stored.
+                </p>
+              </div>
+            </article>
+            <article>
+              <img data-illustration="support" alt="" /><small>06</small>
+              <div>
+                <h3>Learn the game</h3>
+                <p>
+                  Play the guided tutorial hand, or use the practice table. Nothing there is on-chain.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="scene finale" aria-label="Stay in the game">
+        <canvas id="aurora" class="art" aria-hidden="true"></canvas>
+        <div class="signoff">
+          <a href="#home" class="logo"
+            ><svg><use href="#eyes" /></svg><b>BLUFFEX</b></a
+          >
+          <p>
+            Bluffex runs on Solana devnet with test USDC only, so nothing<br />
+            has cash value. The chart decides who wins the pot.
+          </p>
+        </div>
+        <form class="copy newsletter">
+          <label for="email" class="eyebrow">STAY IN THE GAME.</label>
+          <div class="field">
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              aria-label="Your email"
+              id="email"
+              required
+            />
+            <h2><span>Your email</span></h2>
+            <button aria-label="Join newsletter">→</button>
+          </div>
+          <p aria-live="polite">
+            Email updates are not open yet.<br />Press Play Now to take a seat today.
+          </p>
+        </form>
+      </section>
+      <canvas id="portal" aria-hidden="true"></canvas>
+    </main>
+    <aside>
+      <a class="next" href="#game"
+        ><svg><use href="#cube" /></svg>Step into the game.<br />See what your cards can do.</a
+      >
+      <a href="#join" class="pill join"
+        ><svg><use href="#flame" /></svg><span class="light">Join Bluffex</span></a
+      >
+      <p>Behind every bet,<br />another bluff begins.</p>
+    </aside>
+    <dialog>
+      <button class="close" aria-label="Close">×</button>
+      <div class="content"></div>
+    </dialog>
+  </body>
+</html>

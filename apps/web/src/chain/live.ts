@@ -1,5 +1,4 @@
-// One account per browser tab, kept while the player moves between pages. The landing page
-// starts the PER login and the TEE check early (warmUp), so Play now finds both under way.
+// One account per browser tab, kept while the player moves between pages.
 import { Account, type OnStep } from "./account";
 import { settings, settingsProblem } from "./config";
 import { Keystore, indexedKV } from "./keystore";
@@ -40,10 +39,3 @@ export function teeCheck(): Promise<TeeResult> {
     .then((r): TeeResult => ({ kind: "verified", status: r.status }), (e): TeeResult => ({ kind: "failed", text: String((e as Error)?.name ?? "error") })));
 }
 
-/** Called when the landing page loads: log in and check the TEE in the background. Nothing
- *  is paid for; a burner key is made in this browser if there is none. */
-export function warmUp(): void {
-  if (settingsProblem()) return;
-  void getAccount().catch(() => {});
-  void teeCheck();
-}

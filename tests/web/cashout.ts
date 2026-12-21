@@ -19,7 +19,7 @@ const attr = (p: Page, a: string) => p.getByTestId("live-table").getAttribute(`d
 async function seat(ctx: BrowserContext, name: string) {
   const page = await ctx.newPage();
   errors.push(...watchConsole(page, name));
-  await page.goto(APP);
+  await page.goto(`${APP}/`);
   await page.getByTestId("play-now").click();
   await page.waitForURL(new RegExp(`/t/${HOUSE}$`), { timeout: 150_000 });
   await page.getByTestId("live-table").waitFor();

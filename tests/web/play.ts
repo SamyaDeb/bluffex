@@ -25,7 +25,7 @@ function autoCall(p: Page) {
 async function playNow(ctx: BrowserContext, name: string) {
   const page = await ctx.newPage();
   errors.push(...watchConsole(page, name));
-  await page.goto(APP);
+  await page.goto(`${APP}/`);
   const t = Date.now();
   await page.getByTestId("play-now").click();
   await page.waitForURL(new RegExp(`/t/${HOUSE}$`), { timeout: 120_000 });

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { boardSourceLabel } from "@/game/boardSource";
 import { usdc } from "@/game/format";
 import { Icon } from "../primitives";
+import { Eyes, Wordmark } from "../Brand";
 import type { TableView } from "@/game/types";
 
 export function TopBar({ view, balance, right }: { view?: TableView; balance?: number; right?: React.ReactNode }) {
@@ -14,9 +15,9 @@ export function TopBar({ view, balance, right }: { view?: TableView; balance?: n
     <header className="topbar">
       <Link href="/" className="tb-logo" style={{ color: "inherit", textDecoration: "none" }}>
         <span className="tb-gem" aria-hidden>
-          ◆
+          <Eyes />
         </span>
-        BLUFFEX
+        <Wordmark />
       </Link>
       {view && (
         <>
@@ -85,35 +86,42 @@ export function TableHud({ view, balance, right, title = "Practice table", fairn
     <>
       <div className="hud hud-l">
         <div className="hud-plate">
-          <Link href={home} className="hud-home" aria-label="Back to lobby" title="Back to lobby">
-            <span aria-hidden>◆</span>
+          <Link href={home} className="hud-home" aria-label="Back to home" title="Back to home">
+            <Eyes />
+            <Wordmark />
           </Link>
           <span className="hud-table">
-            <b>{title}</b>
-            <small>{view.handNumber > 0 ? `Hand #${view.handNumber}` : "Waiting"} · 0.5 / 1</small>
-          </span>
-          <span className="hud-devnet" title={source.title}>
-            {source.badge}
+            <b>
+              <i className={`hud-dot hud-src-${view.boardSource}`} aria-hidden />
+              {title}
+            </b>
+            <small>
+              <span className={`hud-devnet hud-src-${view.boardSource}`} title={source.title}>
+                {source.badge}
+              </span>
+              {" · "}
+              {view.handNumber > 0 ? `Hand #${view.handNumber}` : "Waiting"} · 0.5 / 1
+            </small>
           </span>
         </div>
       </div>
       <div className="hud hud-r">
         <div className="hud-plate hud-plate-r">
-        {balance !== undefined && (
-          <span className="hud-balance" title={balanceTitle(source.practiceChips)}>
-            <span className="hud-balance-coin" aria-hidden>
-              $
-            </span>
-            <span className="mono">{usdc(balance)}</span>
-            <small>{source.practiceChips ? "PRACTICE CHIPS" : "USDC\u00a0🔒"}</small>
+          <span className="hud-icons">
+            <button className="hud-icon" onClick={() => setFair((f) => !f)} aria-expanded={fair} aria-label="Fairness" title="Fairness">
+              <Icon name="info" size={17} />
+            </button>
+            {right}
           </span>
-        )}
-        <span className="hud-icons">
-          <button className="hud-icon" onClick={() => setFair((f) => !f)} aria-expanded={fair} aria-label="Fairness" title="Fairness">
-            <Icon name="info" size={17} />
-          </button>
-          {right}
-        </span>
+          {balance !== undefined && (
+            <span className="hud-balance" title={balanceTitle(source.practiceChips)}>
+              <span className="hud-balance-coin" aria-hidden>
+                $
+              </span>
+              <span className="mono">{usdc(balance)}</span>
+              <small>{source.practiceChips ? "PRACTICE CHIPS" : "USDC\u00a0🔒"}</small>
+            </span>
+          )}
         </div>
         {fair && (
           <div className="tb-fair hud-fair" role="dialog" aria-label="Fairness">

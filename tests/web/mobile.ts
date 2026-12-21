@@ -23,9 +23,9 @@ async function ctx(storage: string | null, opts: Parameters<typeof b.newContext>
   return c;
 }
 
-/** Play now from the hub to a seat at the house table. */
+/** Play now from the landing page to a seat at the house table. */
 async function sit(page: Page, tap: boolean) {
-  await page.goto(APP);
+  await page.goto(`${APP}/`);
   const go = page.getByTestId("play-now");
   await go.waitFor({ timeout: 30_000 });
   await (tap ? go.tap() : go.click());

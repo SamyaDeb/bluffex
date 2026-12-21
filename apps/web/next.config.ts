@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   // Wallets and explorers read a moment card's metadata and picture from their own pages.
   headers: async () => ["/moments/:file", "/moment-art/:file"].map((source) => ({ source, headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] })),
+  // The landing page is a static page of its own (public/landing), apart from the app and its styles.
+  rewrites: async () => [{ source: "/", destination: "/landing/index.html" }],
   turbopack: {
     resolveAlias: {
       "@test-hooks": testBuild ? "./src/testing/hooks.ts" : "./src/testing/none.ts",

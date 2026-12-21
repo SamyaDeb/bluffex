@@ -41,7 +41,7 @@ let asset = "", wallet = "", moment = "";
 try {
   // ---- 1. play until web-A has a moment ----
   wallet = await walletOf(page);
-  await page.goto(APP);
+  await page.goto(`${APP}/`);
   await page.getByTestId("play-now").click();
   await page.waitForURL(new RegExp(`/t/${HOUSE}$`), { timeout: 150_000 });
   await page.waitForFunction(() => document.querySelector("[data-testid=live-table]")?.getAttribute("data-seat") !== "", null, { timeout: 90_000 });

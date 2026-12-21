@@ -6,9 +6,10 @@ import { levelFromXp } from "@/game/progression";
 import { useProgress } from "@/mock/progressStore";
 import { Icon, type IconName } from "../primitives";
 import { SettingsButton } from "./Settings";
+import { Eyes, Wordmark } from "../Brand";
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/", label: "Hub", icon: "play" },
+  { href: "/play", label: "Practice", icon: "play" },
   { href: "/lobby", label: "Lobby", icon: "users" },
   { href: "/wallet", label: "Wallet", icon: "chest" },
   { href: "/rules", label: "Rules", icon: "info" },
@@ -26,10 +27,10 @@ export function ShellNav() {
     <header className="topbar shellnav">
       <Link href="/" className="snav-logo">
         <span className="snav-coin" aria-hidden>
-          ◆
+          <Eyes />
         </span>
         <span className="snav-word">
-          BLUFFEX
+          <Wordmark />
           <small>SOL chart poker</small>
         </span>
       </Link>

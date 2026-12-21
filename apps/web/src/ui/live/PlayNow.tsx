@@ -49,7 +49,7 @@ export function PlayNow() {
     (async () => {
       const problem = settingsProblem();
       if (problem) throw new Error(problem);
-      // The TEE check started on the landing page (or now). It never holds up play.
+      // The TEE check never holds up play.
       step("TEE check", "running");
       void teeCheck().then((r) => {
         setTee(r.kind === "verified" ? "verified" : "failed");

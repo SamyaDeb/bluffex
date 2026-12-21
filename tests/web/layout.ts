@@ -141,7 +141,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     {
       const ctx = await b.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
       const page = await ctx.newPage();
-      for (const path of ["/", "/lobby", "/wallet", "/rules", "/live", "/create", "/missions", "/profile", "/leaderboard", "/locker"]) {
+      for (const path of ["/lobby", "/wallet", "/rules", "/live", "/create", "/missions", "/profile", "/leaderboard", "/locker"]) {
         await page.goto(`${APP}${path}`);
         await sleep(1200);
         const w = await page.evaluate(() => document.documentElement.scrollWidth);

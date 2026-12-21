@@ -1,7 +1,7 @@
 // The tutorial hand: start to finish at 360×640 by touch, then by
 // keyboard only at desktop size with reduced motion, then skipped at step 3. Every request
 // that is not to the local app is blocked and counted: the tutorial must run offline (no
-// chain, wallet or faucet). Also: the hub offers it once, and Rules links to it.
+// chain, wallet or faucet). Rules links to it.
 import type { BrowserContext, Page } from "playwright";
 import { APP, appendResult, closeBrowser, launch, sleep, watchConsole } from "./lib.ts";
 import { checkPhoneLayout, NAME_SHIM } from "./layout.ts";
@@ -67,10 +67,9 @@ try {
     await ctx.addInitScript(NAME_SHIM);
     const outside = await offline(ctx);
     const page = await ctx.newPage(), errors = watchConsole(page, "phone");
-    // the hub offers it once
-    await page.goto(`${APP}/`);
-    ev.offered_first_visit = await page.getByTestId("tutorial-offer").waitFor({ timeout: 20_000 }).then(() => true, () => false);
-    await page.getByTestId("tutorial-start").tap();
+    // the Rules page links to it
+    await page.goto(`${APP}/rules`);
+    await page.getByTestId("rules-tutorial").tap();
     await page.getByTestId("tutorial").waitFor({ timeout: 20_000 });
     const layout: string[] = [];
     const onlyOne: number[] = [];
@@ -87,9 +86,6 @@ try {
       },
     );
     ev.phone_touch = { steps_seen: seen, layout_problems: layout, enabled_buttons_on_your_turn: [...new Set(onlyOne)], final_shown: seen.includes("final"), play_link: await page.getByTestId("tutorial-play").getAttribute("href"), console_errors: errors.length };
-    await page.goto(`${APP}/`);
-    await sleep(1500);
-    ev.offered_again_after = (await page.getByTestId("tutorial-offer").count()) > 0;
     await page.goto(`${APP}/rules`);
     ev.rules_link = await page.getByTestId("rules-tutorial").getAttribute("href");
     ev.phone_touch.requests_outside_app = [...new Set(outside.filter((h) => !/^(localhost|127\.0\.0\.1)/.test(h)))];
@@ -163,7 +159,7 @@ try {
 // The hub warms up the chain login when it opens (Play now is one click away); the
 // tutorial page itself must ask nothing from outside the app.
 ev.tutorial_page_offline = ev.keyboard_reduced_motion?.requests_outside_app?.length === 0 && ev.skipped?.requests_outside_app?.length === 0;
-ev.pass = !ev.failed && ev.offered_first_visit && !ev.offered_again_after && ev.rules_link === "/tutorial" && ev.phone_touch?.pass && ev.keyboard_reduced_motion?.pass && ev.skipped?.pass && ev.tutorial_page_offline;
+ev.pass = !ev.failed && ev.rules_link === "/tutorial" && ev.phone_touch?.pass && ev.keyboard_reduced_motion?.pass && ev.skipped?.pass && ev.tutorial_page_offline;
 await closeBrowser();
 console.log(JSON.stringify(ev, null, 1));
 if (process.env.SAVE_EVIDENCE) appendResult("phase10_tutorial", ev);

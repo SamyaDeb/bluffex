@@ -16,7 +16,7 @@ import { NAME_SHIM } from "./layout.ts";
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const ev: any = {};
-const PAGES = ["/", "/play?seats=4", "/tutorial", "/wallet", "/rules", "/lobby", "/live", "/missions", "/profile", "/leaderboard"];
+const PAGES = ["/play?seats=4", "/tutorial", "/wallet", "/rules", "/lobby", "/live", "/missions", "/profile", "/leaderboard"];
 const SIZES = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "phone", width: 390, height: 844 },
