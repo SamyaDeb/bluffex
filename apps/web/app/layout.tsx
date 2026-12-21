@@ -11,7 +11,10 @@ import "@/ui/styles/mobile.css";
 import { MotionPrefs } from "@/ui/MotionPrefs";
 import "@/ui/styles/tutorial.css";
 import "@/ui/styles/win.css";
+import "@/ui/styles/theme.css";
 
+// Unbounded and Inter stay for the position cards (theme.css keeps them there); the rest of
+// the app uses the landing page fonts, loaded in theme.css.
 const display = Unbounded({ subsets: ["latin"], variable: "--font-unbounded", weight: ["500", "700", "800", "900"] });
 const ui = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "600", "700"] });
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07060D",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
   // safe-area insets (notches, home bar) for the phone table: see mobile.css

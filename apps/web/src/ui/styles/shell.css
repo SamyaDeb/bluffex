@@ -169,77 +169,6 @@
   transform: translateY(1px);
 }
 
-/* ---------- boot + wipe ---------- */
-.boot {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: var(--void);
-  cursor: pointer;
-}
-.boot-logo {
-  font-size: clamp(32px, 7vw, 84px);
-  letter-spacing: 0.06em;
-}
-.boot-sub {
-  color: var(--muted);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  font-size: 12px;
-}
-.wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  transform-origin: bottom;
-  background: linear-gradient(180deg, var(--rim-a), var(--void) 60%);
-}
-
-/* ---------- hub ---------- */
-.hub {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 40px;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 48px 32px 80px;
-}
-.hub-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-}
-.hub-cards {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 4px;
-}
-.hub-cards > :first-child {
-  rotate: -8deg;
-}
-.hub-cards > :last-child {
-  rotate: 7deg;
-  translate: 0 10px;
-}
-.hub-title {
-  margin: 0;
-  font-size: clamp(40px, 6vw, 84px);
-  line-height: 1;
-}
-.hub-lede {
-  max-width: 560px;
-  margin: 0;
-  font-size: 18px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.hub-seats,
 .seg {
   display: flex;
   gap: 6px;
@@ -248,7 +177,6 @@
   background: var(--glass-hi);
   border: 1px solid var(--line);
 }
-.hub-seats button,
 .seg button {
   display: flex;
   align-items: center;
@@ -263,23 +191,10 @@
   text-transform: capitalize;
   cursor: pointer;
 }
-.hub-seats button.is-on,
 .seg button.is-on {
   color: var(--void);
   background: var(--rim-b);
   box-shadow: 0 0 14px rgba(34, 211, 238, 0.5);
-}
-.hub-play {
-  margin-top: 6px;
-}
-.hub-note {
-  font-size: 12px;
-  color: var(--muted);
-}
-.hub-side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 .hubcard {
   display: flex;
@@ -298,25 +213,6 @@
 .hubcard-head a {
   font-size: 13px;
   text-decoration: none;
-}
-.hub-me {
-  flex-direction: row;
-  align-items: center;
-}
-.hub-me-text {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.hub-streak {
-  flex-direction: row;
-  align-items: center;
-  color: var(--amber);
-}
-.hub-streak span {
-  color: var(--text);
-  font-size: 14px;
 }
 .mrow {
   display: flex;
@@ -788,10 +684,6 @@
   }
 }
 @media (max-width: 900px) {
-  .hub {
-    grid-template-columns: 1fr;
-    padding: 28px 18px 60px;
-  }
   .snav-links,
   .snav-word small {
     display: none;
@@ -825,15 +717,6 @@
   }
   .shell-head h1 {
     font-size: 34px;
-  }
-  .hub-cards .pcard-xl {
-    scale: 0.8;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wipe {
-    display: none;
   }
 }
 

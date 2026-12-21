@@ -180,7 +180,7 @@ export function TableScene({ view, tape, frozenAt, pendingAction = null, onAct, 
         >
           <FeltFilter theme={tableTheme} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={`table-img felt-${tableTheme}`} src="/table/racetrack.png" alt="" draggable={false} />
+          <img className={`table-img felt-${tableTheme}`} src={tableTheme === "emerald" ? "/table/racetrack-bluffex.webp" : "/table/racetrack.png"} alt="" draggable={false} />
         </div>
 
         {/* pot */}
@@ -239,7 +239,11 @@ export function TableScene({ view, tape, frozenAt, pendingAction = null, onAct, 
   );
 }
 
-/** Green felt → theme colour, as multiples of the felt's green channel. */
+/**
+ * The default table is the Bluffex indigo felt (racetrack-bluffex.webp, recoloured from
+ * racetrack.png). The other themes recolour the green felt of racetrack.png, as multiples of
+ * its green channel.
+ */
 const FELT_RGB: Partial<Record<TableTheme, [number, number, number]>> = {
   burgundy: [1.5, 0.2, 0.4],
   midnight: [0.22, 0.5, 1.45],

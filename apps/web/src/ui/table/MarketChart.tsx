@@ -32,17 +32,17 @@ const PAD_T = 30;
 const PAD_B = 26;
 
 const COL = {
-  up: "#2bd47d",
-  down: "#f0524f",
-  line: "#f3ead2",
-  pre: "rgba(222, 214, 190, 0.38)",
-  grid: "rgba(214, 190, 120, 0.05)",
-  axis: "rgba(222, 214, 190, 0.45)",
-  gold: "#e3b55a",
-  goldHi: "#f6d58b",
-  cream: "#f3ead2",
-  text: "#f5eed7",
-  ink: "#0b130e",
+  up: "#3ee0a1",
+  down: "#f85787",
+  line: "#ffffff",
+  pre: "rgba(220, 214, 255, 0.36)",
+  grid: "rgba(200, 190, 255, 0.05)",
+  axis: "rgba(225, 220, 255, 0.45)",
+  gold: "#ec6bff",
+  goldHi: "#f3b6ff",
+  cream: "#ffffff",
+  text: "#ffffff",
+  ink: "#0b0418",
 };
 
 export function MarketChart({
@@ -427,7 +427,7 @@ function ChartCanvas({
         const x = Math.round(X(t)) + 0.5;
         if (x < x0 || x > x1) continue;
         const s = Math.round((t - ref0) / 1000);
-        ctx.fillStyle = "rgba(222, 214, 190, 0.32)";
+        ctx.fillStyle = "rgba(220, 214, 255, 0.32)";
         ctx.fillText(
           p0
             ? s === 0
@@ -453,7 +453,7 @@ function ChartCanvas({
         const a = X(now);
         const b = X(windowEndsAt);
         if (b > a) {
-          ctx.fillStyle = "rgba(227, 181, 90, 0.035)";
+          ctx.fillStyle = "rgba(236, 107, 255, 0.035)";
           ctx.fillRect(a, y0 - 8, b - a, y1 - y0 + 16);
           ctx.strokeStyle = COL.gold;
           ctx.lineWidth = 1;
@@ -488,8 +488,8 @@ function ChartCanvas({
             ctx.fill();
             ctx.restore();
           };
-          fill(y0 - 8, by - y0 + 8, "rgba(43, 212, 125, 0.07)");
-          fill(by, y1 - by + 8, "rgba(240, 82, 79, 0.07)");
+          fill(y0 - 8, by - y0 + 8, "rgba(62, 224, 161, 0.07)");
+          fill(by, y1 - by + 8, "rgba(248, 87, 135, 0.07)");
         }
         const stroke = (from: number, to: number, color: string, w: number) => {
           if (to - from < 1) return;
@@ -514,7 +514,7 @@ function ChartCanvas({
       // OPEN line: the line in the sand
       if (p0) {
         const by = Math.round(Y(p0.price)) + 0.5;
-        ctx.strokeStyle = "rgba(227, 181, 90, 0.75)";
+        ctx.strokeStyle = "rgba(236, 107, 255, 0.75)";
         ctx.lineWidth = 1;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
@@ -529,7 +529,7 @@ function ChartCanvas({
         if (!pin.locked) continue;
         const ly = Math.round(Y(pin.price)) + 0.5;
         ctx.setLineDash([6, 3]);
-        ctx.strokeStyle = "rgba(120, 230, 255, 0.85)";
+        ctx.strokeStyle = "rgba(231, 167, 255, 0.85)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(Math.max(x0, X(pin.at)), ly);
@@ -544,8 +544,8 @@ function ChartCanvas({
         const x = X(pin.at);
         ctx.setLineDash([2, 4]);
         ctx.strokeStyle = pin.close
-          ? "rgba(227, 181, 90, 0.6)"
-          : "rgba(245, 238, 215, 0.16)";
+          ? "rgba(236, 107, 255, 0.6)"
+          : "rgba(255, 255, 255, 0.16)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(Math.round(x) + 0.5, y0 - 8);
@@ -590,7 +590,7 @@ function ChartCanvas({
           const font = `800 10px ${ui}`, text = `${pin.label} ${(pin.price / 1e8).toFixed(dec)}`;
           ctx.font = font;
           const w = ctx.measureText(text).width + 14, py = Y(pin.price);
-          if (py >= y0 && py <= y1) pill(x1 - w - 6, Math.max(y0 + 2, py - 14), text, "rgba(120, 230, 255, 0.92)", COL.ink, font);
+          if (py >= y0 && py <= y1) pill(x1 - w - 6, Math.max(y0 + 2, py - 14), text, "rgba(231, 167, 255, 0.92)", COL.ink, font);
           continue;
         }
         const x = X(pin.at);
@@ -603,7 +603,7 @@ function ChartCanvas({
         const lx = Math.min(x1 - w - 2, Math.max(x0 + 2, x - w / 2));
         // above the dot, or below it when the dot is near the top
         const ly = Math.max(y0 + 2, Math.min(y1 - 2, py < y0 + 24 ? py + 16 : py - 16));
-        pill(lx, ly, text, pin.close ? "rgba(227, 181, 90, 0.92)" : "rgba(14, 20, 16, 0.86)", pin.close ? COL.ink : COL.cream, font);
+        pill(lx, ly, text, pin.close ? "rgba(236, 107, 255, 0.92)" : "rgba(7, 7, 10, 0.86)", pin.close ? COL.ink : COL.cream, font);
       }
       if (windowEndsAt && mode === "window" && windowLabel) {
         const b = X(windowEndsAt);
@@ -625,7 +625,7 @@ function ChartCanvas({
             x1 + 4,
             oy,
             (p0.price / 1e8).toFixed(dec),
-            "rgba(227, 181, 90, 0.16)",
+            "rgba(236, 107, 255, 0.16)",
             COL.goldHi,
             `700 12px ${mono}`,
           );
@@ -644,7 +644,7 @@ function ChartCanvas({
             x1 - w - 8,
             above ? y0 + 6 : y1 - 6,
             text,
-            "rgba(36, 30, 14, 0.92)",
+            "rgba(30, 10, 40, 0.92)",
             COL.goldHi,
             font,
           );

@@ -31,8 +31,6 @@
 .live-tee { display: inline; }
 .live-tables .up, .live-tee .up { color: var(--mint, #5eead4); }
 .live-tables .down, .live-tee .down { color: var(--down, #f87171); }
-.hub-live { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
-.hub-practice-label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; margin-bottom: 6px; }
 /* The withdrawal receipt, the withdraw dialog and the settlement chip. */
 .receipt { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(233, 196, 106, 0.45); background: rgba(233, 196, 106, 0.07); }
 .receipt-head { margin: 0; font-size: 18px; }

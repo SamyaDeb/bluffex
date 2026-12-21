@@ -122,16 +122,6 @@
   }
 }
 
-/* the one-time offer on the hub */
-.tut-offer {
-  grid-column: 1 / -1;
-  gap: 8px;
-  border: 1.5px solid rgba(246, 213, 139, 0.6);
-}
-.tut-offer b {
-  font: 800 18px var(--font-ui);
-  color: #f6d58b;
-}
 .is-tutorial[data-tut="cashout"] .cashout {
   outline: 3px solid var(--c-gold-hi, #ffe28a);
   outline-offset: 4px;
