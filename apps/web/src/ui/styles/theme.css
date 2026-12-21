@@ -1412,8 +1412,11 @@ a.pill:hover {
    stay for screen readers (aria-label) and tooltips (title), not on the plate. */
 .hud-icon,
 .hud-icons .pill {
-  display: inline-grid;
-  place-items: center;
+  /* flex, not grid: a word left bare beside the icon would become a second grid row and push
+     the icon up; as a flex item it takes no room */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
   width: 36px;
   height: 36px;

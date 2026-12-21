@@ -174,19 +174,19 @@ function Seated({ source, account, balance, joining, onJoin }: { source: Onchain
             {account && source.chainTable?.host.equals(account.address) && !seated && view.seats.every((x) => x === null) && !source.chainTable.closed && (
               <button className="pill" data-testid="close-table" onClick={() => void account.closeTable(source.id).then(() => location.assign("/lobby"), () => {})} aria-label="Close table" title="Close this empty table you made; its crank stops too">
                 <Icon name="close" size={16} />
-                Close table
+                <span className="pill-label">Close table</span>
               </button>
             )}
             {account && (
               <button className="pill hud-wide-only" data-testid="hud-withdraw" onClick={() => setWithdrawing({ left: null })} aria-label="Withdraw to my wallet" title="Withdraw test USDC from your private balance to your own wallet">
                 <Icon name="wallet" size={16} />
-                Withdraw
+                <span className="pill-label">Withdraw</span>
               </button>
             )}
             {seated && (
               <button className="pill" data-testid="leave-seat" onClick={() => void leaveAndOffer()} disabled={!!status.busy || (view.stage !== "waiting" && !!view.seats[status.seat!]?.inHand && !view.result)} aria-label="Leave seat" title="Leave between hands; your stack goes back to your private balance">
                 <Icon name="exit" size={16} />
-                Leave seat
+                <span className="pill-label">Leave seat</span>
               </button>
             )}
             <SettingsButton />
@@ -209,7 +209,7 @@ function Seated({ source, account, balance, joining, onJoin }: { source: Onchain
               <SettlementChip view={view} source={source} variant="dock" />
               <button className="pill mt-withdraw" data-testid="dock-withdraw" onClick={() => setWithdrawing({ left: null })}>
                 <Icon name="wallet" size={16} />
-                Withdraw to my wallet
+                <span className="pill-label">Withdraw</span> to my wallet
               </button>
             </>
           )
