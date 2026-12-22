@@ -157,33 +157,19 @@ a.pill:hover {
   pointer-events: none;
   overflow: hidden;
 }
-/* Two identical spotlights, mirrored. Each beam's source sits exactly in a top
-   corner and fans out diagonally toward the table, fading by mid-height. */
-.lamp {
+/* Two spotlights in the upper corners, beaming down onto the felt (CornerLights in
+   Table.tsx). Screen-blended so they brighten what they cross without washing it out. */
+.corner-lights {
   position: absolute;
-  top: -3%;
-  width: 20%;
-  height: 58%;
-  transform-origin: 50% 0;
-  filter: blur(12px);
-  background:
-    radial-gradient(ellipse 30% 7% at 50% 2%, rgba(255, 234, 184, 0.8), rgba(255, 234, 184, 0) 100%),
-    radial-gradient(
-      ellipse 50% 100% at 50% 0%,
-      rgba(255, 226, 168, 0.46) 0%,
-      rgba(255, 226, 168, 0.3) 14%,
-      rgba(255, 226, 168, 0.16) 36%,
-      rgba(255, 226, 168, 0.06) 62%,
-      rgba(255, 226, 168, 0) 100%
-    );
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  --lamp: #ffe2a8;
+  mix-blend-mode: screen;
+  filter: blur(24px);
 }
-.lamp-l {
-  left: -10%;
-  rotate: -38deg;
-}
-.lamp-r {
-  right: -10%;
-  rotate: 38deg;
+.corner-lights .lamp-stop {
+  stop-color: var(--lamp);
 }
 
 /* ---------- chart panel ---------- */
