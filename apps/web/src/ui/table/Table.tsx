@@ -163,8 +163,7 @@ export function TableScene({ view, tape, frozenAt, pendingAction = null, onAct, 
   return (
     <div ref={wrapRef} className={`stage-wrap casino ${contained ? "is-contained" : ""}`}>
       <div className="lights" aria-hidden>
-        <span className="lamp lamp-l" />
-        <span className="lamp lamp-r" />
+        <CornerLights />
       </div>
       <div className={`stage stage-${view.stage}`} style={{ width: STAGE.w, height: STAGE.h, transform: `translate(-50%, -50%) scale(${scale}) translateY(${-STAGE_LIFT}px)` }}>
 
@@ -236,6 +235,48 @@ export function TableScene({ view, tape, frozenAt, pendingAction = null, onAct, 
       <Announcer view={view} />
       {overlay}
     </div>
+  );
+}
+
+/**
+ * Two spotlights hung in the upper corners of the room, each throwing a cone of light down
+ * onto its half of the felt where it lands in a soft pool. Drawn in a 0–100 box stretched over
+ * the whole room, so the beams always run from the corners to the table at any window size.
+ */
+function CornerLights() {
+  const side = (id: "l" | "r") => {
+    const x = (v: number) => (id === "l" ? v : 100 - v);
+    const pts = (p: [number, number][]) => p.map(([px, py]) => `${x(px)},${py}`).join(" ");
+    return (
+      <g key={id}>
+        <defs>
+          <linearGradient id={`beam-${id}`} gradientUnits="userSpaceOnUse" x1={x(2)} y1={0} x2={x(36)} y2={74}>
+            <stop offset="0" className="lamp-stop" stopOpacity="0.26" />
+            <stop offset="0.35" className="lamp-stop" stopOpacity="0.12" />
+            <stop offset="0.8" className="lamp-stop" stopOpacity="0.05" />
+            <stop offset="1" className="lamp-stop" stopOpacity="0" />
+          </linearGradient>
+          <radialGradient id={`pool-${id}`}>
+            <stop offset="0" className="lamp-stop" stopOpacity="0.16" />
+            <stop offset="0.55" className="lamp-stop" stopOpacity="0.05" />
+            <stop offset="1" className="lamp-stop" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* the wide cone, then a brighter core down its middle */}
+        <polygon className="beam" points={pts([[0, -2], [6, -2], [52, 66], [20, 80]])} fill={`url(#beam-${id})`} />
+        <polygon className="beam" points={pts([[1, -2], [4, -2], [42, 70], [30, 74]])} fill={`url(#beam-${id})`} />
+        {/* where it lands on the felt */}
+        <ellipse className="pool" cx={x(34)} cy={68} rx={17} ry={9} fill={`url(#pool-${id})`} />
+        {/* the lamp itself, glowing in the corner */}
+        <ellipse className="lamp-head" cx={x(2)} cy={0} rx={7} ry={5} fill={`url(#pool-${id})`} />
+      </g>
+    );
+  };
+  return (
+    <svg className="corner-lights" viewBox="0 0 100 100" preserveAspectRatio="none">
+      {side("l")}
+      {side("r")}
+    </svg>
   );
 }
 

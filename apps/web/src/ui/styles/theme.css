@@ -620,17 +620,8 @@ a.pill:hover {
     radial-gradient(ellipse 50% 40% at 15% 100%, rgba(176, 43, 238, 0.12), transparent 70%),
     #000;
 }
-.lamp {
-  background:
-    radial-gradient(ellipse 30% 7% at 50% 2%, rgba(234, 226, 255, 0.75), rgba(234, 226, 255, 0) 100%),
-    radial-gradient(
-      ellipse 50% 100% at 50% 0%,
-      rgba(200, 186, 255, 0.34) 0%,
-      rgba(186, 160, 255, 0.22) 14%,
-      rgba(176, 120, 255, 0.11) 36%,
-      rgba(176, 100, 255, 0.04) 62%,
-      rgba(176, 100, 255, 0) 100%
-    );
+.corner-lights {
+  --lamp: #c8b8ff;
 }
 
 /* ---------- the chart frame ---------- */
